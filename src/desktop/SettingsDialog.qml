@@ -569,7 +569,7 @@ FtDialog {
           FtButton { text:t("Atualizar lista"); iconName:"refresh"; variant:"outline"; compact:true; enabled:backend.available&&!hasSettingsPending("settings-model-catalog"); onClicked:settingsDialog.requestCatalog() }
           SettingsSection { text:t("Reconhecimento de voz") }
           SettingsHint { text:t("Assinatura de voz calculada neste computador com o sherpa-onnx e o modelo ERes2Net do 3D-Speaker (Apache-2.0). O download vem do npm e do GitHub e é conferido pelo tamanho e pelo SHA-256.") + (settingsDialog.catalog.voice ? t(" Pasta: ") + settingsDialog.catalog.voice.directory : "") }
-          SettingsHint { visible:!!settingsDialog.catalog.voice&&!settingsDialog.catalog.voice.supported; color:warningColor; text:t("O reconhecimento de voz está disponível só em Linux x86-64 nesta versão.") }
+          SettingsHint { visible:!!settingsDialog.catalog.voice&&!settingsDialog.catalog.voice.supported; color:warningColor; text:t("O reconhecimento de voz está disponível só em Linux x86-64 e no macOS com Apple Silicon nesta versão.") }
           ColumnLayout { objectName:"voicePackage"; visible:!!settingsDialog.catalog.voice&&settingsDialog.catalog.voice.supported; Layout.fillWidth:true; spacing:6
             readonly property var download: settingsDialog.downloads[settingsDialog.downloadKey("voice", settingsDialog.voiceId())]
             readonly property bool installed: !!settingsDialog.catalog.voice&&settingsDialog.catalog.voice.installed

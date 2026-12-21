@@ -1,10 +1,17 @@
-import { expect, test } from "bun:test";
+import { afterEach, beforeEach, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { VOICE_PACKAGE, downloadVoicePackage, readTarMembers, readVoiceInstallation, voiceModelPath, voiceRuntimeDir } from "../voice";
+import { VOICE_PACKAGE, VOICE_RUNTIMES, downloadVoicePackage, readTarMembers, readVoiceInstallation, voiceModelPath, voicePlatformSupported, voiceRuntimeDir, voiceTarget } from "../voice";
+
+// The guarded harness pins the platform; pinning it here too keeps the file deterministic on any host (Linux unless a test says otherwise).
+const saved = { isolated: process.env.FALATRACE_QA_ISOLATED, platform: process.env.FALATRACE_QA_PLATFORM };
+const pinPlatform = (platform: string) => { process.env.FALATRACE_QA_ISOLATED = "1"; process.env.FALATRACE_QA_PLATFORM = platform; };
+const restore = (name: string, value: string | undefined) => { if (value === undefined) delete process.env[name]; else process.env[name] = value; };
+beforeEach(() => pinPlatform("linux"));
+afterEach(() => { restore("FALATRACE_QA_ISOLATED", saved.isolated); restore("FALATRACE_QA_PLATFORM", saved.platform); });
 
 const sha256 = (data: Buffer) => createHash("sha256").update(data).digest("hex");
 
@@ -115,4 +122,85 @@ test("a damaged archive or model installs nothing, and a different file already 
     await expect(downloadVoicePackage({ fetch, directory: dir, onProgress: () => undefined })).rejects.toThrow("preservado");
     expect(await fs.readFile(voiceModelPath(dir), "utf8")).toBe("someone else's file");
   });
+}));
+
+test("the runtime build follows the platform: Linux x64 keeps its pins, macOS Apple Silicon has its own, anything else has none", () => {
+  expect(voiceTarget("linux", "linux", "x64")).toBe("linux-x64");
+  expect(voiceTarget("darwin", "darwin", "arm64")).toBe("darwin-arm64");
+  expect(voiceTarget("linux", "linux", "arm64")).toBeUndefined();
+  expect(voiceTarget("darwin", "darwin", "x64")).toBeUndefined();
+  expect(voiceTarget("linux", "win32", "x64")).toBeUndefined();
+  // A platform pinned by the harness brings its own architecture, whatever the host is.
+  expect(voiceTarget("linux", "darwin", "arm64")).toBe("linux-x64");
+  expect(voiceTarget("darwin", "linux", "x64")).toBe("darwin-arm64");
+  // Linux x64 is unchanged.
+  expect(VOICE_RUNTIMES["linux-x64"]).toEqual({
+    version: "1.13.8",
+    url: "https://registry.npmjs.org/sherpa-onnx-linux-x64/-/sherpa-onnx-linux-x64-1.13.8.tgz",
+    bytes: 11_089_653,
+    sha256: "13291bcd825da5858ca27a35443e9a2c229a40616c0910086de2db12c5c9312c",
+    files: [
+      { name: "sherpa-onnx.node", bytes: 974_496, sha256: "d8f1181559e7aecaa99493e8c441c16a4d51a18a1f3fcdf48fd7884e510f3767" },
+      { name: "libsherpa-onnx-c-api.so", bytes: 5_116_576, sha256: "b1019f8c9583e3e576c2ba6032b580677fcf6e2230c241a8b423c65aceded021" },
+      { name: "libonnxruntime.so", bytes: 27_026_609, sha256: "4b3607aebd1784b26b6f9b20e4bd974c7ab8287043e4d095cb7d2cb40b5e566e" }
+    ]
+  });
+  const mac = VOICE_RUNTIMES["darwin-arm64"];
+  expect(mac.version).toBe(VOICE_RUNTIMES["linux-x64"].version);
+  expect(mac.url).toBe("https://registry.npmjs.org/sherpa-onnx-darwin-arm64/-/sherpa-onnx-darwin-arm64-1.13.8.tgz");
+  expect(mac.files.map((file) => file.name)).toEqual(["sherpa-onnx.node", "libsherpa-onnx-c-api.dylib", "libonnxruntime.dylib"]);
+  for (const runtime of Object.values(VOICE_RUNTIMES)) {
+    expect(runtime.sha256).toMatch(/^[0-9a-f]{64}$/u);
+    for (const file of runtime.files) { expect(file.sha256).toMatch(/^[0-9a-f]{64}$/u); expect(file.bytes).toBeGreaterThan(0); }
+  }
+});
+
+test("each pinned platform is the one VOICE_PACKAGE exposes while it is the host", () => {
+  pinPlatform("linux");
+  expect(voicePlatformSupported()).toBe(true);
+  expect(VOICE_PACKAGE.runtime).toBe(VOICE_RUNTIMES["linux-x64"]);
+  pinPlatform("darwin");
+  expect(voicePlatformSupported()).toBe(true);
+  expect(VOICE_PACKAGE.runtime).toBe(VOICE_RUNTIMES["darwin-arm64"]);
+});
+
+test("on macOS the runtime is installed from the darwin-arm64 package with its dylib names", async () => withDir(async (dir) => {
+  pinPlatform("darwin");
+  const macFiles = {
+    "sherpa-onnx.node": Buffer.from("synthetic mac addon ".repeat(64)),
+    "libsherpa-onnx-c-api.dylib": Buffer.from("synthetic mac c api ".repeat(64)),
+    "libonnxruntime.dylib": Buffer.from("synthetic mac onnx runtime ".repeat(64))
+  };
+  const tarball = archive(
+    tarEntry("package/package.json", Buffer.from("{}")),
+    ...Object.entries(macFiles).map(([name, data]) => tarEntry(`package/${name}`, data)),
+    tarEntry("package/libsherpa-onnx-cxx-api.dylib", Buffer.from("not needed"))
+  );
+  const original = structuredClone(VOICE_PACKAGE);
+  Object.assign(VOICE_PACKAGE.runtime, {
+    bytes: tarball.length, sha256: sha256(tarball),
+    files: Object.entries(macFiles).map(([name, data]) => ({ name, bytes: data.length, sha256: sha256(data) }))
+  });
+  Object.assign(VOICE_PACKAGE.model, { bytes: model.length, sha256: sha256(model) });
+  const seen: string[] = [];
+  const bodies = new Map([[VOICE_RUNTIMES["darwin-arm64"].url, tarball], [VOICE_PACKAGE.model.url, model]]);
+  const fetch = (async (input: RequestInfo | URL) => {
+    seen.push(String(input));
+    const body = bodies.get(String(input));
+    const response = new Response(body ? new Uint8Array(body) : null, { status: body ? 200 : 404 });
+    Object.defineProperty(response, "url", { value: String(input) });
+    return response;
+  }) as typeof globalThis.fetch;
+  try {
+    const installation = await downloadVoicePackage({ fetch, directory: dir, onProgress: () => undefined });
+    expect(seen).toEqual([VOICE_RUNTIMES["darwin-arm64"].url, VOICE_PACKAGE.model.url]);
+    expect((await fs.readdir(voiceRuntimeDir(dir))).sort()).toEqual(["libonnxruntime.dylib", "libsherpa-onnx-c-api.dylib", "sherpa-onnx.node"]);
+    expect(await readVoiceInstallation(dir)).toEqual(installation);
+  } finally {
+    Object.assign(VOICE_RUNTIMES["darwin-arm64"], original.runtime);
+    Object.assign(VOICE_PACKAGE.model, original.model);
+  }
+  // Pinned back to Linux, the macOS installation is not one: the receipt names the other runtime.
+  pinPlatform("linux");
+  expect(await readVoiceInstallation(dir)).toBeUndefined();
 }));

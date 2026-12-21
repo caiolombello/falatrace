@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { promises as fs } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
+import { hostPlatform } from "../runtime/platform";
 import { acquireSingleton } from "../runtime/singleton";
 import { DownloadInProgressError, fileIdentity, sha256File, whisperModelsDir, type VerifiedFile } from "./downloads";
 
@@ -14,11 +15,13 @@ import { DownloadInProgressError, fileIdentity, sha256File, whisperModelsDir, ty
  */
 export type PinnedFile = { name: string; bytes: number; sha256: string };
 
-/** Pins read on 2026-10-20: npm integrity (sha512) of the archive verified, SHA-256 computed;
- * the model SHA-256 is the one in the release's checksum.txt. Both Apache-2.0. */
-export const VOICE_PACKAGE = {
-  id: "eres2net-base",
-  runtime: {
+type VoiceRuntime = { version: string; url: string; bytes: number; sha256: string; files: PinnedFile[] };
+
+/** Pins read on 2026-10-20 (linux-x64) and 2026-12-21 (darwin-arm64): npm integrity (sha512) and shasum of each
+ * archive verified, SHA-256 computed. One official package per platform, all the same version. The addon finds
+ * its two libraries beside itself (RUNPATH $ORIGIN on Linux, @loader_path on macOS), so no library path is set. */
+export const VOICE_RUNTIMES = {
+  "linux-x64": {
     version: "1.13.8",
     url: "https://registry.npmjs.org/sherpa-onnx-linux-x64/-/sherpa-onnx-linux-x64-1.13.8.tgz",
     bytes: 11_089_653,
@@ -27,13 +30,45 @@ export const VOICE_PACKAGE = {
       { name: "sherpa-onnx.node", bytes: 974_496, sha256: "d8f1181559e7aecaa99493e8c441c16a4d51a18a1f3fcdf48fd7884e510f3767" },
       { name: "libsherpa-onnx-c-api.so", bytes: 5_116_576, sha256: "b1019f8c9583e3e576c2ba6032b580677fcf6e2230c241a8b423c65aceded021" },
       { name: "libonnxruntime.so", bytes: 27_026_609, sha256: "4b3607aebd1784b26b6f9b20e4bd974c7ab8287043e4d095cb7d2cb40b5e566e" }
-    ] as PinnedFile[]
+    ]
   },
+  "darwin-arm64": {
+    version: "1.13.8",
+    url: "https://registry.npmjs.org/sherpa-onnx-darwin-arm64/-/sherpa-onnx-darwin-arm64-1.13.8.tgz",
+    bytes: 10_047_754,
+    sha256: "e1abc1d9676478996574de922e55714d80b4500b860bc4e7349aa01cd0ea4929",
+    files: [
+      { name: "sherpa-onnx.node", bytes: 644_448, sha256: "e37e09b2b21e0b07abf0c37d7423884a8ff161fdba8c67407bc99bfe99af8a55" },
+      { name: "libsherpa-onnx-c-api.dylib", bytes: 4_275_368, sha256: "6baf16572b925c6d4722a3ffdb7d34c3de6477ba6e587baf8c4573cc3f889ca1" },
+      { name: "libonnxruntime.dylib", bytes: 29_006_384, sha256: "b0613d0ae53199a83b05fa48e169211498e9d40d54beaa372068ebe5ec5b0929" }
+    ]
+  }
+} satisfies Record<string, VoiceRuntime>;
+export type VoiceTarget = keyof typeof VOICE_RUNTIMES;
+
+/**
+ * The runtime build for this machine, or undefined where there is none. Under the guarded offline harness the
+ * platform is pinned (see hostPlatform), and a pinned platform brings its own architecture so the same tests
+ * run on every host; on a real machine the real architecture decides.
+ */
+export const voiceTarget = (platform = hostPlatform(), real = process.platform, arch = process.arch): VoiceTarget | undefined => {
+  if (real !== "linux" && real !== "darwin") return undefined;
+  const architecture = platform === real ? arch : platform === "linux" ? "x64" : "arm64";
+  const target = `${platform}-${architecture}`;
+  return target in VOICE_RUNTIMES ? target as VoiceTarget : undefined;
+};
+
+export const VOICE_PACKAGE = {
+  id: "eres2net-base",
+  /** The runtime of this machine (Linux's where there is none, so the size and sources can still be shown). */
+  get runtime(): VoiceRuntime { return VOICE_RUNTIMES[voiceTarget() ?? "linux-x64"]; },
   model: {
     name: "3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx",
     url: "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx",
-    bytes: 39_593_761,
-    sha256: "1a331345f04805badbb495c775a6ddffcdd1a732567d5ec8b3d5749e3c7a5e4b"
+    // The release asset was replaced upstream on 2026-11-19; size and SHA-256 match the release's
+    // checksum.txt and GitHub's asset digest.
+    bytes: 39_593_762,
+    sha256: "f1ee61be04000b50392a63442e5dd9feaea7e81dddd494d3647cf1c3d88a1498"
   }
 };
 
@@ -43,8 +78,8 @@ export const voiceRuntimeDir = (directory = voiceDir()): string => join(director
 export const voiceModelPath = (directory = voiceDir()): string => join(directory, VOICE_PACKAGE.model.name);
 const receiptPath = (directory: string): string => join(directory, "installed.json");
 
-export const VOICE_UNSUPPORTED = "O reconhecimento de voz está disponível só em Linux x86-64 nesta versão.";
-export const voicePlatformSupported = (): boolean => process.platform === "linux" && process.arch === "x64";
+export const VOICE_UNSUPPORTED = "O reconhecimento de voz está disponível só em Linux x86-64 e no macOS com Apple Silicon nesta versão.";
+export const voicePlatformSupported = (): boolean => voiceTarget() !== undefined;
 
 export type VoiceInstallation = { runtimeDir: string; modelPath: string; modelSha256: string };
 type Receipt = { version: 1; runtime: string; model: string; files: Record<string, VerifiedFile> };
