@@ -300,7 +300,8 @@ test("uninstall commands still run while the configuration is broken", async () 
     await fs.writeFile(join(bin, "systemctl"), `#!/bin/sh\nprintf '%s\\n' "$*" >> '${log}'\n`, { mode: 0o755 });
     for (const command of [["jobs", "uninstall-timer"], ["archive", "uninstall-timer"], ["backup", "uninstall-timer"], ["calls", "uninstall-service"]]) {
       const child = Bun.spawn([process.execPath, join(import.meta.dir, "../../cli/index.ts"), ...command], {
-        env: { HOME: home, XDG_CONFIG_HOME: xdg, PATH: `${bin}:/usr/bin:/bin` }, stdout: "ignore", stderr: "pipe"
+        // The Linux product: on a Mac host the CLI would remove launchd agents instead of calling systemctl.
+        env: { HOME: home, XDG_CONFIG_HOME: xdg, PATH: `${bin}:/usr/bin:/bin`, FALATRACE_QA_ISOLATED: "1", FALATRACE_QA_PLATFORM: "linux" }, stdout: "ignore", stderr: "pipe"
       });
       const [code, stderr] = await Promise.all([child.exited, new Response(child.stderr).text()]);
       expect({ command: command.join(" "), code, stderr }).toEqual({ command: command.join(" "), code: 0, stderr: "" });

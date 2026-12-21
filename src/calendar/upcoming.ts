@@ -10,8 +10,9 @@ import {
 } from "../runtime/private-file";
 import { queryGnomeCalendarEvents, type GnomeCalendarEvent } from "./gnome";
 import { type KdeCalendarEvent, queryKdeCalendarEvents } from "./kde";
+import { MAC_CALENDAR_ERRORS, type MacCalendarEvent, queryMacCalendarEvents } from "./macos";
 
-export type UpcomingEventSource = "google-calendar" | "gnome-calendar" | "kde-calendar";
+export type UpcomingEventSource = "google-calendar" | "gnome-calendar" | "kde-calendar" | "macos-calendar";
 
 export type UpcomingAttendee = { name: string; self: boolean };
 
@@ -36,6 +37,8 @@ export type UpcomingEventsDeps = {
   gnome?: (from: Date, to: Date) => Promise<GnomeCalendarEvent[]>;
   /** KOrganizer (Akonadi) events in a window; defaults to `queryKdeCalendarEvents`. */
   kde?: (from: Date, to: Date) => Promise<KdeCalendarEvent[]>;
+  /** macOS Calendar events in a window; defaults to `queryMacCalendarEvents`. */
+  macos?: (from: Date, to: Date) => Promise<MacCalendarEvent[]>;
   /** The installation salt (64 hex); defaults to the salt file in the state directory. */
   salt?: () => Promise<string>;
   stateDir?: string;
@@ -58,7 +61,8 @@ export const UPCOMING_ERRORS = {
   invalidId: "Identificador de evento da agenda inválido.",
   unavailable: "Não foi possível ler a agenda agora; tente de novo em alguns minutos.",
   invalidSalt: "O arquivo calendar-salt do FalaTrace é inválido; apague-o para criar outro.",
-  unsafeSalt: "O arquivo calendar-salt do FalaTrace não é um arquivo comum; remova-o para criar outro."
+  unsafeSalt: "O arquivo calendar-salt do FalaTrace não é um arquivo comum; remova-o para criar outro.",
+  macosAccess: MAC_CALENDAR_ERRORS.denied
 } as const;
 
 export const UPCOMING_KNOWN_ERRORS: readonly string[] = Object.values(UPCOMING_ERRORS);
@@ -128,7 +132,8 @@ export const hashCalendarId = async (id: string, options: { stateDir?: string } 
 export const upcomingEventSources = (config: AppConfig): UpcomingEventSource[] => [
   ...(googleCalendarEnabled(config) ? ["google-calendar" as const] : []),
   ...(config.calendar.enabled ? ["gnome-calendar" as const] : []),
-  ...(config.calendar.kde ? ["kde-calendar" as const] : [])
+  ...(config.calendar.kde ? ["kde-calendar" as const] : []),
+  ...(config.calendar.macos ? ["macos-calendar" as const] : [])
 ];
 
 /**
@@ -218,12 +223,23 @@ const fromKde = (event: KdeCalendarEvent): RawEvent => ({
   ...(event.selfDeclined === true ? { declined: true } : {})
 });
 
+/** The macOS Calendar gives ids, series and invited names; all-day and cancelled events are already left out. */
+const fromMac = (event: MacCalendarEvent): RawEvent => ({
+  source: "macos-calendar",
+  id: validId(event.id) ? event.id : `untitled:${event.startAtMs}:${event.title}`,
+  ...(validId(event.seriesId) ? { seriesId: event.seriesId } : {}),
+  title: event.title, startAtMs: event.startAtMs, endAtMs: event.endAtMs, recurring: event.recurring === true,
+  attendees: cleanAttendees(event.attendees),
+  ...(event.selfDeclined === true ? { declined: true } : {})
+});
+
 const validTimes = (start: number, end: number): boolean =>
   Number.isSafeInteger(start) && Number.isSafeInteger(end) && end > start && Number.isFinite(new Date(start).getTime()) && Number.isFinite(new Date(end).getTime());
 
 /**
  * Events overlapping [from, to) (at most 12 hours) from every calendar turned on: Google when
- * connected, the GNOME Shell calendar when `calendar.enabled`, KOrganizer when `calendar.kde`.
+ * connected, the GNOME Shell calendar when `calendar.enabled`, KOrganizer when `calendar.kde`,
+ * the macOS Calendar when `calendar.macos`.
  * One calendar failing is reported through `onSourceError`; all of them failing throws. The same
  * meeting seen in Google and a desktop calendar (same title, start within a minute) is kept once,
  * from Google. Meetings the account declined and all-day entries are not meetings to remind of.
@@ -244,12 +260,15 @@ export const listUpcomingEvents = async (
   const google = deps.google ?? ((start: Date, end: Date, signal?: AbortSignal) => listGoogleEvents(config, start, end, { signal }));
   const gnome = deps.gnome ?? queryGnomeCalendarEvents;
   const kde = deps.kde ?? ((start: Date, end: Date) => queryKdeCalendarEvents(start, end));
+  const macos = deps.macos ?? ((start: Date, end: Date) => queryMacCalendarEvents(start, end, deps.signal ? { signal: deps.signal } : {}));
   const settled = await Promise.allSettled(sources.map(async (source): Promise<RawEvent[]> =>
     source === "google-calendar"
       ? (await google(new Date(fromMs), new Date(toMs), deps.signal)).map(fromGoogle)
       : source === "kde-calendar"
         ? (await kde(new Date(fromMs), new Date(toMs))).map(fromKde)
-        : (await gnome(new Date(fromMs), new Date(toMs))).flatMap(fromGnome)));
+        : source === "macos-calendar"
+          ? (await macos(new Date(fromMs), new Date(toMs))).map(fromMac)
+          : (await gnome(new Date(fromMs), new Date(toMs))).flatMap(fromGnome)));
   const raw: RawEvent[] = [];
   let failures = 0;
   let firstError: unknown;
@@ -263,7 +282,9 @@ export const listUpcomingEvents = async (
     deps.onSourceError?.(sources[index], result.reason);
   });
   if (failures === sources.length) {
-    const error = new Error(UPCOMING_ERRORS.unavailable);
+    // A missing permission is something the person can fix: say so instead of "try again later".
+    const access = firstError instanceof Error && firstError.message === UPCOMING_ERRORS.macosAccess;
+    const error = new Error(access ? UPCOMING_ERRORS.macosAccess : UPCOMING_ERRORS.unavailable);
     (error as { cause?: unknown }).cause = firstError;
     throw error;
   }
@@ -310,7 +331,7 @@ export const validateUpcomingEvent = (value: unknown): UpcomingEvent | undefined
   const startMs = typeof event.startAt === "string" ? Date.parse(event.startAt) : Number.NaN;
   const endMs = typeof event.endAt === "string" ? Date.parse(event.endAt) : Number.NaN;
   const title = typeof event.title === "string" ? singleLine(event.title, UPCOMING_LIMITS.titleLength) : "";
-  if ((event.source !== "google-calendar" && event.source !== "gnome-calendar" && event.source !== "kde-calendar") || typeof event.eventIdHash !== "string" ||
+  if ((event.source !== "google-calendar" && event.source !== "gnome-calendar" && event.source !== "kde-calendar" && event.source !== "macos-calendar") || typeof event.eventIdHash !== "string" ||
     !HASH_PATTERN.test(event.eventIdHash) || (event.seriesIdHash !== undefined && (typeof event.seriesIdHash !== "string" || !HASH_PATTERN.test(event.seriesIdHash))) ||
     !title || title !== event.title || !Number.isFinite(startMs) || !Number.isFinite(endMs) || endMs <= startMs ||
     typeof event.recurring !== "boolean" || !Array.isArray(event.attendees) || event.attendees.length > UPCOMING_LIMITS.maxAttendees) return undefined;

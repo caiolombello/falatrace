@@ -1,3 +1,4 @@
+import { execFile, spawn } from "node:child_process";
 import { constants, promises as fs } from "node:fs";
 import type { FileHandle } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
@@ -5,6 +6,7 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { getConfigPath } from "./load";
 import { acquireSingleton } from "../runtime/singleton";
+import { hostPlatform, type HostPlatform } from "../runtime/platform";
 
 /**
  * Provider credentials live outside config.json, in private KEY=value files.
@@ -34,7 +36,7 @@ export const SECRET_NAMES = [
 ] as const;
 export type SecretName = typeof SECRET_NAMES[number];
 export type SecretFileName = "secrets.env" | "worker.env" | "calls.env";
-export type SecretSource = "environment" | SecretFileName | "config" | "missing";
+export type SecretSource = "environment" | SecretFileName | "keychain" | "config" | "missing";
 
 const MAX_SECRET_FILE_BYTES = 64 * 1024;
 /**
@@ -297,11 +299,52 @@ export const resolveSecretFrom = (name: string, env: NodeJS.ProcessEnv, states: 
   return fromEnv ? { value: fromEnv, source: "environment" } : { source: "missing" };
 };
 
+/** macOS keeps credentials in the login Keychain: service "falatrace", account the variable name. */
+export const KEYCHAIN_SERVICE = "falatrace";
+export type KeychainReader = (name: SecretName) => Promise<string | undefined>;
+
+/** `security find-generic-password … -w`; nothing when the item is missing, locked or unusable. The value is never logged. */
+export const readKeychainSecret: KeychainReader = async (name) => {
+  const output = await new Promise<string | undefined>((resolve) => {
+    execFile("/usr/bin/security", ["find-generic-password", "-s", KEYCHAIN_SERVICE, "-a", name, "-w"],
+      { timeout: 10_000, maxBuffer: 64 * 1024 }, (error, stdout) => resolve(error ? undefined : String(stdout)));
+  });
+  const value = output?.replace(/\r?\n$/, "").trim();
+  return value && value.length <= MAX_SECRET_LENGTH && !/\p{Cc}/u.test(value) ? value : undefined;
+};
+
+/**
+ * Save a credential in the login Keychain. The value goes to `security -i` on standard input, never on a
+ * command line, and is read back to confirm it arrived whole: the `-w` prompt of `security` silently
+ * keeps only the first 128 characters, shorter than an OpenAI project key.
+ */
+export const writeKeychainSecret = async (name: SecretName, value: unknown, read: KeychainReader = readKeychainSecret): Promise<void> => {
+  const trimmed = validateSecretValue(value);
+  // `security -i` splits its line on blanks and reads quotes and backslashes; API keys use none of them.
+  if (!/^[!-~]+$/.test(trimmed) || /["'\\]/.test(trimmed)) throw new Error("Valor inválido para o Keychain: use uma chave sem espaços, aspas ou barras invertidas.");
+  await new Promise<void>((resolve, reject) => {
+    const child = spawn("/usr/bin/security", ["-i"], { stdio: ["pipe", "ignore", "ignore"] });
+    const timer = setTimeout(() => { child.kill("SIGTERM"); reject(new Error("O Keychain não respondeu.")); }, 15_000);
+    child.once("error", () => { clearTimeout(timer); reject(new Error("O Keychain não respondeu.")); });
+    child.once("exit", () => { clearTimeout(timer); resolve(); });
+    child.stdin.on("error", () => undefined);
+    child.stdin.end(`add-generic-password -U -s ${KEYCHAIN_SERVICE} -a ${name} -w ${trimmed}\n`, "utf8");
+  });
+  if (await read(name) !== trimmed) throw new Error("A chave não foi guardada inteira no Keychain. Nada foi usado.");
+};
+
 export const resolveSecret = async (
   name: SecretName,
   env: NodeJS.ProcessEnv = process.env,
-  files: SecretFiles = getSecretFiles()
-): Promise<ResolvedSecret> => resolveSecretFrom(name, env, await readSecretFiles(files));
+  files: SecretFiles = getSecretFiles(),
+  options: { platform?: HostPlatform; keychain?: KeychainReader } = {}
+): Promise<ResolvedSecret> => {
+  const resolved = resolveSecretFrom(name, env, await readSecretFiles(files));
+  // On macOS the Keychain comes after the environment and the files, which normally do not exist there.
+  if (resolved.value || (options.platform ?? hostPlatform()) !== "darwin") return resolved;
+  const value = await (options.keychain ?? readKeychainSecret)(name);
+  return value ? { value, source: "keychain" } : resolved;
+};
 
 const resolvedValues = new Set<string>();
 
@@ -409,16 +452,24 @@ export const describeCredentials = async (
     configApiKey?: boolean;
     configObsPassword?: boolean;
     files?: SecretFiles;
+    platform?: HostPlatform;
+    keychain?: KeychainReader;
   } = {}
 ): Promise<CredentialStatus> => {
   const states = await readSecretFiles(options.files || getSecretFiles());
   const sessionEnv = options.sessionEnv || process.env;
   const managerEnv = options.managerEnv ?? null;
+  // macOS jobs read the Keychain when the environment and the files have nothing (see resolveSecret).
+  const inKeychain = new Set<string>();
+  if ((options.platform ?? hostPlatform()) === "darwin") {
+    for (const name of SECRET_NAMES) if (await (options.keychain ?? readKeychainSecret)(name)) inKeychain.add(name);
+  }
   const details = SECRET_NAMES.map((name): CredentialReport => {
     const background = resolveSecretFrom(name, unitEnvironment(managerEnv || {}, states, credentialUnitFile(name)), states);
     const session = resolveSecretFrom(name, sessionEnv, states);
     const savedInStudio = !!states.find((state) => state.file === "secrets.env" && state.usable)?.values.get(name);
     const source: SecretSource = background.source !== "missing" ? background.source
+      : inKeychain.has(name) ? "keychain"
       : (name === "OPENAI_API_KEY" && options.configApiKey) || (name === "RECORDING_CLI_OBS_PASSWORD" && options.configObsPassword) ? "config" : "missing";
     return {
       name,

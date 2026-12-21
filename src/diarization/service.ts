@@ -15,6 +15,8 @@ import { DiarizationStore, transcriptChecksum, validSpeakerLabel, type Diarizati
 import { readReviewedView, saveRevision, type RevisionBase, type RevisionHead } from "../revisions";
 import { getServiceLaunchCommand } from "../runtime/launcher";
 import { transientCommand, transientUnitEnvironment } from "../runtime/systemd-units";
+import { launchdUnit, launchTransient, transientActive } from "../runtime/launchd";
+import { type HostPlatform, hostPlatform } from "../runtime/platform";
 import { recordMicrophoneAfterDiarization } from "../speakers/record";
 import { recordVoicesAfterDiarization } from "../speakers/voices";
 import { resolveAnalysisMedia } from "../media-retention/analysis";
@@ -42,6 +44,7 @@ export const resultStatus = (result: DiarizationResult): DiarizationStatus => ({
 
 const unitName = (id: string): string => `recording-cli-diarization-${validateJobId(id)}.service`;
 const unitActive = async (id: string): Promise<boolean> => {
+  if (hostPlatform() === "darwin") return transientActive(launchdUnit(unitName(id)));
   const result = await runCommand("systemctl", ["--user", "show", unitName(id), "--property=ActiveState"], { timeoutMs: 5000 }).catch(() => ({ stdout: "" }));
   return /^ActiveState=(active|activating)$/m.test(result.stdout);
 };
@@ -60,6 +63,8 @@ export type QueueDiarizationDependencies = {
   store?: Pick<DiarizationStore, "read" | "writeOperation">;
   unitActive?: (id: string) => Promise<boolean>;
   run?: typeof runCommand;
+  platform?: HostPlatform;
+  launch?: typeof launchTransient;
 };
 
 export const queueDiarization = async (id: string, dependencies: QueueDiarizationDependencies = {}): Promise<{ id: string; status: "queued" | "review"; unit?: string }> => {
@@ -74,7 +79,9 @@ export const queueDiarization = async (id: string, dependencies: QueueDiarizatio
     await store.writeOperation({ version: 1, jobId: id, state: "running", startedAt: new Date().toISOString() });
     const command = getServiceLaunchCommand();
     try {
-      await (dependencies.run || runCommand)("systemd-run", ["--user", `--unit=${unitName(id)}`, "--collect", "--property=Type=exec", "--property=Nice=10",
+      // On macOS the worker reads the OpenAI key from the Keychain itself; launchd has no memory limit.
+      if ((dependencies.platform ?? hostPlatform()) === "darwin") await (dependencies.launch || launchTransient)(launchdUnit(unitName(id)), [...command, "diarization", "create", id], { nice: 10 });
+      else await (dependencies.run || runCommand)("systemd-run", ["--user", `--unit=${unitName(id)}`, "--collect", "--property=Type=exec", "--property=Nice=10",
         "--property=RuntimeMaxSec=5400", "--property=TimeoutStopSec=30", "--property=UMask=0077", "--property=MemoryMax=1G",
         `--property=EnvironmentFile=-${join(homedir(), ".config/recording-cli/worker.env")}`,
         ...transientUnitEnvironment(), "--description=Identify recording speakers", "--", ...transientCommand([...command, "diarization", "create", id])], { timeoutMs: 15_000 });

@@ -5,6 +5,7 @@ import {
 import type { ChatProvider } from "../assistant/types";
 import type { AppConfig } from "../config/defaults";
 import { runCommand } from "../jobs/command";
+import { openerCommand } from "../runtime/platform";
 import { ASSISTANT_HELP } from "./help";
 import { CLI_MESSAGES, CLI_USAGE, type CliIO, defaultLoadConfig, type Interrupt, parseArgs, printJson, printLine, processInterrupt, processIO } from "./shared";
 
@@ -43,7 +44,7 @@ export const defaultAssistantCliDeps = (): AssistantCliDeps => ({
   logout: () => chatGptLogout(),
   chatgptModels: () => listChatGptModels(),
   ollamaModels: ollamaTags,
-  openUrl: (url) => runCommand("xdg-open", [url], { timeoutMs: 10_000 }).catch(() => undefined),
+  openUrl: (url) => runCommand(openerCommand(), [url], { timeoutMs: 10_000 }).catch(() => undefined),
   interrupt: processInterrupt
 });
 

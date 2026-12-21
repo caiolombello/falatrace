@@ -8,7 +8,9 @@ import {
   validateJobId,
   validateJobRecord
 } from "./types";
+import { launchTransient, transientActive } from "../runtime/launchd";
 import { getServiceLaunchCommand } from "../runtime/launcher";
+import { hostPlatform, type HostPlatform } from "../runtime/platform";
 import { transientCommand, transientUnitEnvironment } from "../runtime/systemd-units";
 
 export type QueueSelectedJobResult = {
@@ -22,10 +24,13 @@ export type QueueSelectedJobDependencies = {
   store?: Pick<JobStore, "get" | "update">;
   unitActive?: (id: string) => Promise<boolean>;
   run?: typeof runCommand;
+  platform?: HostPlatform;
 };
 
 const unitName = (id: string): string =>
   `recording-cli-job-${validateJobId(id)}.service`;
+/** The same unit on macOS, as a launchd job. */
+const macUnitName = (id: string): string => `job-${validateJobId(id)}`;
 
 const launchCommand = (): string[] => getServiceLaunchCommand();
 
@@ -64,7 +69,8 @@ export const queueSelectedJob = async (
   } catch (error) {
     throw new Error("O identificador do job selecionado é inválido.", { cause: error });
   }
-  const unit = unitName(id);
+  const mac = (dependencies.platform ?? hostPlatform()) === "darwin";
+  const unit = mac ? macUnitName(id) : unitName(id);
   const leaseName = `job-queue-${id}`;
   const lease = await acquireSingleton(leaseName).catch((error) => {
     if (error instanceof Error && error.message === `${leaseName} is already running`) {
@@ -79,7 +85,7 @@ export const queueSelectedJob = async (
     const run = dependencies.run || runCommand;
     const job = await readValidatedJob(store, id);
     if (job.state === "completed") return { id, status: "completed" };
-    if (await (dependencies.unitActive || ((jobId) => defaultUnitActive(jobId, run)))(id)) {
+    if (await (dependencies.unitActive || ((jobId) => mac ? transientActive(unit, { run }) : defaultUnitActive(jobId, run)))(id)) {
       return { id, status: "active", unit };
     }
     if (job.state === "processing") {
@@ -100,7 +106,9 @@ export const queueSelectedJob = async (
     }
 
     try {
-      await run(
+      // On macOS the job reads its credentials from the private files itself, and has no memory limit.
+      if (mac) await launchTransient(unit, [...launchCommand(), "jobs", "process", id], { run, nice: 10 });
+      else await run(
         "systemd-run",
         [
           "--user",

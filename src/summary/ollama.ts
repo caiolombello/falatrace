@@ -21,6 +21,29 @@ export const validateOllamaUrl = (value: string): URL => {
   return url;
 };
 
+/**
+ * The schema as Ollama receives it. JSON Schema patterns search the string, but Ollama's MLX engine
+ * (Apple Silicon) matches them against the whole string: the "\\S" that means "not blank" in our
+ * schemas then allows exactly one character, and every title came back as a single letter. This
+ * form means the same either way. Only the request changes; the schemas keep their reviewed bytes.
+ */
+const NOT_BLANK = "[\\s\\S]*\\S[\\s\\S]*";
+export const ollamaFormat = (schema: unknown): unknown => {
+  if (Array.isArray(schema)) return schema.map(ollamaFormat);
+  if (typeof schema !== "object" || schema === null) return schema;
+  return Object.fromEntries(Object.entries(schema).map(([key, value]) =>
+    [key, key === "pattern" && value === "\\S" ? NOT_BLANK : ollamaFormat(value)]));
+};
+
+/**
+ * fetch for an answer that arrives whole after many minutes. Bun gives up on a request that stays
+ * silent for some minutes (360 s measured on 1.4.5) whatever its signal says, and a model that
+ * reasons first on a modest computer answers after that. `timeout: false` (not in Bun's types)
+ * leaves the request's signal as the only limit.
+ */
+export const patientFetch = (url: URL, init: RequestInit & { signal: AbortSignal }): Promise<Response> =>
+  fetch(url, { ...init, timeout: false } as RequestInit);
+
 export const summarizeWithOllama = async (
   config: AppConfig,
   transcript: string,
@@ -36,14 +59,14 @@ export const summarizeWithOllama = async (
   const userContent = buildSummaryUserContent(transcript, context, evidence, config.summary.maxInputCharacters, "characters",
     request?.spec.notesIncluded ? request.notes : undefined);
   const url = new URL("/api/chat", validateOllamaUrl(config.summary.ollamaUrl));
-  const response = await fetch(url, {
+  const response = await patientFetch(url, {
     method: "POST",
     headers: { "content-type": "application/json" },
     redirect: "error",
     body: JSON.stringify({
       model,
       stream: false,
-      format: spec.schema,
+      format: ollamaFormat(spec.schema),
       messages: [
         { role: "system", content: spec.system },
         { role: "user", content: userContent }

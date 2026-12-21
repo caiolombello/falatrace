@@ -144,8 +144,8 @@ const readPrivateFile = async (path: string): Promise<string | undefined> => {
     handle = await fs.open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   } catch (error) {
     if (errorCode(error) === "ENOENT") return undefined;
-    // ELOOP: a symlink (O_NOFOLLOW); ENXIO: a socket, which open() cannot read.
-    if (["ELOOP", "ENXIO"].includes(errorCode(error))) throw new Error(NOTES_ERRORS.unsafeFile);
+    // ELOOP: a symlink (O_NOFOLLOW); ENXIO (EOPNOTSUPP on macOS): a socket, which open() cannot read.
+    if (["ELOOP", "ENXIO", "EOPNOTSUPP"].includes(errorCode(error))) throw new Error(NOTES_ERRORS.unsafeFile);
     throw error;
   }
   try {

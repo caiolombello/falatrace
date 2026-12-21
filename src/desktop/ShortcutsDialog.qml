@@ -68,12 +68,12 @@ FtDialog {
                             Layout.fillWidth: true
                             spacing: 12
                             Accessible.role: Accessible.StaticText
-                            Accessible.name: modelData.keys + ": " + modelData.text
+                            Accessible.name: keys(modelData.keys) + ": " + modelData.text
                             Rectangle {
                                 Layout.preferredWidth: compactLayout ? 130 : 160
                                 implicitHeight: keyLabel.implicitHeight + 8
                                 radius: 6; color: surfaceAlt; border.width: 1; border.color: divider
-                                Label { id: keyLabel; anchors.centerIn: parent; width: parent.width - 12; horizontalAlignment: Text.AlignHCenter; text: parent.parent.modelData.keys; textFormat: Text.PlainText; color: ink; font.family: "monospace"; font.pixelSize: 12; elide: Text.ElideRight }
+                                Label { id: keyLabel; anchors.centerIn: parent; width: parent.width - 12; horizontalAlignment: Text.AlignHCenter; text: keys(parent.parent.modelData.keys); textFormat: Text.PlainText; color: ink; font.family: "monospace"; font.pixelSize: 12; elide: Text.ElideRight }
                             }
                             Label { Layout.fillWidth: true; text: parent.modelData.text; textFormat: Text.PlainText; color: ink; font.pixelSize: 13; wrapMode: Text.WordWrap }
                         }

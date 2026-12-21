@@ -1,7 +1,8 @@
 import {test,expect} from 'bun:test';
 import {promises as fs} from 'node:fs';import {join} from 'node:path';import {tmpdir} from 'node:os';
 const guard=join(import.meta.dir,'../../../scripts/qa-isolation-guard.ts');
-test('QA preload refuses inherited data roots before application import; strace proves no access to synthetic user sentinel',async()=>{
+// strace is a Linux tool.
+test.skipIf(process.platform!=='linux')('QA preload refuses inherited data roots before application import; strace proves no access to synthetic user sentinel',async()=>{
  const sentinel=await fs.mkdtemp(join('/tmp','qa-user-sentinel-')),inside=process.env.FALATRACE_QA_ROOT!;
  try {await fs.writeFile(join(sentinel,'keep'),'synthetic-user-keep');const before=await fs.stat(join(sentinel,'keep'));
  const script=join(inside,'guard-probe.ts'),marker=join(inside,'product-imported');await fs.writeFile(script,`await import(${JSON.stringify(join(import.meta.dir,'../../runtime/heavy-admission.ts'))}).catch(()=>{});await Bun.write(${JSON.stringify(marker)},'product import reached');`);

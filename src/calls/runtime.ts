@@ -24,6 +24,8 @@ import {
 } from "./notifier";
 import { RecordingController } from "../recording/controller";
 import { monitorPipeWire, type AudioRoute } from "./pipewire";
+import { monitorMacAudio } from "./macos";
+import { hostPlatform, type HostPlatform } from "../runtime/platform";
 import { CallStateMachine } from "./stateMachine";
 import {
   logCallEvent,
@@ -56,6 +58,8 @@ type CallMonitorServices = {
   /** Starts processing a job right away (the fast path); defaults to queueSelectedJob. */
   queueJob?: (jobId: string) => Promise<unknown>;
   enqueue?: typeof enqueueRecording;
+  /** The platform whose audio system is observed; the host by default. */
+  platform?: HostPlatform;
 };
 
 /** Why a new automatic recording does not start now. */
@@ -121,12 +125,14 @@ export class CallMonitorRuntime {
   private automationWatcher?: FSWatcher;
   private automationQueue: Promise<void> = Promise.resolve();
   private statusQueue: Promise<void> = Promise.resolve();
+  private readonly platform: HostPlatform;
 
   constructor(
     private readonly config: AppConfig,
     private readonly dryRun: boolean,
     private readonly services: CallMonitorServices = {}
   ) {
+    this.platform = services.platform ?? hostPlatform();
     this.machine = new CallStateMachine(
       config.callDetection.entryDebounceSeconds * 1_000,
       config.callDetection.exitTimeoutSeconds * 1_000
@@ -187,7 +193,8 @@ export class CallMonitorRuntime {
       }
       while (!signal.aborted) {
         try {
-          await (this.services.monitor || monitorPipeWire)((nodes) => this.onNodesChanged(nodes), signal,
+          const monitor = this.services.monitor || (this.platform === "darwin" ? monitorMacAudio : monitorPipeWire);
+          await monitor((nodes) => this.onNodesChanged(nodes), signal,
             routes => {
               for (const route of routes) this.routeVersions[route]++;
               this.scheduleAudioRoutes(routes);
@@ -409,6 +416,8 @@ export class CallMonitorRuntime {
   }
 
   private updateNetworkPolling(): void {
+    // The socket metadata comes from Linux tools (ss and the network probe); macOS has neither.
+    if (this.platform === "darwin" && !this.services.network) return;
     const state = this.machine.getSnapshot().state;
     const shouldPoll = this.observation.active || state !== "IDLE";
     if (!shouldPoll) {

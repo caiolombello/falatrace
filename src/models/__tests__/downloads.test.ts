@@ -158,7 +158,8 @@ test("download state files round-trip and are private", async () => {
   expect(await readDownloadState("ollama", "tiny")).toBeNull();
 });
 
-test("a failing disk ends the download with an error and leaves no partial file", async () => {
+// /dev/full is a Linux device.
+test.skipIf(process.platform !== "linux")("a failing disk ends the download with an error and leaves no partial file", async () => {
   await withDir(async (dir) => {
     const payload = Buffer.from("synthetic ggml payload ".repeat(1000));
     await withSyntheticModel(payload, async () => {

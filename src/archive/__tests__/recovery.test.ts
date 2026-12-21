@@ -174,7 +174,8 @@ test("ignores local, nonfailed, present, and out-of-scope recordings", async () 
   expect(calls).toHaveLength(0);
 });
 
-test("executes the generated recovery shell with a tilde archive in a temporary HOME", async () => {
+// The script runs on the Linux archive host and uses GNU tools (realpath -e, stat -c, sha256sum, mv -T).
+test.skipIf(process.platform !== "linux")("executes the generated recovery shell with a tilde archive in a temporary HOME", async () => {
   const { root, recordingsDir, jobStateDir, config, jobs, archives } = await setup();
   const remoteHome = join(root, "remote-home");
   const job = makeFailedJob(join(recordingsDir, "remote-only.mkv"));

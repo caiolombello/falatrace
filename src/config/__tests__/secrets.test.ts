@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   describeCredentials, parseEnvFile, parseManagerEnvironment, parseSecretLines, readSecret, readSecretFile, redactResolvedSecrets,
-  removeSecret, resolveSecretFrom, setSecret, type SecretFiles
+  removeSecret, resolveSecret, resolveSecretFrom, setSecret, writeKeychainSecret, type SecretFiles, type SecretName
 } from "../secrets";
 
 const withFiles = async (run: (files: SecretFiles, root: string) => Promise<void>) => {
@@ -209,4 +209,35 @@ test("the report names the source background processing uses and flags session-o
 
 test("systemd show-environment output is parsed by name", () => {
   expect(parseManagerEnvironment("HOME=/home/u\nOPENAI_API_KEY='a b'\nbad line\n=x\n")).toEqual({ HOME: "/home/u", OPENAI_API_KEY: "a b" });
+});
+
+test("on macOS a key missing from the environment and the files comes from the Keychain; never on Linux", async () => {
+  await withFiles(async (files) => {
+    const asked: SecretName[] = [];
+    const keychain = async (name: SecretName) => { asked.push(name); return name === "OPENAI_API_KEY" ? "sk-from-keychain" : undefined; };
+    expect(await resolveSecret("OPENAI_API_KEY", {}, files, { platform: "darwin", keychain })).toEqual({ value: "sk-from-keychain", source: "keychain" });
+    expect(await resolveSecret("GEMINI_API_KEY", {}, files, { platform: "darwin", keychain })).toEqual({ source: "missing" });
+    // The environment and the files keep their priority: the Keychain is not even asked.
+    expect(await resolveSecret("OPENAI_API_KEY", { OPENAI_API_KEY: "sk-env" }, files, { platform: "darwin", keychain })).toEqual({ value: "sk-env", source: "environment" });
+    expect(await resolveSecret("OPENAI_API_KEY", {}, files, { platform: "linux", keychain })).toEqual({ source: "missing" });
+    expect(asked).toEqual(["OPENAI_API_KEY", "GEMINI_API_KEY"]);
+  });
+});
+
+test("the settings report a macOS Keychain key without its value, and Linux never asks the Keychain", async () => {
+  await withFiles(async (files) => {
+    const keychain = async (name: SecretName) => name === "OPENAI_API_KEY" ? "sk-from-keychain" : undefined;
+    const mac = await describeCredentials({ sessionEnv: {}, managerEnv: null, files, platform: "darwin", keychain });
+    expect(mac).toMatchObject({ openai: "keychain", gemini: "missing" });
+    expect(JSON.stringify(mac)).not.toContain("sk-from-keychain");
+    const linux = await describeCredentials({ sessionEnv: {}, managerEnv: null, files, platform: "linux", keychain: async () => { throw new Error("must not be asked"); } });
+    expect(linux.openai).toBe("missing");
+  });
+});
+
+test("a value the Keychain cannot take whole is refused before anything runs", async () => {
+  const read = async () => { throw new Error("must not be read"); };
+  for (const bad of ["two words", "quo\"te", "it's", "back\\slash", "", "acentuação"]) {
+    await expect(writeKeychainSecret("OPENAI_API_KEY", bad, read)).rejects.toThrow("Valor inválido");
+  }
 });

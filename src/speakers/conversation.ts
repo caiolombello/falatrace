@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type { AppConfig } from "../config/defaults";
 import { readSecret } from "../config/secrets";
 import { validSpeakerLabel } from "../diarization/store";
+import { ollamaFormat, patientFetch } from "../summary/ollama";
 import { isOllamaCloudModel } from "../summary/ollama-locality";
 
 // Names that the people in the meeting say out loud: introductions and direct
@@ -180,9 +181,9 @@ export const completeWithConfiguredModel = (config: AppConfig): ConversationComp
   const url = new URL("/api/chat", validateOllamaUrl(config.summary.ollamaUrl));
   let response: Response;
   try {
-    response = await fetch(url, {
+    response = await patientFetch(url, {
       method: "POST", headers: { "content-type": "application/json" }, redirect: "error",
-      body: JSON.stringify({ model: destination.model, stream: false, format: CONVERSATION_JSON_SCHEMA,
+      body: JSON.stringify({ model: destination.model, stream: false, format: ollamaFormat(CONVERSATION_JSON_SCHEMA),
         messages: [{ role: "system", content: system }, { role: "user", content: user }], options: { temperature: 0 } }),
       signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15 * 60 * 1000)]) : AbortSignal.timeout(15 * 60 * 1000)
     });

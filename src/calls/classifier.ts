@@ -1,13 +1,17 @@
 import {
   CALL_APPLICATIONS,
   CALL_APPLICATION_IDENTITIES,
-  matchCallApplication
+  matchCallApplication,
+  matchMacCallApplication
 } from "./apps";
 import type {
   CallApplication,
   DetectionObservation,
   PipeWireNodeRecord
 } from "./types";
+
+/** The property a macOS audio process node carries: the bundle id of the app responsible for it. */
+export const MAC_APP_BUNDLE = "macos.app-bundle";
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -55,14 +59,17 @@ const identifyApplication = (
   props: Record<string, unknown>,
   enabledApps: Partial<Record<CallApplication, boolean>>
 ): CallApplication | null =>
-  matchCallApplication(
-    {
-      binary: optionalString(props["application.process.binary"]),
-      name: optionalString(props["application.name"]),
-      id: optionalString(props["application.id"])
-    },
-    enabledApps
-  );
+  // Nodes from the macOS monitor carry the responsible app's bundle id instead of PipeWire metadata.
+  typeof props[MAC_APP_BUNDLE] === "string"
+    ? matchMacCallApplication(optionalString(props[MAC_APP_BUNDLE]), enabledApps)
+    : matchCallApplication(
+      {
+        binary: optionalString(props["application.process.binary"]),
+        name: optionalString(props["application.name"]),
+        id: optionalString(props["application.id"])
+      },
+      enabledApps
+    );
 
 type ApplicationSignals = {
   inputAudio: number[];

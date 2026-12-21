@@ -11,6 +11,7 @@ import { JobStore } from "../jobs/store";
 import { RecordingController } from "../recording/controller";
 import { RecordingSessionStore } from "../recording/session";
 import { acquireSingleton } from "../runtime/singleton";
+import { hostPlatform, type HostPlatform } from "../runtime/platform";
 import { readTimeEntryCounts } from "../timesheet/store";
 import {
   presentTrayStatus,
@@ -146,8 +147,20 @@ export const launchRecordingStudio = async (
     options: { timeoutMs: number }
   ) => Promise<unknown> = runCommand,
   /** Passed to the Studio after its own arguments, e.g. a validated falatrace:// link. */
-  extraArgs: string[] = []
+  extraArgs: string[] = [],
+  platform: HostPlatform = hostPlatform()
 ): Promise<void> => {
+  // macOS: the installed app, through Launch Services (which also brings an open Studio forward).
+  if (platform === "darwin") {
+    // Where make install-studio puts it (src/desktop/install-macos.ts), not imported to keep the tray light.
+    const app = launcher ?? join(homedir(), "Applications", "FalaTrace.app");
+    if (!(await fs.stat(join(app, "Contents", "Info.plist")).then(() => true, () => false))) {
+      throw new Error(`FalaTrace Studio não está instalado em ${app}. A partir do código-fonte, rode make install-studio.`);
+    }
+    await runner("/usr/bin/open", ["-a", app, ...(extraArgs.length ? ["--args", ...extraArgs] : [])], { timeoutMs: 15_000 })
+      .catch(() => { throw new Error("Não foi possível abrir o FalaTrace Studio."); });
+    return;
+  }
   const command = launcher ?? await findStudioLauncher();
   if (!(await isExecutable(command))) {
     throw new Error(

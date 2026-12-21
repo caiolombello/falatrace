@@ -68,7 +68,7 @@ Values are listed as accepted by the Studio. Defaults are what a missing key mea
 | `callDetection.entryDebounceSeconds` | 1–120 | 5 | Confirm the call after this long. |
 | `callDetection.exitTimeoutSeconds` | 1–300 | 15 | End after the app stops using the microphone for this long. |
 
-App ids on by default: `slack`, `zen`, `helium`, `chromium`, `chrome`, `brave`, `edge`, `vivaldi`, `opera`, `firefox`, `zoom`, `teams`. Off by default because they also carry personal calls: `discord`, `signal`, `telegram`, `element`.
+App ids on by default: `slack`, `zen`, `helium`, `chromium`, `chrome`, `brave`, `edge`, `vivaldi`, `opera`, `firefox`, `zoom`, `teams`. Off by default because they also carry personal calls: `discord`, `signal`, `telegram`, `element`. On macOS only, also on by default: `safari`, `orion` (WebKit browsers).
 
 ### Capture and audio
 
@@ -255,6 +255,7 @@ falatrace google disconnect
 | `aiContext.maxCharactersPerClient` | 8,000–200,000 | 18,000 | |
 | `calendar.enabled` | true, false | false | Reads the GNOME Calendar event title when a recording is queued. |
 | `calendar.kde` | true, false | false | Reads KOrganizer's calendars (KDE) for the event title when a recording is queued, and for reminders and pre-meeting briefs. FalaTrace opens Akonadi's SQLite database read-only and reads only the calendars checked in KOrganizer (`korganizerrc`); recurring events, moved and cancelled occurrences and declined invitations are handled. Akonadi on MySQL or PostgreSQL is not supported. |
+| `calendar.macos` | true, false | false | macOS only. Reads the macOS Calendar, every account added to it (iCloud, Google, Exchange…), for the event title and invited names when a recording is queued. The native helper reads it through EventKit, so the system asks once for Calendar access for "FalaTrace"; nothing leaves the computer. Events of other people's calendars shown in the Calendar app, all-day, cancelled and declined events are left out. Accounts synced from Google usually carry e-mails without names, and only names are used. Reminders before meetings are not available on macOS yet. |
 | `speakers.voices` | true, false | false | Recognizes known voices and learns from speaker names you confirm. Needs voice recognition from Models. Stores 512-number signatures per person in `~/.local/share/recording-cli/voices/profiles.json` (0600), never audio; a voice that identifies someone is biometric data under the LGPD. Manage or delete them in Models › Known voices or with `falatrace voices`. |
 
 ### Advanced

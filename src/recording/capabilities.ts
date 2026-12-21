@@ -3,6 +3,9 @@ import type { AppConfig } from "../config/defaults";
 import { resolveExecutable, resolveObsLaunchSpec } from "./obsLauncher";
 import { inspectAudioSources, resolveGpuRecorder } from "./capture";
 import { runCommand } from "../jobs/command";
+import { MAC_HELPER_MISSING, resolveMacHelper } from "../macos/helper";
+import { hostPlatform, type HostPlatform } from "../runtime/platform";
+import { inspectMacAudioSources, MAC_CAPTURE_ERRORS } from "./macos-capture";
 
 export type RecordingCapabilities = {
   sessionType: string;
@@ -24,6 +27,8 @@ export type RecordingCapabilities = {
     systemctl?: boolean;
     pactl?: boolean;
     ffprobe?: boolean;
+    /** The native helper, looked for on macOS only. */
+    macHelper?: boolean;
   };
   portals: {
     desktop: boolean;
@@ -38,6 +43,7 @@ export type CapabilityProbe = {
   commandExists?: (name: string) => Promise<boolean>;
   pathExists?: (path: string) => Promise<boolean>;
   obsLauncher?: () => Promise<"native" | "flatpak" | null>;
+  platform?: HostPlatform;
 };
 
 const defaultPathExists = async (path: string): Promise<boolean> =>
@@ -103,7 +109,8 @@ export const detectRecordingCapabilities = async (
       xrandr: available.xrandr,
       xdotool: available.xdotool,
       systemdRun: available["systemd-run"], systemctl: available.systemctl,
-      pactl: available.pactl, ffprobe: available.ffprobe
+      pactl: available.pactl, ffprobe: available.ffprobe,
+      ...((probe.platform ?? hostPlatform(env)) === "darwin" ? { macHelper: (await resolveMacHelper(env)) !== null } : {})
     },
     portals: {
       desktop: portalDesktop,
@@ -218,8 +225,16 @@ export const assertBackendCompatible = (
 
 export const resolveConfiguredBackend = (
   config: AppConfig,
-  capabilities: RecordingCapabilities
+  capabilities: RecordingCapabilities,
+  platform: HostPlatform = hostPlatform()
 ): EffectiveRecordingBackend => {
+  if (platform === "darwin" && (config.backend === "audio" || config.backend === "gpu-screen-recorder")) {
+    if (config.backend !== "audio") throw new Error(MAC_CAPTURE_ERRORS.screenUnsupported);
+    if (!capabilities.commands.ffmpeg || !capabilities.commands.ffprobe) throw new Error(MAC_CAPTURE_ERRORS.ffmpegMissing);
+    if (!capabilities.commands.macHelper) throw new Error(MAC_HELPER_MISSING);
+    if (config.capture.audioSource === "none") throw new Error("Audio recording requires microphone or desktop audio");
+    return "audio";
+  }
   if (config.backend === "audio" || config.backend === "gpu-screen-recorder") {
     if (!capabilities.commands.ffmpeg || !capabilities.commands.ffprobe ||
       !capabilities.commands.systemdRun || !capabilities.commands.systemctl) {
@@ -261,13 +276,14 @@ export const resolveConfiguredBackend = (
 
 export const diagnoseRecordingBackend = async (
   config: AppConfig,
-  capabilities?: RecordingCapabilities
+  capabilities?: RecordingCapabilities,
+  platform: HostPlatform = hostPlatform()
 ): Promise<Record<string, unknown>> => {
-  const detected = capabilities || await detectRecordingCapabilities();
+  const detected = capabilities || await detectRecordingCapabilities({ platform });
   let selectedBackend: EffectiveRecordingBackend | null = null;
   let blockedReason: string | null = null;
   try {
-    selectedBackend = resolveConfiguredBackend(config, detected);
+    selectedBackend = resolveConfiguredBackend(config, detected, platform);
   } catch (err) {
     blockedReason = err instanceof Error ? err.message : String(err);
   }
@@ -277,7 +293,7 @@ export const diagnoseRecordingBackend = async (
   let videoCodecs: string[] | undefined;
   let gpuRecorderVersion: string | undefined;
   if (!capabilities) {
-    audio = await inspectAudioSources(config.capture).catch((err) => {
+    audio = await (platform === "darwin" ? inspectMacAudioSources(config.capture) : inspectAudioSources(config.capture)).catch((err) => {
       warnings.push(err instanceof Error ? err.message : String(err));
       return null;
     });

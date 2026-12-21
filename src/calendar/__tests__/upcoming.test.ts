@@ -18,10 +18,10 @@ const T0 = Date.parse("2026-10-25T12:00:00.000Z");
 const at = (minutes: number): number => T0 + minutes * 60_000;
 const iso = (minutes: number): string => new Date(at(minutes)).toISOString();
 
-const config = (options: { google?: boolean; gnome?: boolean; kde?: boolean } = {}): AppConfig => {
+const config = (options: { google?: boolean; gnome?: boolean; kde?: boolean; macos?: boolean } = {}): AppConfig => {
   const value = structuredClone(DEFAULT_CONFIG);
   value.google = { clientId: options.google ? CLIENT : "", calendar: options.google === true };
-  value.calendar = { enabled: options.gnome === true, kde: options.kde === true };
+  value.calendar = { enabled: options.gnome === true, kde: options.kde === true, macos: options.macos === true };
   return value;
 };
 const kdeEvent = (id: string, title: string, start: number, end: number, extra: Partial<KdeCalendarEvent> = {}): KdeCalendarEvent =>
@@ -262,6 +262,37 @@ describe("listing upcoming events", () => {
     expect(daily.eventIdHash).toBe(hashCalendarIdWithSalt("akonadi:a@x\nuid2\n20261025T140000Z", SALT));
     expect(daily.attendees).toEqual([{ name: "Ana", self: false }, { name: "Caio", self: true }]);
     expect(validateUpcomingEvent(daily)).toEqual(daily);
+  });
+
+  test("macOS Calendar events keep their series and invited names, drop declined ones, and give way to Google's copy", async () => {
+    expect(upcomingEventSources(config({ macos: true }))).toEqual(["macos-calendar"]);
+    expect(upcomingEventSources(config())).toEqual([]);
+    const events = await listUpcomingEvents(config({ google: true, macos: true }), {
+      ...range,
+      deps: {
+        salt: async () => SALT,
+        google: async () => [googleEvent("g1", 30, 60, { title: "Revisão Semanal" })],
+        macos: async () => [
+          kdeEvent("eventkit:cal\nuid1", "Revisão semanal", 30, 60),
+          kdeEvent(`eventkit:cal\nuid2\n${at(120)}`, "Daily", 120, 135, { recurring: true, seriesId: "eventkit:cal\nuid2", attendees: [{ name: "Ana", self: false }] }),
+          kdeEvent("eventkit:cal\nuid3", "Recusada", 90, 100, { selfDeclined: true })
+        ]
+      }
+    });
+    expect(events.map((event) => [event.source, event.title])).toEqual([["google-calendar", "Revisão Semanal"], ["macos-calendar", "Daily"]]);
+    const daily = events[1]!;
+    expect(daily.seriesIdHash).toBe(hashCalendarIdWithSalt("eventkit:cal\nuid2", SALT));
+    expect(daily.attendees).toEqual([{ name: "Ana", self: false }]);
+    expect(validateUpcomingEvent(daily)).toEqual(daily);
+  });
+
+  test("a missing macOS Calendar permission is said as such when it is the only calendar", async () => {
+    await expect(listUpcomingEvents(config({ macos: true }), {
+      ...range, deps: { salt: async () => SALT, macos: async () => { throw new Error(UPCOMING_ERRORS.macosAccess); } }
+    })).rejects.toThrow(UPCOMING_ERRORS.macosAccess);
+    await expect(listUpcomingEvents(config({ macos: true }), {
+      ...range, deps: { salt: async () => SALT, macos: async () => { throw new Error("helper crashed"); } }
+    })).rejects.toThrow(UPCOMING_ERRORS.unavailable);
   });
 
   test("one calendar failing is reported while the other still answers; all failing throws", async () => {

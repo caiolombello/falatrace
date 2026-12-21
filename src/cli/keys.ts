@@ -1,9 +1,10 @@
 import { loadConfig } from "../config/load";
-import { getSecretFiles, isSecretName, parseManagerEnvironment, removeSecret, setSecret, type SecretName } from "../config/secrets";
+import { KEYCHAIN_SERVICE, getSecretFiles, isSecretName, writeKeychainSecret, parseManagerEnvironment, removeSecret, setSecret, type SecretName } from "../config/secrets";
 import { readCredentialStatus } from "../config/settings";
 import { defaultKeyTestDeps, testProviderKey } from "../config/credential-test";
 import { runCommand } from "../jobs/command";
 import { acquireSingleton } from "../runtime/singleton";
+import { hostPlatform, type HostPlatform } from "../runtime/platform";
 
 export const KEYS_HELP = `API keys (stored in a private secrets.env; values are never printed):
   keys status                    Where each key comes from for background processing
@@ -33,6 +34,7 @@ const readStdin = async (): Promise<string> => {
 export type KeysCliDeps = {
   readValue: () => Promise<string>;
   setSecret: typeof setSecret;
+  setKeychain: (name: SecretName, value: string) => Promise<void>;
   removeSecret: typeof removeSecret;
   lock: (name: string) => Promise<{ release: () => Promise<void> }>;
   captureActive: () => Promise<boolean>;
@@ -41,6 +43,7 @@ export type KeysCliDeps = {
 export const defaultKeysCliDeps: KeysCliDeps = {
   readValue: readStdin,
   setSecret,
+  setKeychain: (name, value) => writeKeychainSecret(name, value),
   removeSecret,
   lock: acquireSingleton,
   captureActive: async () => {
@@ -64,7 +67,7 @@ const keyChange = async <T>(name: SecretName, deps: KeysCliDeps, change: () => P
   }
 };
 
-export const runKeysCli = async (args: string[], deps: KeysCliDeps = defaultKeysCliDeps): Promise<void> => {
+export const runKeysCli = async (args: string[], deps: KeysCliDeps = defaultKeysCliDeps, platform: HostPlatform = hostPlatform()): Promise<void> => {
   const [, subcommand, name] = args;
   if (subcommand === "status" || !subcommand) {
     const { config } = await loadConfig();
@@ -77,6 +80,12 @@ export const runKeysCli = async (args: string[], deps: KeysCliDeps = defaultKeys
     if (process.stdin.isTTY) process.stderr.write(`Cole o valor de ${name} e pressione Ctrl+D: `);
     // Read before the capture lock is taken: waiting for the value never holds up a capture.
     const value = await deps.readValue();
+    // macOS keeps credentials in the Keychain, never in a file.
+    if (platform === "darwin") {
+      await keyChange(name, deps, () => deps.setKeychain(name, value));
+      console.log(JSON.stringify({ name, saved: true, keychain: { service: KEYCHAIN_SERVICE, account: name } }));
+      return;
+    }
     await keyChange(name, deps, () => deps.setSecret(name, value));
     console.log(JSON.stringify({ name, saved: true, file: getSecretFiles()["secrets.env"] }));
     return;

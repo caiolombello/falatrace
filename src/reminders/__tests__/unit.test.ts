@@ -90,6 +90,12 @@ describe("install and uninstall", () => {
     await expect(installRemindersService(config({ gnome: false }), { run, unitDir: await tempDir() })).rejects.toThrow(REMINDERS_UNIT_ERRORS.noCalendar);
   });
 
+  test("on macOS the service is refused with a clear message and there is nothing to uninstall", async () => {
+    const run = async () => { throw new Error("must not run"); };
+    await expect(installRemindersService(config(), { run, unitDir: await tempDir(), platform: "darwin" })).rejects.toThrow(REMINDERS_UNIT_ERRORS.unsupportedPlatform);
+    expect(await uninstallRemindersService({ run, platform: "darwin" })).toBe(REMINDERS_UNIT);
+  });
+
   test("uninstall tolerates a missing unit but stops on any other failure, before removing the file", async () => {
     const unitDir = await tempDir();
     const path = join(unitDir, REMINDERS_UNIT);

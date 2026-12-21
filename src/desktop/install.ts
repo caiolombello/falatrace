@@ -244,9 +244,13 @@ export const uninstallStudio = async (options: Pick<InstallOptions, "paths" | "l
 
 if (import.meta.main) {
   const args = process.argv.slice(2);
-  const run = args.includes("--uninstall")
-    ? uninstallStudio()
-    : installStudio({ replace: args.includes("--replace") });
+  const repo = resolve(import.meta.dir, "../..");
+  const mac = process.platform === "darwin" ? await import("./install-macos") : null;
+  const run = mac
+    ? (args.includes("--uninstall") ? mac.uninstallMacStudio() : mac.installMacStudio({ repo, build: defaultBuild(repo), replace: args.includes("--replace") }))
+    : args.includes("--uninstall")
+      ? uninstallStudio()
+      : installStudio({ replace: args.includes("--replace") });
   await run.catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : String(error));
     process.exit(1);

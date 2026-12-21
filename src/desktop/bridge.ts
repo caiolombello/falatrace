@@ -24,7 +24,9 @@ import { getDefaultJobStateDir, hashFile, JobStore } from "../../src/jobs/store"
 import type { JobRecord, Transcript } from "../../src/jobs/types";
 import { runCommand } from "../../src/jobs/command";
 import { buildLibrary, readArtifact, assertExistingJobArtifactPath, assertExistingManagedPath, type LibraryEntry } from "../../src/tui/library";
-import { queuePlayback, readPlayback } from "./playback";
+import { macPlaybackCopy, queuePlayback, readPlayback } from "./playback";
+import { macNativePlayable } from "./playable-macos";
+import { hostPlatform } from "../runtime/platform";
 import { readLibrarySnapshot, writeLibrarySnapshot } from "./library-snapshot";
 import { readReleaseInfo } from "./release-info";
 import { parsePlayerTranscript, type PlayerTranscript } from "../../src/player/transcript";
@@ -355,6 +357,8 @@ const resolvePlayback = async (key: string): Promise<unknown> => {
   const stat = await fs.lstat(entry.sourcePath).catch(() => null);
   if (stat?.isFile() && !stat.isSymbolicLink()) {
     await assertExistingManagedPath(config, entry.sourcePath);
+    // macOS cannot open Matroska: a background worker makes a playable copy first.
+    if (hostPlatform() === "darwin" && !macNativePlayable(entry.sourcePath)) return queuePlayback(entry.sourcePath);
     return { key: entry.sourcePath, state: "completed", location: "local", path: entry.sourcePath };
   }
   // Audio-only retention: the kept audio (every track) plays here, even when an archive copy exists.
@@ -364,7 +368,8 @@ const resolvePlayback = async (key: string): Promise<unknown> => {
     const evidence = await resolveMediaEvidence(job, { needs: "audio", verifyHash: false });
     if (evidence.ok && evidence.kind === "retained-audio") {
       await assertExistingManagedPath(config, evidence.path);
-      return { key: entry.sourcePath, state: "completed", location: "audio-only", path: evidence.path };
+      const path = hostPlatform() === "darwin" ? await macPlaybackCopy(evidence.path) : evidence.path;
+      return { key: entry.sourcePath, state: "completed", location: "audio-only", path };
     }
   }
   return queuePlayback(entry.sourcePath);
@@ -694,6 +699,9 @@ const handle = async (request: Request): Promise<unknown> => {
   return subtitles(request.key);
 };
 export const runDesktopBridge = async (): Promise<void> => {
+  // stdout carries only the protocol, and the Studio drops the service on any other line: what the
+  // library code prints (such as "Processing job queued" when a capture stops) goes to stderr.
+  console.log = console.info = console.debug = (...args: unknown[]) => console.error(...args);
   const pending = new Set<Promise<void>>();
   // Links from notifications are queued for this Studio while it runs. The library index catches up in the
   // background from the Studio's first `list` (sent at startup) or page read, so reads like onboarding never

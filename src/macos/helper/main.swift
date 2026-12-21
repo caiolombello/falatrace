@@ -1,0 +1,71 @@
+// FalaTrace helper for macOS: what needs the system's own audio interfaces.
+//
+//   falatrace-helper devices
+//   falatrace-helper watch
+//   falatrace-helper calendar --from <ISO 8601> --to <ISO 8601> [--output <path>]
+//   falatrace-helper capture [--microphone <uid|default>] [--desktop] [--status-file <path>] -- <encoder> <args…>
+//   falatrace-helper version
+import Foundation
+
+setvbuf(stderr, nil, _IONBF, 0)
+
+func usage(_ message: String) -> Never {
+  logEvent("usage", ["message": message])
+  exit(ExitCode.usage)
+}
+
+var arguments = Array(CommandLine.arguments.dropFirst())
+guard !arguments.isEmpty else { usage("command required: devices, watch, calendar, capture or version") }
+let command = arguments.removeFirst()
+
+switch command {
+case "version":
+  print(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "development")
+case "devices":
+  writeJSON(devicesReport())
+case "watch":
+  guard arguments.isEmpty else { usage("watch takes no options") }
+  watchProcesses()
+case "calendar":
+  var from: Date?
+  var to: Date?
+  var output: String?
+  while !arguments.isEmpty {
+    let argument = arguments.removeFirst()
+    if argument == "--output" {
+      guard !arguments.isEmpty, arguments[0].hasPrefix("/") else { usage("--output needs an absolute path") }
+      output = arguments.removeFirst()
+      continue
+    }
+    guard argument == "--from" || argument == "--to" else { usage("unknown option \(argument)") }
+    guard !arguments.isEmpty, let date = parseCalendarDate(arguments.removeFirst()) else { usage("\(argument) needs an ISO 8601 time") }
+    if argument == "--from" { from = date } else { to = date }
+  }
+  guard let from, let to, to > from, to.timeIntervalSince(from) <= 24 * 60 * 60 else { usage("calendar needs --from and --to, at most 24 hours apart") }
+  calendarEvents(from: from, to: to, output: output)
+case "capture":
+  var options = CaptureOptions()
+  while !arguments.isEmpty {
+    let argument = arguments.removeFirst()
+    switch argument {
+    case "--microphone":
+      guard !arguments.isEmpty else { usage("--microphone needs a device UID or default") }
+      options.microphone = arguments.removeFirst()
+    case "--desktop":
+      options.desktop = true
+    case "--status-file":
+      guard !arguments.isEmpty else { usage("--status-file needs a path") }
+      options.statusPath = arguments.removeFirst()
+    case "--":
+      options.command = arguments
+      arguments = []
+    default:
+      usage("unknown option \(argument)")
+    }
+  }
+  guard options.microphone != nil || options.desktop else { usage("nothing to capture: pass --microphone or --desktop") }
+  guard let encoder = options.command.first, encoder.hasPrefix("/") else { usage("an absolute encoder command is required after --") }
+  CaptureSession(options).run()
+default:
+  usage("unknown command \(command)")
+}

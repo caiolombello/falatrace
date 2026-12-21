@@ -7,7 +7,7 @@ DIST_DIR := dist
 ENTRY := $(DIST_DIR)/index.js
 STANDALONE_ENTRY := $(DIST_DIR)/$(APP_NAME)
 
-.PHONY: help install-deps install-cli install uninstall build build-standalone install-studio uninstall-studio
+.PHONY: help install-deps install-cli install uninstall build build-standalone install-studio uninstall-studio install-helper
 
 help:
 	@echo "Targets:"
@@ -20,6 +20,7 @@ help:
 	@echo "  install-studio  Build the Studio with local Qt and add launcher, menu entry and icon"
 	@echo "                  (needs install-cli; REPLACE=1 replaces a launcher another installer wrote)"
 	@echo "  uninstall-studio Remove only what install-studio created"
+	@echo "  install-helper  macOS only: build the audio helper app and install it for this user"
 
 install-deps:
 	sudo apt-get update
@@ -48,3 +49,7 @@ install-studio: install-cli
 
 uninstall-studio:
 	INSTALL_PREFIX="$(INSTALL_PREFIX)" bun run src/desktop/install.ts --uninstall
+
+# macOS: the app that records the microphone and the system audio (needs the Xcode Command Line Tools).
+install-helper:
+	bun run src/macos/build.ts --install
