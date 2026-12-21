@@ -12,7 +12,7 @@ AbstractButton {
     focusPolicy: Qt.StrongFocus
     hoverEnabled: true
     Accessible.role: Accessible.Button
-    Accessible.name: placeholder + " (Ctrl+J)"
+    Accessible.name: placeholder + " (" + keys("Ctrl+J") + ")"
     onClicked: askPanel.openWith(askPanel.viewScope(), "", null)
     background: Rectangle {
         radius: 12
@@ -24,6 +24,6 @@ AbstractButton {
         spacing: 10
         FtIcon { name: "spark"; tint: accent; size: 16; Layout.leftMargin: 14 }
         Label { text: askBar.placeholder; textFormat: Text.PlainText; color: muted; font.pixelSize: 14; elide: Text.ElideRight; Layout.fillWidth: true }
-        Label { visible: !compactLayout; text: "Ctrl+J"; textFormat: Text.PlainText; color: muted; font.pixelSize: 12; Layout.rightMargin: 14 }
+        Label { visible: !compactLayout; text: keys("Ctrl+J"); textFormat: Text.PlainText; color: muted; font.pixelSize: 12; Layout.rightMargin: 14 }
     }
 }

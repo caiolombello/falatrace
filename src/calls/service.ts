@@ -2,6 +2,8 @@ import { promises as fs } from "node:fs";
 import { join } from "node:path";
 import type { AppConfig } from "../config/defaults";
 import { runCommand } from "../jobs/command";
+import { agentPath, installAgent, removeAgent, type AgentOptions } from "../runtime/launchd";
+import { hostPlatform, type HostPlatform } from "../runtime/platform";
 import { createUnitWritablePaths, execStart, isMissingUnitError, persistentUnitEnvironment, persistentUnitWritablePaths, quoteSystemd, serviceLaunchCommand, userUnitDir } from "../runtime/systemd-units";
 
 const getLaunchCommand = (): string[] => serviceLaunchCommand();
@@ -19,10 +21,15 @@ export const buildCallMonitorUnit = (config: AppConfig, launchCommand = getLaunc
   return `[Unit]\nDescription=FalaTrace call monitor\nAfter=graphical-session.target pipewire.service wireplumber.service recording-cli-network-probe.service\nWants=recording-cli-network-probe.service\nPartOf=graphical-session.target\n\n[Service]\nType=simple\nExecStart=${execStart([...launchCommand, "calls", "run"])}\nEnvironmentFile=-%h/.config/recording-cli/calls.env\n${persistentUnitEnvironment(env)}Restart=on-failure\nRestartSec=5\nNoNewPrivileges=yes\nPrivateTmp=yes\nProtectSystem=strict\nProtectHome=read-only\nReadWritePaths=%h/.local/state/recording-cli %h/.local/share/recording-cli/jobs %h/.local/share/recording-cli/calendar-links %h/.local/share/recording-cli/notes ${quoteSystemd(config.recordingsDir)}${persistentUnitWritablePaths(["state", "data/jobs", "data/calendar-links", "data/notes"], env)}\nRestrictAddressFamilies=AF_UNIX AF_INET AF_INET6\nUMask=0077\n\n[Install]\nWantedBy=default.target\n`;
 };
 
-export const installCallMonitorService = async (config: AppConfig): Promise<string> => {
+/** The launchd agent that runs the monitor on macOS. */
+export const CALLS_AGENT = "calls";
+
+export const installCallMonitorService = async (config: AppConfig, platform: HostPlatform = hostPlatform(), agent: AgentOptions = {}): Promise<string> => {
   if (!config.callDetection.enabled) {
     throw new Error("Set callDetection.enabled=true before installing the call monitor service");
   }
+  // macOS: an agent launchd keeps running from login, started again when it ends.
+  if (platform === "darwin") return installAgent(CALLS_AGENT, [...getLaunchCommand(), "calls", "run"], { ...agent, keepAlive: true });
   const unitDir = await userUnitDir();
   const unitPath = join(unitDir, CALLS_UNIT);
   await fs.mkdir(unitDir, {
@@ -44,7 +51,11 @@ export const installCallMonitorService = async (config: AppConfig): Promise<stri
  * it started with, so only a unit that is already gone lets removal go on; any other failure stops
  * here, before the files are removed and the monitor reported disabled.
  */
-export const uninstallCallMonitorService = async (run: typeof runCommand = runCommand): Promise<string> => {
+export const uninstallCallMonitorService = async (run: typeof runCommand = runCommand, platform: HostPlatform = hostPlatform(), agent: AgentOptions = {}): Promise<string> => {
+  if (platform === "darwin") {
+    await removeAgent(CALLS_AGENT, { ...agent, run: agent.run ?? run });
+    return agentPath(CALLS_AGENT, agent);
+  }
   const unlessMissing = (error: unknown): void => { if (!isMissingUnitError(error)) throw error; };
   await run("systemctl", ["--user", "disable", "--now", CALLS_UNIT]).catch(unlessMissing);
   await run("systemctl", ["--user", "stop", NETWORK_PROBE_UNIT]).catch(unlessMissing);

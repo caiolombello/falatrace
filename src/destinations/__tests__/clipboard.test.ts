@@ -112,6 +112,14 @@ describe("desktop helpers", () => {
     expect(await copyToSystemClipboard("x", { run: recorder(["wl-copy"]).run, env: { WAYLAND_DISPLAY: "w" } })).toBeUndefined();
   });
 
+  test("on macOS the clipboard is pbcopy, told to read UTF-8, with no display to look for", async () => {
+    const seen: Array<{ command: string; args: string[]; input: string; ctype?: string }> = [];
+    const run: RunWithInput = async (command, args, input, options) => { seen.push({ command, args, input, ctype: options.env?.LC_CTYPE }); };
+    expect(await copyToSystemClipboard("ação ✓", { run, env: {}, platform: "darwin" })).toBe("pbcopy");
+    expect(seen).toEqual([{ command: "pbcopy", args: [], input: "ação ✓", ctype: "UTF-8" }]);
+    expect(await copyToSystemClipboard("x", { run: recorder(["pbcopy"]).run, env: { WAYLAND_DISPLAY: "w" }, platform: "darwin" })).toBeUndefined();
+  });
+
   test("privateShareDir prefers XDG_RUNTIME_DIR and falls back to the state folder", async () => {
     const runtime = join(root, "runtime");
     await fs.mkdir(runtime, { mode: 0o700 });

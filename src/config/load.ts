@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import { join,dirname,resolve } from "node:path";
 import { CALL_APPLICATIONS } from "../calls/apps";
+import { hostPlatform } from "../runtime/platform";
 import {
   AI_APP_TARGETS,
   ASSISTANT_ACP_AGENTS,
@@ -258,7 +259,9 @@ export const validateConfig = (config: AppConfig): void => {
   }
   for (const field of ["microphone", "desktop"] as const) {
     // Same characters the Studio lists and accepts (PipeWire/PulseAudio node names may contain +).
-    if (!/^[A-Za-z0-9_.@:+-]{1,300}$/.test(config.capture[field])) {
+    // A macOS device is known by an identifier its maker chose: any text, spaces and slashes included.
+    const deviceName = hostPlatform() === "darwin" ? /^[^\p{Cc}]{1,512}$/u : /^[A-Za-z0-9_.@:+-]{1,300}$/;
+    if (!deviceName.test(config.capture[field])) {
       throw new Error(`capture.${field} must be a single audio device name`);
     }
   }
@@ -332,6 +335,9 @@ export const validateConfig = (config: AppConfig): void => {
   }
   if (typeof config.calendar.kde !== "boolean") {
     throw new Error("calendar.kde must be a boolean");
+  }
+  if (typeof config.calendar.macos !== "boolean") {
+    throw new Error("calendar.macos must be a boolean");
   }
   if (typeof config.speakers.voices !== "boolean") {
     throw new Error("speakers.voices must be a boolean");

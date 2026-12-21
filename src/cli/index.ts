@@ -15,6 +15,7 @@ import { RecordingController } from "../recording/controller";
 import { RecordingSessionStore } from "../recording/session";
 import { checkRecordingAudio } from "../recording/health";
 import { runCommand } from "../jobs/command";
+import { openerCommand } from "../runtime/platform";
 import { diagnoseRecordingBackend } from "../recording/capabilities";
 import { clearState, readState } from "../recording/state";
 import { stopLegacyRecording } from "../recording/legacy-stop";
@@ -1062,7 +1063,7 @@ const main = async (): Promise<void> => {
           // The browser returns to a one-shot server on 127.0.0.1; the code is exchanged with PKCE.
           const flow = await startGoogleConnect({ clientId: config.google.clientId, clientSecret: await readSecret("GOOGLE_CLIENT_SECRET") }, { keepAlive: true });
           console.log(`Abra este endereço no navegador para conectar a conta do Google (válido por 5 minutos):\n${flow.url}`);
-          await runCommand("xdg-open", [flow.url], { timeoutMs: 10_000 }).catch(() => undefined);
+          await runCommand(openerCommand(), [flow.url], { timeoutMs: 10_000 }).catch(() => undefined);
           const token = await flow.done;
           console.log(JSON.stringify({ connected: true, ...(token.email ? { email: token.email } : {}) }));
         } else if (subcommand === "status") {

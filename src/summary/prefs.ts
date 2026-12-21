@@ -131,7 +131,7 @@ const readPrivateFile = async (path: string): Promise<string | undefined> => {
     handle = await fs.open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   } catch (error) {
     if (errorCode(error) === "ENOENT") return undefined;
-    if (["ELOOP", "ENXIO"].includes(errorCode(error))) throw new Error(SUMMARY_PREFS_ERRORS.unsafeFile);
+    if (["ELOOP", "ENXIO", "EOPNOTSUPP"].includes(errorCode(error))) throw new Error(SUMMARY_PREFS_ERRORS.unsafeFile);
     throw error;
   }
   try {

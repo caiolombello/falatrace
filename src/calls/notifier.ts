@@ -1,5 +1,7 @@
 import { runCommand } from "../jobs/command";
 import { transientCommand } from "../runtime/systemd-units";
+import { hostPlatform, type HostPlatform } from "../runtime/platform";
+import { notifyMac } from "../jobs/notify";
 import { callApplicationLabel } from "./apps";
 import type { CallApplication } from "./types";
 
@@ -7,7 +9,9 @@ const appLabel = (app?: CallApplication): string => callApplicationLabel(app) ||
 
 let notificationSequence = 0;
 
-const notify = async (args: string[]): Promise<void> => {
+const notify = async (args: string[], platform: HostPlatform = hostPlatform()): Promise<void> => {
+  // macOS: Notification Center. The last two arguments are the title and the text.
+  if (platform === "darwin") return notifyMac(args[args.length - 2] || "", args[args.length - 1] || "");
   // The call monitor keeps ProtectHome=read-only. Delegate the desktop
   // notification to the user manager so notify-send can access the normal
   // Plasma session without weakening the monitor sandbox.

@@ -15,7 +15,14 @@
 #include <QVariantMap>
 #include <QJSValue>
 #include <QtQuickControls2/QQuickStyle>
+#ifdef __APPLE__
+// No MpvQt on macOS: Qt Multimedia behind the same QML interface.
+#include "mac-video.h"
+using RecordingVideoItem = MacRecordingVideo;
+#else
 #include <MpvQt/mpvabstractitem.h>
+using RecordingVideoItem = MpvAbstractItem;
+#endif
 
 class Bridge : public QObject {
   Q_OBJECT
@@ -149,7 +156,10 @@ private:
 
 int main(int argc, char **argv) {
   qputenv("QT_QUICK_CONTROLS_STYLE", "Basic");
+#ifndef __APPLE__
+  // mpv renders through OpenGL; on macOS Qt Quick keeps its default (Metal).
   QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
+#endif
   QGuiApplication app(argc, argv);
   QQuickStyle::setStyle("Basic");
   app.setApplicationName("FalaTrace Studio");
@@ -161,7 +171,7 @@ int main(int argc, char **argv) {
   const QString root = args[1];
   const bool packaged = args.size() > 3 && args[3] == "--packaged";
   Bridge bridge(args[2], packaged ? QStringList{"desktop", "bridge"} : QStringList{root + "/bridge.ts"});
-  qmlRegisterType<MpvAbstractItem>("Recording", 1, 0, "RecordingVideo");
+  qmlRegisterType<RecordingVideoItem>("Recording", 1, 0, "RecordingVideo");
   QQmlApplicationEngine engine;
   engine.rootContext()->setContextProperty("backend", &bridge);
   engine.rootContext()->setContextProperty("studioBuildId", QString(FALATRACE_BUILD_ID));
@@ -189,7 +199,7 @@ int main(int argc, char **argv) {
     if (!qEnvironmentVariable("RECORDING_DESKTOP_SMOKE_KEY").isEmpty()) {
       QTimer::singleShot(5000, &app, [&] {
         auto window = engine.rootObjects().first();
-        auto video = window->findChild<MpvAbstractItem *>("recordingVideo");
+        auto video = window->findChild<RecordingVideoItem *>("recordingVideo");
         if (!video) return;
         video->setPropertyAsync("mute", true);
         QMetaObject::invokeMethod(window, "seek", Q_ARG(QVariant, 2.0));
@@ -201,7 +211,7 @@ int main(int argc, char **argv) {
       auto window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
       if (!window) { app.exit(4); return; }
       const bool saved = window->grabWindow().save(snapshot);
-      auto video = window->findChild<MpvAbstractItem *>("recordingVideo");
+      auto video = window->findChild<RecordingVideoItem *>("recordingVideo");
       const auto evidence = QJsonObject{{"snapshot", saved}, {"platform", QGuiApplication::platformName()},
         {"backendAvailable", bridge.available()},
         {"pendingRequests", window->property("pending").value<QJSValue>().toVariant().toMap().size()},

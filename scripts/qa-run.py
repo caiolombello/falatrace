@@ -2,9 +2,12 @@
 """Invoke Bun QA only after validating all temporary data paths; use python -I."""
 import os,sys,stat,re,pathlib
 
+# macOS keeps /tmp as a link to /private/tmp; the root must be the real directory there.
+TMP_BASE='/private/tmp' if sys.platform=='darwin' else '/tmp'
+
 def require_isolated(env):
  root=env.get('FALATRACE_QA_ROOT','');nonce=env.get('FALATRACE_QA_NONCE','')
- if env.get('FALATRACE_QA_ISOLATED')!='1' or not pathlib.Path(root).is_absolute() or pathlib.Path(root).parent!=pathlib.Path('/tmp') or not re.fullmatch('[a-f0-9]{32,64}',nonce):raise ValueError('marked temporary HOME/XDG required')
+ if env.get('FALATRACE_QA_ISOLATED')!='1' or not pathlib.Path(root).is_absolute() or pathlib.Path(root).parent!=pathlib.Path(TMP_BASE) or not re.fullmatch('[a-f0-9]{32,64}',nonce):raise ValueError('marked temporary HOME/XDG required')
  values=[env.get(key,'') for key in ['HOME','XDG_CONFIG_HOME','XDG_STATE_HOME','XDG_DATA_HOME','XDG_RUNTIME_DIR','XDG_CACHE_HOME','TMPDIR']]
  # Reject lexical inherited paths BEFORE stat/resolve/Bun startup can access them.
  if any(not value or not pathlib.Path(value).is_absolute() or not str(pathlib.Path(os.path.normpath(value))).startswith(root+'/') for value in values):raise ValueError('inherited or missing HOME/XDG')

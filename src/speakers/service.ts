@@ -11,6 +11,8 @@ import { acquireSingleton } from "../runtime/singleton";
 import { withHeavyAdmission, cliAdmissionWait } from "../runtime/heavy-admission";
 import { getServiceLaunchCommand } from "../runtime/launcher";
 import { transientCommand, transientUnitEnvironment } from "../runtime/systemd-units";
+import { launchdUnit, launchTransient, transientActive } from "../runtime/launchd";
+import { type HostPlatform, hostPlatform } from "../runtime/platform";
 import { readCanonicalTranscript } from "../diarization/service";
 import type { DiarizationResult } from "../diarization/store";
 import {
@@ -29,6 +31,7 @@ import { jobMediaTombstone } from "../media-retention/binding";
 const SHA256 = /^[a-f0-9]{64}$/;
 export const speakerSuggestionUnit = (id: string): string => `recording-cli-speakers-${validateJobId(id)}.service`;
 const unitActive = async (id: string, run: typeof runCommand = runCommand): Promise<boolean> => {
+  if (hostPlatform() === "darwin") return transientActive(launchdUnit(speakerSuggestionUnit(id)));
   const result = await run("systemctl", ["--user", "show", speakerSuggestionUnit(id), "--property=ActiveState"], { timeoutMs: 5000 }).catch(() => ({ stdout: "" }));
   return /^ActiveState=(active|activating)$/m.test(result.stdout);
 };
@@ -47,6 +50,8 @@ export type SpeakerSuggestionDependencies = {
   complete?: ConversationComplete;
   unitActive?: (id: string) => Promise<boolean>;
   run?: typeof runCommand;
+  platform?: HostPlatform;
+  launch?: typeof launchTransient;
   /** Voice recognition: the verified installation (null when absent) and the stores it uses. */
   voiceInstallation?: () => Promise<VoiceInstallation | undefined>;
   voice?: VoiceComputeDependencies;
@@ -198,11 +203,14 @@ export const queueSpeakerSuggestions = async (
     const startedAt = new Date().toISOString();
     await store.writeOperation({ version: 1, jobId: id, state: "running", startedAt, conversation: !!options.conversation });
     try {
-      await (dependencies.run || runCommand)("systemd-run", ["--user", `--unit=${unit}`, "--collect", "--property=Type=exec", "--property=Nice=10",
+      const worker = [...getServiceLaunchCommand(), "speakers", "suggest", id, ...(options.conversation ? ["--conversation", "--consent-key", options.consentKey!] : [])];
+      // On macOS the worker reads its keys from the Keychain itself; launchd has no memory limit.
+      if ((dependencies.platform ?? hostPlatform()) === "darwin") await (dependencies.launch || launchTransient)(launchdUnit(unit), worker, { nice: 10 });
+      else await (dependencies.run || runCommand)("systemd-run", ["--user", `--unit=${unit}`, "--collect", "--property=Type=exec", "--property=Nice=10",
         "--property=RuntimeMaxSec=3600", "--property=TimeoutStopSec=30", "--property=UMask=0077", "--property=MemoryMax=1G",
         `--property=EnvironmentFile=-${join(homedir(), ".config/recording-cli/worker.env")}`,
         ...transientUnitEnvironment(), "--description=Suggest recording speaker names", "--",
-        ...transientCommand([...getServiceLaunchCommand(), "speakers", "suggest", id, ...(options.conversation ? ["--conversation", "--consent-key", options.consentKey!] : [])])], { timeoutMs: 15_000 });
+        ...transientCommand(worker)], { timeoutMs: 15_000 });
     } catch {
       await store.writeOperation({ version: 1, jobId: id, state: "failed", startedAt, conversation: !!options.conversation, message: SPEAKER_MESSAGES.startFailed });
       throw new Error(SPEAKER_MESSAGES.startFailed);

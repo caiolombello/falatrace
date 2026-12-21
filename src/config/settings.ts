@@ -1,7 +1,7 @@
 import { constants, promises as fs } from "node:fs";
 import { isIPv6 } from "node:net";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
-import { CALL_APPLICATIONS, CALL_APPLICATION_IDENTITIES } from "../calls/apps";
+import { CALL_APPLICATIONS, CALL_APPLICATION_IDENTITIES, callApplicationLabel, platformCallApplications } from "../calls/apps";
 import {
   AI_APP_TARGETS,
   ASSISTANT_ACP_AGENTS,
@@ -228,6 +228,7 @@ export const SETTINGS_FIELDS: Record<string, FieldRule> = {
   "aiContext.maxCharactersPerClient": intBetween(8_000, 200_000),
   "calendar.enabled": bool,
   "calendar.kde": bool,
+  "calendar.macos": bool,
   "speakers.voices": bool,
   // Google: the client of the user's own Cloud project (the secret is a credential, never a field)
   "google.clientId": (value) => value === "" || isGoogleClientId(value),
@@ -326,9 +327,9 @@ const describeSettings = (value: Record<string, unknown>) => {
     defaults: DEFAULT_VALUES,
     nullable: [...NULLABLE_FIELDS],
     emptyAllowed: [...EMPTY_ALLOWED_FIELDS],
-    apps: CALL_APPLICATIONS.map((id) => ({
+    apps: platformCallApplications().map((id) => ({
       id,
-      label: CALL_APPLICATION_IDENTITIES[id].label,
+      label: callApplicationLabel(id) || id,
       kind: CALL_APPLICATION_IDENTITIES[id].kind,
       defaultEnabled: CALL_APPLICATION_IDENTITIES[id].defaultEnabled
     })),

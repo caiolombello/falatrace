@@ -8,9 +8,14 @@ import type { AppConfig } from "../config/defaults";
 import { runCommand } from "../jobs/command";
 import { probeMedia } from "../jobs/media";
 import { validateJobId } from "../jobs/types";
+import { MAC_HELPER_MISSING, resolveMacHelper } from "../macos/helper";
+import { launchTransient, stopTransient, transientActive, transientLogPath } from "../runtime/launchd";
+import { hostPlatform, type HostPlatform } from "../runtime/platform";
 import { acquireSingleton } from "../runtime/singleton";
 import { transientCommand } from "../runtime/systemd-units";
 import { buildCaptureCommand, inspectAudioSources, resolveGpuRecorder } from "./capture";
+import { buildMacCaptureCommand, inspectMacAudioSources, macCaptureWarnings, readMacCaptureStatus, MAC_CAPTURE_ERRORS } from "./macos-capture";
+import { resolveExecutable } from "./obsLauncher";
 import { ManualObsController, ObsStartUncertain, RecordingStartCancelled } from "./obs-recording";
 import { formatName } from "./naming";
 import { sessionAudioConfig, RecordingSessionStore, type RecordingSession, type AudioSelection } from "./session";
@@ -63,6 +68,8 @@ type AudioRecoveryDecision = () => "resume" | "wait" | "finish";
 const wait = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
 const unitName = (id: string, part = 0): string =>
   `recording-cli-capture-${validateJobId(id)}${part ? `-part-${part}` : ""}.service`;
+/** The same capture on macOS, as a launchd job. Its helper follows the audio routes itself, so there are no parts. */
+const macUnitName = (id: string): string => `capture-${validateJobId(id)}`;
 const hasMedia = async (path: string): Promise<boolean> =>
   fs.stat(path).then((stat) => stat.isFile() && stat.size > 0).catch(() => false);
 const hasVolumeControl = (value: unknown): boolean => {
@@ -89,8 +96,12 @@ export class RecordingController {
     private readonly run = runCommand,
     private readonly live: LiveTranscriptUnits = defaultLiveTranscriptUnits,
     /** Stores where the capture's media ends on the notes typed during it (they are keyed by the session id). */
-    private readonly notesMediaEnd: (id: string, endedAt: string) => Promise<unknown> = (id, endedAt) => new NotesStore().setMediaEnd(id, endedAt)
+    private readonly notesMediaEnd: (id: string, endedAt: string) => Promise<unknown> = (id, endedAt) => new NotesStore().setMediaEnd(id, endedAt),
+    private readonly platform: HostPlatform = hostPlatform()
   ) {}
+
+  /** Where the macOS helper reports what it is capturing. */
+  private macStatusPath(id: string): string { return join(dirname(this.store.path), `capture-status-${validateJobId(id)}.json`); }
 
   ownsRecording(): boolean { return this.session?.owner === this.owner; }
   getSession(): RecordingSession | null { return this.session; }
@@ -145,7 +156,9 @@ export class RecordingController {
       if (!stat || Date.now() - stat.mtimeMs > 30_000) {
         warnings.push("O arquivo de gravação está sem novos dados há mais de 30 segundos.");
       }
-      if (Object.keys(session.audio || {}).length) {
+      if (this.platform === "darwin") {
+        warnings.push(...macCaptureWarnings(await readMacCaptureStatus(this.macStatusPath(session.id)), Date.now(), session.startedAt));
+      } else if (Object.keys(session.audio || {}).length) {
         const defaults: AudioSources = {};
         let available: string[] | undefined;
         let sourceMetadata: Record<string, unknown>[] = [];
@@ -210,6 +223,7 @@ export class RecordingController {
   }
 
   private async isUnitActive(session: RecordingSession): Promise<boolean> {
+    if (this.platform === "darwin") return transientActive(macUnitName(session.id), { run: this.run });
     const { stdout } = await this.run("systemctl", ["--user", "show", unitName(session.id, session.audioPartStarts?.length),
       "--property=ActiveState", "--property=MainPID"], { timeoutMs: 5_000 });
     return /ActiveState=(active|activating|deactivating)\b/.test(stdout);
@@ -289,8 +303,15 @@ export class RecordingController {
       const outputPath = join(folder, `recording.${backend === "audio" ? "mka" : "mkv"}`);
       const captureConfig = { ...this.config.capture, audioSource: options.audioSource || this.config.capture.audioSource };
       const profile = assertCaptureProfile(backend,captureConfig);
+      const mac = this.platform === "darwin" && backend !== "obs";
+      if (mac && backend !== "audio") throw new Error(MAC_CAPTURE_ERRORS.screenUnsupported);
+      const macHelper = mac ? await resolveMacHelper() : null;
+      const macEncoder = mac ? await resolveExecutable("ffmpeg") : null;
+      if (mac && !macHelper) throw new Error(MAC_HELPER_MISSING);
+      if (mac && !macEncoder) throw new Error(MAC_CAPTURE_ERRORS.ffmpegMissing);
       const audioInspection = backend === "obs" || captureConfig.audioSource === "none"
-        ? { selected: {}, warnings: [] } : await inspectAudioSources(captureConfig, this.run);
+        ? { selected: {}, warnings: [] }
+        : mac ? await inspectMacAudioSources(captureConfig, this.run, macHelper) : await inspectAudioSources(captureConfig, this.run);
       const audio = audioInspection.selected;
       const audioSelection: AudioSelection = {};
       for (const kind of Object.keys(audio) as (keyof AudioSources)[]) {
@@ -301,7 +322,7 @@ export class RecordingController {
       if(profile === "call-light") { await verifyCallLightSupport(gpu!,this.run); console.error(captureProfileNotice(captureConfig)); }
       await fs.mkdir(folder, { recursive: true, mode: 0o700 });
       const session: RecordingSession = { version: 1, id, owner: this.owner, backend,
-        ...(backend === "audio" && this.owner === "call" ? { namedPulseInputs: true } : {}),
+        ...(backend === "audio" && this.owner === "call" && !mac ? { namedPulseInputs: true } : {}),
         ...(backend === "gpu-screen-recorder" && this.owner === "call" ? { nativeDefaultRoutes: true } : {}),
         phase: "starting", captureProfile: profile, outputPath, startedAt: new Date().toISOString(), audio, audioSelection,
         audioWarnings: audioInspection.warnings || [], app: options.app,
@@ -316,8 +337,10 @@ export class RecordingController {
           // OBS answers StartRecord once its output runs: that is the media's t=0.
           session.mediaStartedAt = session.startedAt;
         } else {
-          const capture = buildCaptureCommand(backend, captureConfig, audio, outputPath, join(dirname(this.store.path), "portal-token"),
-            this.owner === "call" ? id : undefined);
+          const capture = mac
+            ? buildMacCaptureCommand(macHelper!, macEncoder!, audio, audioSelection, outputPath, this.macStatusPath(id))
+            : buildCaptureCommand(backend, captureConfig, audio, outputPath, join(dirname(this.store.path), "portal-token"),
+              this.owner === "call" ? id : undefined);
           const command = gpu?.command || capture.command;
           const commandArgs = [...(gpu?.args || []), ...capture.args];
           if (options.signal?.aborted || await options.shouldContinue?.() === false) throw new RecordingStartCancelled("Recording start cancelled");
@@ -335,14 +358,22 @@ export class RecordingController {
               }
               return "cancelled";
             }
-            if (!await this.isActive(session)) throw new Error("Capture process exited before recording; inspect record logs");
+            if (!await this.isActive(session)) {
+              if (mac && (await readMacCaptureStatus(this.macStatusPath(id)))?.failure === "microphone-denied") {
+                throw new Error(MAC_CAPTURE_ERRORS.microphoneDenied);
+              }
+              throw new Error(mac ? `${MAC_CAPTURE_ERRORS.exited} ${transientLogPath(macUnitName(id))}`
+                : "Capture process exited before recording; inspect record logs");
+            }
             if (await hasMedia(outputPath)) {
               // The first data in the file: the closest observable point to the media's t=0 (within one poll).
               session.mediaStartedAt = new Date().toISOString();
               if (options.signal?.aborted || await options.shouldContinue?.() === false) throw new RecordingStartCancelled("Recording start cancelled");
               break;
             }
-            if (Date.now() >= deadline) throw new Error("Capture did not start in time; select a source in the desktop portal");
+            if (Date.now() >= deadline) {
+              throw new Error(mac ? MAC_CAPTURE_ERRORS.startTimeout : "Capture did not start in time; select a source in the desktop portal");
+            }
             await wait(250);
           }
         }
@@ -374,6 +405,11 @@ export class RecordingController {
   }
 
   private async launchCapture(id: string, command: string[], part = 0): Promise<void> {
+    if (this.platform === "darwin") {
+      // A capture that ends at once is reported by the caller, which then finds it inactive.
+      await launchTransient(macUnitName(id), command, { run: this.run });
+      return;
+    }
     const envArgs = ["DISPLAY", "WAYLAND_DISPLAY", "XDG_SESSION_TYPE", "XDG_CURRENT_DESKTOP", "DBUS_SESSION_BUS_ADDRESS", "PULSE_SERVER"]
       .filter((key) => process.env[key]).map((key) => `--setenv=${key}=${process.env[key]}`);
     await this.run("systemd-run", ["--user", "--quiet", `--unit=${unitName(id, part)}`,
@@ -429,7 +465,10 @@ export class RecordingController {
         }
       }
     }
-    if (await this.isUnitActive(session)) {
+    if (this.platform === "darwin") {
+      // SIGINT ends the helper's stream, and FFmpeg then finalizes the container.
+      await stopTransient(macUnitName(session.id), { run: this.run, timeoutMs: 40_000 });
+    } else if (await this.isUnitActive(session)) {
       // The unit belongs to this UUID. SIGINT finalizes the container; systemd waits for exit.
       await this.run("systemctl", ["--user", "stop", unitName(session.id, session.audioPartStarts?.length)], { timeoutMs: 40_000 });
     }
@@ -503,6 +542,7 @@ export class RecordingController {
 
   private async clearSession(id: string): Promise<void> {
     await this.store.clear(id);
+    if (this.platform === "darwin") await fs.rm(this.macStatusPath(id), { force: true }).catch(() => undefined);
     this.session = null;
   }
 }

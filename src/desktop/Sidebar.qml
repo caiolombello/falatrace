@@ -54,10 +54,10 @@ Rectangle {
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 2
-            FtNavButton { id: navHome; objectName: "navHome"; iconName: "home"; text: t("Início"); current: currentView === "home"; badge: compactLayout ? "" : "Ctrl+1"; onClicked: { if (navigate("home")) navHome.forceActiveFocus() } }
-            FtNavButton { objectName: "navActions"; visible: viewAvailable("actions"); iconName: "list-check"; text: t("Ações"); current: currentView === "actions"; badge: compactLayout ? "" : "Ctrl+2"; onClicked: navigate("actions") }
-            FtNavButton { objectName: "navPeople"; visible: viewAvailable("people"); iconName: "user"; text: t("Pessoas"); current: currentView === "people"; badge: compactLayout ? "" : "Ctrl+3"; onClicked: navigate("people") }
-            FtNavButton { objectName: "navClients"; visible: viewAvailable("clients"); iconName: "building"; text: t("Clientes"); current: currentView === "clients"; badge: compactLayout ? "" : "Ctrl+4"; onClicked: navigate("clients") }
+            FtNavButton { id: navHome; objectName: "navHome"; iconName: "home"; text: t("Início"); current: currentView === "home"; badge: compactLayout ? "" : keys("Ctrl+1"); onClicked: { if (navigate("home")) navHome.forceActiveFocus() } }
+            FtNavButton { objectName: "navActions"; visible: viewAvailable("actions"); iconName: "list-check"; text: t("Ações"); current: currentView === "actions"; badge: compactLayout ? "" : keys("Ctrl+2"); onClicked: navigate("actions") }
+            FtNavButton { objectName: "navPeople"; visible: viewAvailable("people"); iconName: "user"; text: t("Pessoas"); current: currentView === "people"; badge: compactLayout ? "" : keys("Ctrl+3"); onClicked: navigate("people") }
+            FtNavButton { objectName: "navClients"; visible: viewAvailable("clients"); iconName: "building"; text: t("Clientes"); current: currentView === "clients"; badge: compactLayout ? "" : keys("Ctrl+4"); onClicked: navigate("clients") }
         }
 
         RowLayout {
@@ -70,7 +70,7 @@ Rectangle {
             id: search
             Layout.fillWidth: true
             leadingIcon: "search"
-            placeholderText: t("Buscar reuniões…") + (compactLayout ? "" : "  Ctrl+K")
+            placeholderText: t("Buscar reuniões…") + (compactLayout ? "" : "  " + keys("Ctrl+K"))
             Accessible.name: t("Buscar reuniões")
             onTextChanged: sidebar.clearLibrarySearch()
             Keys.onReturnPressed: { if (filtered.length) selectRecording(filtered[0]); else sidebar.runLibrarySearch() }

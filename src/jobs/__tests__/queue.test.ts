@@ -134,3 +134,36 @@ test("deduplicates concurrent requests for the same selected job", async () => {
   expect(duplicate.status).toBe("active");
   expect(launches).toBe(1);
 });
+
+// launchd's part is replaced; the process it "starts" is a real one, identified the way macOS allows.
+test.skipIf(process.platform !== "darwin")("on macOS the selected job runs as a launchd job, and is seen as active while its process lives", async () => {
+  const { spawn } = await import("node:child_process");
+  const { promises: fs } = await import("node:fs");
+  const { transientDir } = await import("../../runtime/launchd");
+  const id = "123e4567-e89b-42d3-a456-426614174199";
+  const child = spawn("/bin/sleep", ["30"], { stdio: "ignore" });
+  const calls: string[][] = [];
+  let plist = "";
+  const dependencies = {
+    platform: "darwin" as const,
+    store: { get: async () => job(id), update: async () => { throw new Error("unexpected update"); } },
+    run: async (command: string, args: string[]) => {
+      calls.push([command, ...args]);
+      if (command === "launchctl" && args[0] === "bootstrap") {
+        plist = await fs.readFile(args[2], "utf8");
+        await fs.writeFile(args[2].replace(/\.plist$/, ".pid"), `${child.pid}\n`);
+      }
+      return { stdout: "", stderr: "" };
+    }
+  };
+  try {
+    expect(await queueSelectedJob(id, {}, dependencies)).toEqual({ id, status: "queued", unit: `job-${id}` });
+    expect(plist).toContain(`<string>jobs</string><string>process</string><string>${id}</string>`);
+    expect(plist).toContain("<key>Nice</key><integer>10</integer>");
+    expect(calls.some((call) => call[0] === "systemd-run" || call[0] === "systemctl")).toBe(false);
+    expect(await queueSelectedJob(id, {}, dependencies)).toEqual({ id, status: "active", unit: `job-${id}` });
+  } finally {
+    child.kill("SIGKILL");
+    await fs.rm(transientDir(), { recursive: true, force: true });
+  }
+});

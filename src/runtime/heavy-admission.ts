@@ -4,6 +4,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { join, resolve, isAbsolute } from 'node:path';
 import { getRecordingStateDir } from '../recording/session';
 import { acquireSingleton } from './singleton';
+import { darwinProcessIdentity } from './process-identity';
 import { privateDirectory } from '../visual/app-budget';
 import { writePrivateArtifact } from '../jobs/artifacts';
 
@@ -83,6 +84,8 @@ export async function readActivity(root=getRecordingStateDir(),now=Date.now(),op
  return {recording,call};
 }
 async function owner(pid=process.pid):Promise<Owner> {
+ // macOS has no /proc.
+ if(process.platform==='darwin')return darwinProcessIdentity(pid);
  const [boot,stat]=await Promise.all([fs.readFile('/proc/sys/kernel/random/boot_id','utf8'),fs.readFile(`/proc/${pid}/stat`,'utf8')]);
  const parts=stat.slice(stat.lastIndexOf(')')+2).split(' ');
  if(!/^\d+$/.test(parts[19]||''))throw Error('Process identity unavailable');

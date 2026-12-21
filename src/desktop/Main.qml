@@ -29,7 +29,9 @@ ApplicationWindow {
         const choice = languagePreview || languagePreference
         return choice === "en" ? "en" : choice === "pt-BR" ? "pt" : systemLanguage
     }
-    function t(text) { return uiLanguage === "en" ? I18n.translate(text) : text }
+    function t(text) { return keys(uiLanguage === "en" ? I18n.translate(text) : text) }
+    // Shortcut names as the keyboard shows them: Qt maps Ctrl to Command on macOS, so ⌘ there.
+    function keys(text) { return Qt.platform.os === "osx" ? String(text).replace(/Ctrl\+/g, "⌘").replace(/Alt\+/g, "⌥").replace(/Shift\+/g, "⇧") : text }
     // t() with %1, %2… placeholders filled in after translation.
     function tf(text) {
         let result = t(text)

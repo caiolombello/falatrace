@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import { isAbsolute, join, relative, sep } from "node:path";
 import { runCommand } from "../jobs/command";
+import { hostPlatform, openerCommand, type HostPlatform } from "../runtime/platform";
 import { SHARE_MESSAGES, SHARE_WARNINGS, ShareError, assertRenderedShare, sha256Hex, type RenderedShare } from "../share/render";
 import { recordDelivery, type DeliveryLog, type DeliveryReceipt } from "./log";
 
@@ -43,7 +44,7 @@ export const runWithInput: RunWithInput = (command, args, input, options) =>
 export type OpenUrl = (url: string) => Promise<void>;
 
 export const openUrlWithXdg: OpenUrl = async (url) => {
-  await runCommand("xdg-open", [url], { timeoutMs: 15_000 });
+  await runCommand(openerCommand(), [url], { timeoutMs: 15_000 });
 };
 
 export const CLIPBOARD_COMMANDS = Object.freeze([
@@ -55,10 +56,14 @@ export const CLIPBOARD_COMMANDS = Object.freeze([
 /** Copies with the first clipboard tool that works for this session; the tool's name, or undefined. */
 export const copyToSystemClipboard = async (
   text: string,
-  deps: { run?: RunWithInput; env?: NodeJS.ProcessEnv; timeoutMs?: number } = {}
+  deps: { run?: RunWithInput; env?: NodeJS.ProcessEnv; timeoutMs?: number; platform?: HostPlatform } = {}
 ): Promise<string | undefined> => {
   const env = deps.env ?? process.env;
   const run = deps.run ?? runWithInput;
+  if ((deps.platform ?? hostPlatform()) === "darwin") {
+    // pbcopy reads its input in the locale's encoding; without one it would not take it as UTF-8.
+    return run("pbcopy", [], text, { timeoutMs: deps.timeoutMs ?? 5_000, env: { ...env, LC_CTYPE: "UTF-8" } }).then(() => "pbcopy", () => undefined);
+  }
   for (const tool of CLIPBOARD_COMMANDS) {
     if (!env[tool.display]) continue;
     try {

@@ -111,7 +111,8 @@ const scenarios: Scenario[] = [
   { name: "two-input-three-track", sources: { microphone: inputLabels.microphone, desktop: inputLabels.desktop }, expressions: { [inputLabels.microphone]: quiet(440), [inputLabels.desktop]: quiet(660) }, titles: ["Mixed", "Microphone", "Desktop"], silence: false },
 ];
 
-for (const scenario of scenarios) test(`real audio command exposes startup media while alive: ${scenario.name}`, async () => {
+// The Linux capture command, with process identity read from /proc.
+for (const scenario of scenarios) test.skipIf(process.platform !== "linux")(`real audio command exposes startup media while alive: ${scenario.name}`, async () => {
   if (process.env.FALATRACE_QA_ISOLATED !== "1" || !process.env.TMPDIR?.startsWith(`${process.env.FALATRACE_QA_ROOT}/`)) throw new Error("Run this test through scripts/test-offline.sh only");
   const tmp = await fs.mkdtemp(join(process.env.TMPDIR, "startup-flush-")), output = join(tmp, "recording.mka");
   let owned: Owned | undefined, baselineOwned: Owned | undefined, observedWhileAlive = false, firstVisibleMs: number | null = null, stopped = false;

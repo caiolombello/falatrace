@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { upcomingEventSources } from "../calendar/upcoming";
 import type { AppConfig } from "../config/defaults";
 import { runCommand } from "../jobs/command";
+import { type HostPlatform, hostPlatform } from "../runtime/platform";
 import {
   createUnitWritablePaths, execStart, isMissingUnitError, persistentUnitEnvironment, persistentUnitWritablePaths, serviceLaunchCommand, userUnitDir
 } from "../runtime/systemd-units";
@@ -16,7 +17,8 @@ export const REMINDERS_UNIT = "recording-cli-reminders.service";
 export const REMINDERS_UNIT_ERRORS = {
   off: "Os lembretes estão desligados nas configurações.",
   noCalendar: "Conecte uma agenda (Google, GNOME ou KOrganizer) para receber lembretes.",
-  invalidLauncher: "Comando do FalaTrace inválido para o serviço de lembretes."
+  invalidLauncher: "Comando do FalaTrace inválido para o serviço de lembretes.",
+  unsupportedPlatform: "Os lembretes antes das reuniões ainda não funcionam no macOS."
 } as const;
 
 export const REMINDERS_UNIT_KNOWN_ERRORS: readonly string[] = Object.values(REMINDERS_UNIT_ERRORS);
@@ -63,10 +65,13 @@ export type RemindersServiceDeps = {
   launchCommand?: string[];
   env?: NodeJS.ProcessEnv;
   home?: string;
+  platform?: HostPlatform;
 };
 
 /** Write, enable and (re)start the service. Refused when reminders are off or no calendar is connected. */
 export const installRemindersService = async (config: AppConfig, deps: RemindersServiceDeps = {}): Promise<string> => {
+  // Its notifications with buttons and helpers are systemd's and libnotify's.
+  if ((deps.platform ?? hostPlatform()) === "darwin") throw new Error(REMINDERS_UNIT_ERRORS.unsupportedPlatform);
   const problem = remindersServiceProblem(config);
   if (problem) throw new Error(problem);
   const run = deps.run ?? runCommand;
@@ -84,6 +89,8 @@ export const installRemindersService = async (config: AppConfig, deps: Reminders
 
 /** Stop, disable and remove the service. A unit that is already gone is fine; any other failure stops before removal. */
 export const uninstallRemindersService = async (deps: RemindersServiceDeps = {}): Promise<string> => {
+  // Never installed on macOS: there is nothing to stop.
+  if ((deps.platform ?? hostPlatform()) === "darwin") return REMINDERS_UNIT;
   const run = deps.run ?? runCommand;
   await run("systemctl", ["--user", "disable", "--now", REMINDERS_UNIT]).catch((error: unknown) => {
     if (!isMissingUnitError(error)) throw error;

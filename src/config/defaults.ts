@@ -1,6 +1,7 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { defaultCallApplications, type CallApplication } from "../calls/apps";
+import { hostPlatform } from "../runtime/platform";
 
 export const RECORDING_BACKENDS = [
   "audio", "gpu-screen-recorder", "wf-recorder", "gnome", "obs", "obs-ws", "obs-cli", "ffmpeg", "ffmpeg-only",
@@ -221,6 +222,8 @@ export type AppConfig = {
     enabled: boolean;
     /** Read KOrganizer's calendars from Akonadi (KDE). */
     kde: boolean;
+    /** Read the macOS Calendar (every account added to it) through the native helper. */
+    macos: boolean;
   };
   speakers: {
     /** Recognize known voices locally and learn from names a person confirms; needs the voice model. */
@@ -265,9 +268,12 @@ export type AppConfig = {
 export const STUDIO_LANGUAGES = ["auto", "pt-BR", "en"] as const;
 export type StudioLanguage = (typeof STUDIO_LANGUAGES)[number];
 
+/** macOS has no desktop recorder to pick from: its captures are audio, kept in the system's own video folder. */
+const MAC = hostPlatform() === "darwin";
+
 export const DEFAULT_CONFIG: AppConfig = {
-  recordingsDir: join(homedir(), "Videos", "Recordings"),
-  backend: "simple",
+  recordingsDir: join(homedir(), MAC ? "Movies" : "Videos", "Recordings"),
+  backend: MAC ? "audio" : "simple",
   capture: {
     audioSource: "both",
     microphone: "default",
@@ -406,7 +412,8 @@ export const DEFAULT_CONFIG: AppConfig = {
   },
   calendar: {
     enabled: false,
-    kde: false
+    kde: false,
+    macos: false
   },
   speakers: {
     voices: false

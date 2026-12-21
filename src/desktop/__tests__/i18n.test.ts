@@ -25,6 +25,8 @@ import { LIVE_KNOWN_ERRORS } from "../../live/store";
 import { MEDIA_RETENTION_KNOWN_ERRORS } from "../../media-retention";
 import { REMINDERS_KNOWN_ERRORS } from "../../reminders";
 import { SUMMARY_PREFS_KNOWN_ERRORS } from "../../summary/prefs";
+import { MAC_CAPTURE_KNOWN_ERRORS } from "../../recording/macos-capture";
+import { LAUNCHD_KNOWN_ERRORS } from "../../runtime/launchd";
 import { NOTES_BRIDGE_KNOWN_ERRORS } from "../notes-bridge";
 import { SUMMARY_BRIDGE_KNOWN_ERRORS } from "../summary-bridge";
 import { ASSISTANT_BRIDGE_KNOWN_ERRORS } from "../assistant-bridge";
@@ -114,7 +116,7 @@ test("messages of the new Studio operations and the modules behind them are tran
     HOME_BRIDGE_KNOWN_ERRORS, MEDIA_BRIDGE_KNOWN_ERRORS,
     NOTES_KNOWN_ERRORS, TEMPLATE_KNOWN_ERRORS, ASSISTANT_PROVIDER_KNOWN_ERRORS, ASSISTANT_KNOWN_ERRORS, PEOPLE_KNOWN_ERRORS, ACTIONS_KNOWN_ERRORS,
     CLIENTS_MODULE_KNOWN_ERRORS, SHARE_KNOWN_ERRORS, SHARE_KNOWN_WARNINGS, RECIPE_KNOWN_ERRORS, LIVE_KNOWN_ERRORS, MEDIA_RETENTION_KNOWN_ERRORS,
-    REMINDERS_KNOWN_ERRORS, SUMMARY_PREFS_KNOWN_ERRORS
+    REMINDERS_KNOWN_ERRORS, SUMMARY_PREFS_KNOWN_ERRORS, MAC_CAPTURE_KNOWN_ERRORS, LAUNCHD_KNOWN_ERRORS
   };
   for (const [name, list] of Object.entries(lists)) {
     expect(list.length, name).toBeGreaterThan(0);

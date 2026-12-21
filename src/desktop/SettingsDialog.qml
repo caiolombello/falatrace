@@ -683,8 +683,10 @@ FtDialog {
           SettingsNumber { field:"aiContext.maxMeetingsPerClient"; label:t("Reuniões por cliente"); from:1; to:100 }
           SettingsNumber { field:"aiContext.maxCharactersPerClient"; label:t("Tamanho máximo por cliente (caracteres)"); from:8000; to:200000 }
           SettingsSection { text:t("Calendário") }
-          SettingsCheck { field:"calendar.enabled"; text:t("Usar o título do evento do GNOME Agenda na transcrição") }
-          SettingsCheck { field:"calendar.kde"; text:t("Usar a agenda do KOrganizer (KDE): título da reunião e lembretes") }
+          SettingsCheck { visible:Qt.platform.os!=="osx"; field:"calendar.enabled"; text:t("Usar o título do evento do GNOME Agenda na transcrição") }
+          SettingsCheck { visible:Qt.platform.os!=="osx"; field:"calendar.kde"; text:t("Usar a agenda do KOrganizer (KDE): título da reunião e lembretes") }
+          SettingsCheck { visible:Qt.platform.os==="osx"; objectName:"settingsMacCalendar"; field:"calendar.macos"; text:t("Usar o Calendário do macOS: título da reunião e nomes dos convidados") }
+          SettingsHint { visible:Qt.platform.os==="osx"; text:t("Lê todas as contas do app Calendário, só para leitura. Na primeira vez o macOS pede acesso ao Calendário para o FalaTrace. Nada sai deste computador.") }
           SettingsHint { text:t("Consulta o calendário local só quando uma gravação é enfileirada.") }
         }
 

@@ -9,6 +9,8 @@ import { upcomingEventSources } from "../calendar/upcoming";
 import { effectiveReminderMode } from "../reminders/scheduler";
 import { buildRemindersUnit, REMINDERS_UNIT } from "../reminders/unit";
 import { isBusUnreachableError, quoteSystemd, userUnitDir } from "../runtime/systemd-units";
+import { agentState, type AgentOptions } from "../runtime/launchd";
+import { hostPlatform, type HostPlatform } from "../runtime/platform";
 import { isPlaceholderRemoteHost } from "./settings";
 import type { CredentialReport, SecretFileName, SecretSource } from "./secrets";
 
@@ -64,8 +66,9 @@ export const credentialLabel = (source: string): string =>
     : source === "worker.env" ? "definida em worker.env"
       : source === "calls.env" ? "definida em calls.env"
         : source === "environment" ? "definida no ambiente do systemd do usuário"
-          : source === "config" ? "definida no config.json, formato antigo"
-            : "não encontrada";
+          : source === "keychain" ? "guardada no Keychain do macOS"
+            : source === "config" ? "definida no config.json, formato antigo"
+              : "não encontrada";
 
 export const MANAGER_ENVIRONMENT_UNKNOWN = "O ambiente dos serviços do usuário não pôde ser lido: uma chave definida nele não aparece aqui e teria prioridade.";
 
@@ -259,12 +262,32 @@ const readTimer = async (
   };
 };
 
+/**
+ * macOS: the services are launchd agents. Only the call monitor and the sync timer exist there; a
+ * service reads the configuration when it starts, which is when its agent file was last written.
+ */
+export const readMacServiceStatus = async (configPath: string, agent: AgentOptions = {}): Promise<ServiceStatuses> => {
+  const configChangedAt = await fs.stat(configPath).then((stat) => stat.mtimeMs, () => null);
+  const [calls, sync] = await Promise.all([agentState("calls", agent), agentState("sync", agent)]);
+  const absent: ServiceStatus = { installed: false, enabled: false, active: false, outdated: false, staleConfig: false };
+  const absentTimer: TimerStatus = { installed: false, enabled: false, active: false, outdated: false, nextRunAt: null, lastResult: null };
+  return {
+    calls: { installed: calls.installed, enabled: calls.loaded, active: calls.running, outdated: false,
+      staleConfig: calls.running && calls.installedAt !== null && configChangedAt !== null && configChangedAt > calls.installedAt },
+    tray: absent, reminders: absent,
+    sync: { installed: sync.installed, enabled: sync.loaded, active: sync.running, outdated: false, nextRunAt: null, lastResult: null },
+    archive: absentTimer, backup: absentTimer
+  };
+};
+
 export const readServiceStatus = async (
   config: AppConfig,
   configPath: string,
   run: typeof runCommand = runCommand,
-  unitDir?: string
+  unitDir?: string,
+  platform: HostPlatform = hostPlatform()
 ): Promise<ServiceStatuses> => {
+  if (platform === "darwin") return readMacServiceStatus(configPath, { run });
   const directory = unitDir ?? await userUnitDir(run);
   const read = (name: string) => fs.readFile(join(directory, name), "utf8").catch(() => null);
   const [callsUnit, trayUnit, remindersUnit] = await Promise.all([read("recording-cli-calls.service"), read("recording-cli-tray.service"), read(REMINDERS_UNIT)]);

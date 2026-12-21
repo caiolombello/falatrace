@@ -16,7 +16,7 @@ import { legacyChunkKey, planSummaryChunks, summarizeInChunks, type SummaryChunk
 import { canonicalizeSummary } from "../context";
 import { attachSummarySupport, buildSummaryEvidence } from "../evidence";
 import { SUMMARY_LABELS } from "../language";
-import { summarizeWithOllama } from "../ollama";
+import { ollamaFormat, patientFetch, summarizeWithOllama } from "../ollama";
 import { summarizeWithOpenAI } from "../openai";
 import { LEGACY_SUMMARY_SPEC } from "../prompt";
 import { SUMMARY_JSON_SCHEMA, SUMMARY_SYSTEM_PROMPT } from "../schema";
@@ -102,7 +102,19 @@ describe("v2 summary request", () => {
     const summary = await run(fake.config, PT, request, join(await temporary(), "cache"));
     // The request: v2 spec as format and system prompt, the notes beside the transcript.
     expect(fake.seen).toHaveLength(1);
-    expect(fake.seen[0].format).toEqual(JSON.parse(JSON.stringify(request.spec.schema)));
+    // Ollama gets the schema with "not blank" spelled for engines that match a pattern whole (MLX on
+    // Apple Silicon): searched or matched whole, the sent pattern accepts the same strings as "\\S".
+    const schema = JSON.parse(JSON.stringify(request.spec.schema));
+    expect(schema.properties.title.pattern).toBe("\\S");
+    expect(fake.seen[0].format).toEqual(ollamaFormat(schema) as Record<string, unknown>);
+    const sent = fake.seen[0].format as { properties: { title: { pattern: string; maxLength: number }; overview: { pattern: string } } };
+    expect(sent.properties.title.maxLength).toBe(160);
+    expect(sent.properties.overview.pattern).toBe(sent.properties.title.pattern);
+    for (const [text, expected] of [["Lançamento do app\nem janeiro", true], ["  a  ", true], ["x", true], ["", false], [" \n\t", false]] as const) {
+      expect(new RegExp(sent.properties.title.pattern).test(text)).toBe(expected);
+      expect(new RegExp(`^(?:${sent.properties.title.pattern})$`).test(text)).toBe(expected);
+    }
+    expect(JSON.stringify(sent).replace(/"pattern":"\[[^"]*"/g, '"pattern":"\\\\S"')).toBe(JSON.stringify(schema));
     expect(fake.seen[0].system).toBe(request.spec.system);
     expect(fake.seen[0].user.transcript).toBe(PT.text);
     expect(sentNotes(fake.seen[0].body).map((item) => item.id)).toEqual(["n000001", "n000002", "n000003"]);
@@ -500,4 +512,17 @@ describe("v2 providers and readers", () => {
       "Revisão necessária: não sinalizada (não garante correção semântica). Precisão temporal: segment.", `Mídia SHA-256: ${MEDIA}`, `Transcrição SHA-256: ${"c".repeat(64)}`,
       "- decision[0]: s000001 [0:10–0:20] (clear)", "", "## Limitações", "", "- Limite.", ""].join("\n"));
   });
+});
+
+test("a long Ollama request turns off Bun's silence timeout and keeps its own signal as the limit", async () => {
+  // Bun ends a request that stays silent for 360 s whatever the signal says (measured on 1.4.5);
+  // `timeout: false` is not in its types, so this is what keeps the option from being tidied away.
+  const real = globalThis.fetch;
+  const seen: Array<Record<string, unknown>> = [];
+  globalThis.fetch = (async (_url: unknown, init: Record<string, unknown>) => { seen.push(init); return new Response("{}"); }) as unknown as typeof fetch;
+  try {
+    const signal = AbortSignal.timeout(60_000);
+    await patientFetch(new URL("http://127.0.0.1:1/api/chat"), { method: "POST", body: "{}", signal });
+    expect(seen).toEqual([{ method: "POST", body: "{}", signal, timeout: false }]);
+  } finally { globalThis.fetch = real; }
 });

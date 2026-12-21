@@ -6,6 +6,12 @@ import { markFirstRun } from "../metrics/first-run";
 import { TimeEntryStore } from "../timesheet/store";
 import { readAutomationState, type AutomationState } from "../calls/control";
 import { inspectAudioSources, type AudioSources } from "./capture";
+import { inspectMacAudioSources } from "./macos-capture";
+import { hostPlatform } from "../runtime/platform";
+
+/** The audio devices this computer has: PulseAudio/PipeWire on Linux, the capture helper on macOS. */
+const defaultInspector = (): typeof inspectAudioSources =>
+  hostPlatform() === "darwin" ? (config) => inspectMacAudioSources(config) : inspectAudioSources;
 import { RecordingController } from "./controller";
 import { sessionAudioConfig, RecordingSessionStore, type RecordingSession } from "./session";
 import { startRecording as startSimpleRecording } from "./simple";
@@ -141,7 +147,7 @@ export const readCaptureStatus = async (
   if (active && !audioConfig) audioError = "As origens capturadas desta sessão estão indisponíveis; os defaults atuais não validam esta captura.";
   if (audioConfig && audioConfig.audioSource !== "none" && (!active || !warning)) {
     try {
-      const inspection = await (dependencies.inspectAudioSources || inspectAudioSources)(
+      const inspection = await (dependencies.inspectAudioSources || defaultInspector())(
         audioConfig
       );
       if (!active || session?.nativeDefaultRoutes) selected = inspection.selected;

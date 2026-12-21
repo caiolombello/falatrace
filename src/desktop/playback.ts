@@ -13,6 +13,9 @@ import { validateJobId } from "../../src/jobs/types";
 import { acquireSingleton } from "../../src/runtime/singleton";
 import { getServiceLaunchCommand } from "../runtime/launcher";
 import { transientCommand, transientUnitEnvironment } from "../runtime/systemd-units";
+import { launchTransient, transientActive } from "../runtime/launchd";
+import { hostPlatform } from "../runtime/platform";
+import { macPlayableCopy } from "./playable-macos";
 
 type State = { state: "running" | "completed" | "failed"; operationId: string; key: string; path?: string; location?: "local" | "vaio" | "proton"; message?: string };
 type Playback = State;
@@ -27,6 +30,8 @@ export const playbackStateDir = (env: NodeJS.ProcessEnv = process.env, home = ho
   return given && isAbsolute(given) && !/\p{Cc}/u.test(given) ? given : join(env.XDG_RUNTIME_DIR || join(home, ".cache"), "recording-cli", "desktop");
 };
 const stateDir = (): string => playbackStateDir();
+/** macOS: a copy AVFoundation opens, kept with the playback state. */
+export const macPlaybackCopy = (path: string): Promise<string> => macPlayableCopy(path, join(stateDir(), "media"));
 const statePath = (id: string): string => join(stateDir(), `${validateJobId(id)}.json`);
 const safeMessage = (message: string): string => message.includes("SSHFS") || message.includes("Proton") ? "Não foi possível resolver a origem da reprodução" : "Não foi possível abrir a reprodução";
 
@@ -81,7 +86,11 @@ export const queuePlayback = async (key: string): Promise<State> => {
   const unit = `recording-studio-playback-${operationId}`;
   try {
     const launch = getServiceLaunchCommand();
-    await runCommand("systemd-run", playbackRunArgs(unit, launch, operationId, source), { timeoutMs: 15_000 });
+    if (hostPlatform() === "darwin") {
+      await launchTransient(unit, [...launch, "desktop", "playback", operationId, source], { nice: 10, environment: { [PLAYBACK_STATE_DIR]: playbackStateDir() } });
+    } else {
+      await runCommand("systemd-run", playbackRunArgs(unit, launch, operationId, source), { timeoutMs: 15_000 });
+    }
   } catch { const state: State = { state: "failed", operationId, key: source, message: "Não foi possível iniciar a reprodução" }; await writeState(state); return state; }
   active.set(source, operationId);
   return { state: "running", operationId, key: source };
@@ -108,9 +117,10 @@ export const readPlayback = async (operationId: string): Promise<Playback> => {
   try {
     const state = await readState(id);
     if (state.state !== "running") return state;
-    const unit = `recording-studio-playback-${id}.service`;
-    const result = await runCommand("systemctl", ["--user", "show", unit, "--property=LoadState,ActiveState"], { timeoutMs: 5_000 });
-    if (!/^ActiveState=(active|activating)$/m.test(result.stdout)) {
+    const unit = `recording-studio-playback-${id}`;
+    const running = hostPlatform() === "darwin" ? await transientActive(unit)
+      : /^ActiveState=(active|activating)$/m.test((await runCommand("systemctl", ["--user", "show", `${unit}.service`, "--property=LoadState,ActiveState"], { timeoutMs: 5_000 })).stdout);
+    if (!running) {
       const final = await readState(id); // Completion can race the unit disappearing after --collect.
       return final.state !== "running" ? final : { state: "failed", operationId: id, key: state.key, message: "A recuperação terminou sem resultado. Tente novamente." };
     }
@@ -123,8 +133,14 @@ export const runPlaybackWorker = async (id: string, key: string): Promise<void> 
   try {
     const source = validateKey(key);
     const { config, entry } = await lookup(source);
-    const result = await withHeavyAdmission('playback', id, () => playLibraryEntry(config, entry, undefined, { launch: async () => undefined }), { onWait: cliAdmissionWait });
-    await writeState({ state: "completed", operationId: id, key: source, path: result.path, location: result.location });
+    // A file already on disk needs no retrieval: macOS only converts it here, which must not wait
+    // behind a transcription holding the heavy-work slot (Linux opens it without this worker).
+    const local = hostPlatform() === "darwin" && await fs.lstat(entry.sourcePath).then((stat) => stat.isFile() && !stat.isSymbolicLink(), () => false);
+    const open = () => playLibraryEntry(config, entry, undefined, { launch: async () => undefined });
+    const result = local ? await open() : await withHeavyAdmission('playback', id, open, { onWait: cliAdmissionWait });
+    // macOS plays with AVFoundation, which needs a copy in a format it reads.
+    const path = hostPlatform() === "darwin" ? await macPlaybackCopy(result.path) : result.path;
+    await writeState({ state: "completed", operationId: id, key: source, path, location: result.location });
   } catch (error) {
     await writeState({ state: "failed", operationId: id, key, message: safeMessage(error instanceof Error ? error.message : String(error)) });
   }
