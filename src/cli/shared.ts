@@ -80,7 +80,7 @@ export const CLI_USAGE = {
   studio: "Use: studio open <link falatrace://>",
   notify: "Use: notify ready --job <uuid> | notify reminder --event <hash>",
   assistant: "Use: assistant status|detect|login-chatgpt|logout-chatgpt|models",
-  library: "Use: library refresh | library search <consulta> [--limit N]"
+  library: "Use: library refresh | library list [--limit N] | library search <consulta> [--limit N]"
 } as const;
 
 export const CLI_KNOWN_ERRORS: readonly string[] = Object.freeze([...Object.values(CLI_MESSAGES), ...Object.values(CLI_USAGE)]);
