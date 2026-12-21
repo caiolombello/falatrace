@@ -117,12 +117,12 @@ brew trust --tap "$USER/falatrace"        # quando o Homebrew pedir confiança e
 brew install --HEAD "$USER/falatrace/falatrace"
 ```
 
-O `--HEAD` compila a branch `main` do GitHub, então só funciona depois que o suporte ao macOS (branch
-`feat/macos-support`) for incorporado a ela. Mais tarde, a mesma fórmula pode ir para um repositório
+O `--HEAD` compila a branch `main` do GitHub, que tem suporte ao macOS desde a versão 0.2.0-alpha.22.
+Essa instalação ainda não foi testada. Mais tarde, a mesma fórmula pode ir para um repositório
 `homebrew-falatrace` no GitHub, em `Formula/falatrace.rb`. A instalação passa a ser
-`brew install --HEAD caiolombello/falatrace/falatrace`. Enquanto nenhuma versão publicada tiver
-suporte ao macOS, a fórmula só oferece `--HEAD`. Quando houver uma tag, acrescente `url` e `sha256` a
-ela.
+`brew install --HEAD caiolombello/falatrace/falatrace`. Por enquanto a
+fórmula só oferece `--HEAD`; para fixar uma versão, acrescente a ela `url` e `sha256` de uma tag a
+partir da 0.2.0-alpha.22.
 
 A fórmula põe o app em `$(brew --prefix)/opt/falatrace/FalaTrace.app`, com a CLI e o auxiliar dentro
 dele, e cria `falatrace` no `bin` do Homebrew. Para ver o app no Spotlight:

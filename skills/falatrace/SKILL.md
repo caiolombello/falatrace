@@ -2,12 +2,12 @@
 name: falatrace
 description: Use FalaTrace and legacy recording-cli to locate existing recordings, retrieve bounded transcript and summary evidence, follow timestamps, and guide explicit-consent Studio frame review. Use when users mention FalaTrace, recording-cli, a recording summary, meeting evidence or returning to a source moment. Do not treat this skill as permission to capture, upload, infer, change services or delete data.
 license: MIT
-compatibility: Linux; installed falatrace CLI and optional FalaTrace Studio. Existing recording-cli configuration and state remain compatible.
+compatibility: Linux or macOS; installed falatrace CLI and optional FalaTrace Studio. Existing recording-cli configuration and state remain compatible.
 ---
 
 # FalaTrace: recordings with traceable evidence
 
-Packaged with FalaTrace 0.2.0-alpha.21. Check the installed CLI version before using current behavior. Speaker-turn text is automatic output for review, separate from the canonical transcript; unavailable subtitle-operation status is uncertainty, not proof that generation finished.
+Packaged with FalaTrace 0.2.0-alpha.22. Check the installed CLI version before using current behavior. Speaker-turn text is automatic output for review, separate from the canonical transcript; unavailable subtitle-operation status is uncertainty, not proof that generation finished.
 
 Use the installed executable; prefer `falatrace`, falling back to the compatible `recording-cli` alias. Verify `--version` and `help` before selecting commands. Do not install, initialize or overwrite config automatically. Read [commands and output contracts](references/commands.md) for exact syntax, formats and mutation boundaries; read [visual evidence](references/visual-evidence.md) when transcript evidence is insufficient.
 

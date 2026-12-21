@@ -1,3 +1,14 @@
+## 0.2.0-alpha.22 — FalaTrace on macOS
+
+- **Recording and call detection on macOS.** A native helper records the microphone and the system audio (macOS 14.2 or newer), and the screen when you choose *Tela e áudio*, and detects calls in Chrome, Brave, Edge, Safari, Orion, Zoom, Teams and Slack. Linux behaviour is unchanged.
+- **Background work through launchd.** Processing, live transcript, model downloads, retention, timers, the call monitor and reminders run as launchd jobs.
+- **Notifications, reminders and calendar.** Notices have buttons, reminders work before meetings, and `calendar.macos` reads the macOS Calendar.
+- **The Studio as a Mac app.** API keys are kept in the Keychain and `falatrace studio autostart` opens it at login.
+- **Voices have to be learned again.** The publisher replaced the ERes2Net model on 2026-11-19 and the pin follows the new file, on Linux too. Voice recognition also runs on Apple Silicon.
+- **Raycast extension** in `integrations/raycast`, installed from source.
+- **A DMG to download** for Apple Silicon and macOS 14.4 or newer, not notarized, with the licences of the Qt and Bun it carries. From source there are also `make dmg`, a Homebrew formula and an optional local signing identity.
+- **Checks.** On macOS 27 (Apple Silicon) the offline suite ran 2,730 passing, 7 skipped and no failing tests across 258 files, and Biome reports 0 errors. The 18 Studio journeys run in public CI. A real call was recorded and processed on that Mac. See [ALPHA22.md](docs/ALPHA22.md) and [MACOS.md](docs/MACOS.md).
+
 ## 0.2.0-alpha.21 — automatic recording follows audio device changes
 
 - Automatic recording follows the system defaults for microphone and desktop audio independently. Devices explicitly selected for capture stay pinned.

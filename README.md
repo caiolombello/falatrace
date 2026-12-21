@@ -5,7 +5,7 @@
 
 # FalaTrace
 
-Meeting notes for Linux that point back to the recording. You type short notes during the meeting. After it, the AI completes them with what was said, and every line it adds cites the moment of the recording it came from. Recording, transcription and notes run on your computer by default. FalaTrace is an experimental source alpha (0.2.0-alpha.21); see [evidence and limits](docs/EVIDENCE-AND-LIMITS.md).
+Meeting notes for Linux and macOS that point back to the recording. You type short notes during the meeting. After it, the AI completes them with what was said, and every line it adds cites the moment of the recording it came from. Recording, transcription and notes run on your computer by default. FalaTrace is an experimental source alpha (0.2.0-alpha.22); see [evidence and limits](docs/EVIDENCE-AND-LIMITS.md).
 
 ![FalaTrace Studio with a synthetic meeting: the sidebar with Home, Actions, People, Clients and the meetings by day; the meeting's notes in the middle, with your lines, the lines the AI completed and a citation to the moment of each](docs/assets/studio-notes-en.png)
 
@@ -13,7 +13,7 @@ Meeting notes for Linux that point back to the recording. You type short notes d
 
 ## Install
 
-You need Linux, Bun 1.4, FFmpeg and Git. Local processing also needs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and [Ollama](https://ollama.com), installed separately. On Ubuntu:
+You need Linux or macOS 14.2 or newer, Bun 1.4, FFmpeg and Git. Local processing also needs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and [Ollama](https://ollama.com), installed separately. On Ubuntu:
 
 ```sh
 git clone https://github.com/caiolombello/falatrace.git && cd falatrace
@@ -23,7 +23,18 @@ sudo apt install qt6-base-dev qt6-base-dev-tools qt6-declarative-dev libmpvqt-de
 make install-studio
 ```
 
-Open **FalaTrace Studio** from the application menu, or run `recording-studio`. The setup assistant's quick start picks local processing in one step and offers a one-minute test recording at the end; your first notes arrive a few minutes after it. Nothing records, uploads or downloads until you ask. Step by step: [quickstart](docs/QUICKSTART.md) ([português](docs/QUICKSTART.pt-BR.md)).
+On macOS, download the [DMG](https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22) (Apple Silicon, macOS 14.4 or newer; not notarized, so macOS asks you to [allow it](docs/MACOS.md#gatekeeper)) and run `brew install ffmpeg whisper-cpp`. Or install from source, with the Xcode Command Line Tools and [Homebrew](https://brew.sh):
+
+```sh
+brew install ffmpeg whisper-cpp qtbase qtdeclarative qtmultimedia qtsvg
+git clone https://github.com/caiolombello/falatrace.git && cd falatrace
+bun install --frozen-lockfile --ignore-scripts
+make install-cli install-helper install-studio
+```
+
+Permissions, screen recording, Homebrew and the limits on macOS: [MACOS.md](docs/MACOS.md) (Portuguese).
+
+Open **FalaTrace Studio** from the application menu, or run `recording-studio` (on macOS, open `~/Applications/FalaTrace.app`). The setup assistant's quick start picks local processing in one step and offers a one-minute test recording at the end; your first notes arrive a few minutes after it. Nothing records, uploads or downloads until you ask. Step by step: [quickstart](docs/QUICKSTART.md) ([português](docs/QUICKSTART.pt-BR.md)).
 
 ## What it does
 
@@ -51,7 +62,7 @@ Details: [notes and templates](docs/NOTES-AND-TEMPLATES.md), [assistant](docs/AS
 
 | Topic | Document |
 | --- | --- |
-| First use | [Quickstart](docs/QUICKSTART.md) · [Início rápido](docs/QUICKSTART.pt-BR.md) |
+| First use | [Quickstart](docs/QUICKSTART.md) · [Início rápido](docs/QUICKSTART.pt-BR.md) · [macOS](docs/MACOS.md) |
 | Notes, templates, summaries | [NOTES-AND-TEMPLATES.md](docs/NOTES-AND-TEMPLATES.md) |
 | Asking questions, providers, recipes | [ASSISTANT.md](docs/ASSISTANT.md) |
 | People, clients, action items | [PEOPLE-CLIENTS-ACTIONS.md](docs/PEOPLE-CLIENTS-ACTIONS.md) |
