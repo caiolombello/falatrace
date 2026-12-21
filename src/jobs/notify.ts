@@ -31,19 +31,40 @@ const outcomeText = (job: Pick<JobRecord, "sourcePath" | "state">): [string, str
  * else the summary's title, else the folder) and counts actions and decisions; no other summary
  * text. Without buttons (old libnotify), the plain notification is shown as before.
  */
-/** A plain notice through Notification Center. Title and text travel as arguments, never as script. */
-export const notifyMac = async (title: string, body: string, run: typeof runCommand = runCommand): Promise<void> => {
-  await run("osascript", [
+/** Posts a notice through the native helper ("FalaTrace", no buttons, no waiting). */
+const postMacNotice = async (title: string, body: string): Promise<unknown> =>
+  (await import("../macos/notify")).showMacNotification({ title, body, actions: [], timeoutMs: 0 }, { signal: AbortSignal.timeout(20_000) });
+
+/**
+ * A plain notice through Notification Center, from the native helper when it is installed (a click
+ * then does nothing, instead of opening Script Editor), else from osascript. Title and text travel as
+ * arguments, never as script. An injected runner means osascript only.
+ */
+export const notifyMac = async (
+  title: string, body: string, run?: typeof runCommand, post: ((title: string, body: string) => Promise<unknown>) | undefined = run ? undefined : postMacNotice
+): Promise<void> => {
+  if (post) {
+    try {
+      await post(title.slice(0, 120), body);
+      return;
+    } catch {
+      // No helper or no permission for it: the system's own notice still gets through.
+    }
+  }
+  await (run ?? runCommand)("osascript", [
     "-e", "on run argv", "-e", "display notification (item 2 of argv) with title (item 1 of argv)", "-e", "end run", "--", title, body
   ], { timeoutMs: 5_000 });
 };
 
 export const notifyJobOutcome = async (
-  config: AppConfig, job: JobRecord, run?: typeof runCommand, platform: HostPlatform = hostPlatform()
+  config: AppConfig, job: JobRecord, run?: typeof runCommand, platform: HostPlatform = hostPlatform(),
+  /** macOS: starts the detached "notes ready" notice (a launchd job) for a finished job. */
+  spawnReady: (jobId: string) => Promise<unknown> = (jobId) => spawnDetachedNotify("ready", { job: jobId }, { platform: "darwin" })
 ): Promise<void> => {
   if (!config.processing.notifyOnCompletion || (job.state !== "completed" && job.state !== "failed")) return;
   if (platform === "darwin") {
-    // The plain notice through Notification Center. Title and text travel as arguments, never as script.
+    // A finished job gets the clickable "notes ready" notice from the helper; otherwise (or when it cannot start) the plain one.
+    if (job.state === "completed" && await spawnReady(job.id).then(() => true, () => false)) return;
     const [title, body] = outcomeText(job);
     await notifyMac(title, body, run).catch(() => undefined);
     return;

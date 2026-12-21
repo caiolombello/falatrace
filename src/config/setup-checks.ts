@@ -7,7 +7,7 @@ import { automaticRecordingBackend } from "../recording/capabilities";
 import { buildCallMonitorUnit } from "../calls/service";
 import { upcomingEventSources } from "../calendar/upcoming";
 import { effectiveReminderMode } from "../reminders/scheduler";
-import { buildRemindersUnit, REMINDERS_UNIT } from "../reminders/unit";
+import { buildRemindersUnit, REMINDERS_AGENT, REMINDERS_UNIT } from "../reminders/unit";
 import { isBusUnreachableError, quoteSystemd, userUnitDir } from "../runtime/systemd-units";
 import { agentState, type AgentOptions } from "../runtime/launchd";
 import { hostPlatform, type HostPlatform } from "../runtime/platform";
@@ -268,16 +268,19 @@ const readTimer = async (
  */
 export const readMacServiceStatus = async (configPath: string, agent: AgentOptions = {}): Promise<ServiceStatuses> => {
   const configChangedAt = await fs.stat(configPath).then((stat) => stat.mtimeMs, () => null);
-  const [calls, sync, archive, backup] = await Promise.all([
-    agentState("calls", agent), agentState("sync", agent), agentState("archive", agent), agentState("proton-backup", agent)
+  const [calls, reminders, sync, archive, backup] = await Promise.all([
+    agentState("calls", agent), agentState(REMINDERS_AGENT, agent), agentState("sync", agent), agentState("archive", agent), agentState("proton-backup", agent)
   ]);
   const timer = (state: typeof sync): TimerStatus =>
     ({ installed: state.installed, enabled: state.loaded, active: state.running, outdated: false, nextRunAt: null, lastResult: null });
   const absent: ServiceStatus = { installed: false, enabled: false, active: false, outdated: false, staleConfig: false };
+  // Both services read the configuration once, when they start (the agent is installed right before).
+  const service = (state: typeof calls): ServiceStatus => ({
+    installed: state.installed, enabled: state.loaded, active: state.running, outdated: false,
+    staleConfig: state.running && state.installedAt !== null && configChangedAt !== null && configChangedAt > state.installedAt
+  });
   return {
-    calls: { installed: calls.installed, enabled: calls.loaded, active: calls.running, outdated: false,
-      staleConfig: calls.running && calls.installedAt !== null && configChangedAt !== null && configChangedAt > calls.installedAt },
-    tray: absent, reminders: absent,
+    calls: service(calls), tray: absent, reminders: service(reminders),
     sync: timer(sync), archive: timer(archive), backup: timer(backup)
   };
 };

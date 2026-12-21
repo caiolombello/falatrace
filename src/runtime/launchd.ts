@@ -266,8 +266,12 @@ export type AgentOptions = Pick<TransientOptions, "run" | "dir" | "env" | "uid">
 export const agentPath = (name: string, options: Pick<AgentOptions, "home"> = {}): string =>
   join(options.home ?? homedir(), "Library", "LaunchAgents", `${transientLabel(name)}.plist`);
 
-/** When launchd runs an agent: every `intervalSeconds` (a timer), or always (a service). */
-export type AgentSchedule = { intervalSeconds: number } | { keepAlive: true };
+/**
+ * When launchd runs an agent: every `intervalSeconds` (a timer), or always (a service). A service with
+ * keepAlive "on-failure" is started again only after it failed, as Restart=on-failure does: one that
+ * ends on its own because it has nothing to do stays stopped until the next login.
+ */
+export type AgentSchedule = { intervalSeconds: number } | { keepAlive: true | "on-failure" };
 
 /**
  * Install (or replace) an agent that launchd runs at login. With `intervalSeconds` it runs again at
@@ -280,7 +284,7 @@ export const installAgent = async (
 ): Promise<string> => {
   const interval = "intervalSeconds" in options ? options.intervalSeconds : undefined;
   if (!command.length || !isAbsolute(command[0]) || (interval !== undefined && (!Number.isSafeInteger(interval) || interval < 60)) ||
-    (interval === undefined && !("keepAlive" in options && options.keepAlive === true))) {
+    (interval === undefined && !("keepAlive" in options && (options.keepAlive === true || options.keepAlive === "on-failure")))) {
     throw new Error(LAUNCHD_ERRORS.invalidUnit);
   }
   const run = options.run || runCommand;
@@ -290,7 +294,8 @@ export const installAgent = async (
     Label: transientLabel(name),
     ProgramArguments: command,
     RunAtLoad: true,
-    ...(interval !== undefined ? { StartInterval: interval, ProcessType: "Background" } : { KeepAlive: true, ThrottleInterval: 5 }),
+    ...(interval !== undefined ? { StartInterval: interval, ProcessType: "Background" }
+      : { KeepAlive: "keepAlive" in options && options.keepAlive === "on-failure" ? { SuccessfulExit: false } : true, ThrottleInterval: 5 }),
     StandardOutPath: log,
     StandardErrorPath: log,
     EnvironmentVariables: jobEnvironment(options.env || process.env)

@@ -3,6 +3,7 @@
 //   falatrace-helper devices
 //   falatrace-helper watch
 //   falatrace-helper calendar --from <ISO 8601> --to <ISO 8601> [--output <path>]
+//   falatrace-helper notify --title <text> [--body <text>] [--action <id>=<label>]… [--timeout <seconds>] [--output <path>]
 //   falatrace-helper capture [--microphone <uid|default>] [--desktop] [--status-file <path>] [--parent-pid <pid>] -- <encoder> <args…>
 //   falatrace-helper version
 import Foundation
@@ -15,7 +16,7 @@ func usage(_ message: String) -> Never {
 }
 
 var arguments = Array(CommandLine.arguments.dropFirst())
-guard !arguments.isEmpty else { usage("command required: devices, watch, calendar, capture or version") }
+guard !arguments.isEmpty else { usage("command required: devices, watch, calendar, notify, capture or version") }
 let command = arguments.removeFirst()
 
 switch command {
@@ -43,6 +44,30 @@ case "calendar":
   }
   guard let from, let to, to > from, to.timeIntervalSince(from) <= 24 * 60 * 60 else { usage("calendar needs --from and --to, at most 24 hours apart") }
   calendarEvents(from: from, to: to, output: output)
+case "notify":
+  var options = NotifyOptions()
+  while !arguments.isEmpty {
+    let argument = arguments.removeFirst()
+    guard !arguments.isEmpty else { usage("\(argument) needs a value") }
+    let value = arguments.removeFirst()
+    switch argument {
+    case "--title": options.title = String(value.prefix(200))
+    case "--body": options.body = String(value.prefix(1000))
+    case "--action":
+      guard let split = value.firstIndex(of: "="), split != value.startIndex, options.actions.count < 4 else { usage("--action needs <id>=<label>") }
+      options.actions.append((id: String(value[..<split]), label: String(value[value.index(after: split)...].prefix(48))))
+    case "--timeout":
+      guard let seconds = TimeInterval(value), seconds >= 0, seconds <= 3600 else { usage("--timeout needs 0 to 3600 seconds") }
+      options.timeout = seconds
+    case "--output":
+      guard value.hasPrefix("/") else { usage("--output needs an absolute path") }
+      options.output = value
+    default:
+      usage("unknown option \(argument)")
+    }
+  }
+  guard !options.title.isEmpty else { usage("notify needs --title") }
+  showNotification(options)
 case "capture":
   var options = CaptureOptions()
   while !arguments.isEmpty {
