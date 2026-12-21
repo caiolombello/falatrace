@@ -1,6 +1,6 @@
 import { constants, promises as fs, realpathSync } from "node:fs";
 import { homedir } from "node:os";
-import { isAbsolute, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 import { resolveExecutable } from "../recording/obsLauncher";
 
 /** The native helper that talks to the macOS audio system. */
@@ -16,13 +16,25 @@ export const macHelperInstallDir = (env: NodeJS.ProcessEnv = process.env, home =
 };
 
 /**
- * Where the helper is: FALATRACE_HELPER, the PATH, the per-user install, or the build of a source
+ * The helper shipped beside the CLI: FalaTrace.app keeps both in Contents/Helpers (the DMG and the
+ * Homebrew formula). From the real file, so a link to the CLI (~/.local/bin, Homebrew's bin) finds it.
+ */
+export const bundledMacHelpers = (execPath: string): string[] => {
+  let real = execPath;
+  try { real = realpathSync(execPath); } catch { /* keep the path as given */ }
+  return [join(dirname(real), MAC_HELPER_APP)];
+};
+
+/**
+ * Where the helper is: FALATRACE_HELPER, the one shipped with the CLI, the PATH, the per-user install, or the build of a source
  * checkout. The result is the real file, never a link, so the system identifies the app it belongs to.
  */
 export const resolveMacHelper = async (env: NodeJS.ProcessEnv = process.env, home = homedir()): Promise<string | null> => {
   const inApp = (app: string): string => join(app, "Contents", "MacOS", MAC_HELPER_NAME);
   const candidates = [
     env.FALATRACE_HELPER && isAbsolute(env.FALATRACE_HELPER) ? env.FALATRACE_HELPER : null,
+    // Compiled CLI only: under bun, the executable is bun itself.
+    ...(import.meta.dir.startsWith("/$bunfs") ? bundledMacHelpers(process.execPath).map(inApp) : []),
     await resolveExecutable(MAC_HELPER_NAME, env),
     inApp(macHelperInstallDir(env, home)),
     // Source runs only: a compiled CLI has no checkout next to it.

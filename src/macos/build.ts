@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { runCommandDirect } from "../jobs/command";
 import { plistDocument } from "../runtime/launchd";
 import { MAC_HELPER_APP, MAC_HELPER_NAME, macHelperInstallDir } from "./helper";
+import { codesignArgs, resolveSigningIdentity, type SigningIdentity } from "./signing";
 
 /**
  * Builds the native helper as an app bundle: macOS grants the microphone and the system audio to an
@@ -12,8 +13,9 @@ import { MAC_HELPER_APP, MAC_HELPER_NAME, macHelperInstallDir } from "./helper";
  *   bun run src/macos/build.ts            build dist/macos/FalaTrace Helper.app
  *   bun run src/macos/build.ts --install  build, then copy it to the per-user install
  *
- * The signature is ad hoc, so it changes with the binary. A build with unchanged sources is skipped,
- * so the permissions already given are kept.
+ * It is signed with the local signing identity when there is one (src/macos/signing.ts), else ad
+ * hoc. An ad hoc signature changes with the binary, so a build with unchanged sources (and the same
+ * identity) is skipped, and the permissions already given are kept.
  */
 
 export const MAC_HELPER_BUNDLE_ID = "io.github.caiolombello.falatrace.helper";
@@ -59,16 +61,27 @@ const sourceDigest = async (directory: string, info: string): Promise<{ sources:
   return { sources, digest: hash.digest("hex") };
 };
 
-export const buildMacHelper = async (root = resolve(import.meta.dir, "../..")): Promise<{ app: string; built: boolean }> => {
+/**
+ * What the build stamp covers besides the sources. The identity counts only when it is not ad hoc, so
+ * stamps written before identities existed still match an ad hoc build (no needless re-sign).
+ */
+export const helperStampInput = (info: string, identity: Pick<SigningIdentity, "sign" | "adHoc">): string =>
+  info + JSON.stringify(REASONS) + (identity.adHoc ? "" : `\nsigned-by:${identity.sign}`);
+
+export const buildMacHelper = async (
+  root = resolve(import.meta.dir, "../.."),
+  identity?: SigningIdentity
+): Promise<{ app: string; built: boolean; identity: SigningIdentity }> => {
   if (process.platform !== "darwin") throw new Error("The macOS helper can only be built on macOS.");
+  const signer = identity ?? await resolveSigningIdentity();
   const { version } = JSON.parse(await fs.readFile(join(root, "package.json"), "utf8")) as { version: string };
   const app = join(root, "dist", "macos", MAC_HELPER_APP);
   const info = plistDocument(helperInfo(version));
-  const { sources, digest } = await sourceDigest(join(root, "src", "macos", "helper"), info + JSON.stringify(REASONS));
+  const { sources, digest } = await sourceDigest(join(root, "src", "macos", "helper"), helperStampInput(info, signer));
   const stamp = join(app, "Contents", "Resources", "build.sha256");
   const binary = join(app, "Contents", "MacOS", MAC_HELPER_NAME);
   if ((await fs.readFile(stamp, "utf8").catch(() => "")) === digest && await fs.access(binary).then(() => true, () => false)) {
-    return { app, built: false };
+    return { app, built: false, identity: signer };
   }
   await fs.rm(app, { recursive: true, force: true });
   await fs.mkdir(join(app, "Contents", "MacOS"), { recursive: true });
@@ -82,13 +95,13 @@ export const buildMacHelper = async (root = resolve(import.meta.dir, "../..")): 
   await runCommandDirect("/usr/bin/xcrun", ["swiftc", "-swift-version", "5", "-O", "-target", target, ...sources, "-o", binary], { timeoutMs: 600_000 });
   await fs.writeFile(stamp, digest);
   try {
-    await runCommandDirect("/usr/bin/codesign", ["--force", "--sign", "-", "--identifier", MAC_HELPER_BUNDLE_ID, app], { timeoutMs: 60_000 });
+    await runCommandDirect("/usr/bin/codesign", codesignArgs(signer, app, MAC_HELPER_BUNDLE_ID), { timeoutMs: 60_000 });
   } catch (error) {
     // An unsigned app must not pass for a finished build next time.
     await fs.rm(stamp, { force: true });
     throw error;
   }
-  return { app, built: true };
+  return { app, built: true, identity: signer };
 };
 
 /** Copies the built app to the per-user install, where the CLI looks for it. */
@@ -103,7 +116,7 @@ export const installMacHelper = async (app: string, destination = macHelperInsta
 };
 
 if (import.meta.main) {
-  const { app, built } = await buildMacHelper();
-  console.log(`${built ? "Built" : "Up to date"}: ${app}`);
+  const { app, built, identity } = await buildMacHelper();
+  console.log(`${built ? "Built" : "Up to date"}: ${app} (signed: ${identity.label})`);
   if (process.argv.includes("--install")) console.log(`Installed: ${await installMacHelper(app)}`);
 }

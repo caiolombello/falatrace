@@ -106,6 +106,7 @@ export const MEDIA_HELP = `Mídia das gravações (media.retention; a transcriç
 export const STUDIO_HELP = `FalaTrace Studio:
   studio open <link>             Abre falatrace://recording/<id>, falatrace://event/<hash> ou
                                  falatrace://capture (no Studio aberto, ou abrindo o Studio)
+  studio autostart on|off|status macOS: abre o Studio (oculto) ao entrar na sessão (JSON)
 `;
 
 export const NOTIFY_HELP = `Notificações com botões (internas, usadas por unidades temporárias):
@@ -352,6 +353,7 @@ Serviços
 Avançado/legado
   tui                            Navega gravações e horas no terminal
   studio open <link>             Abre um link falatrace:// no Studio
+  studio autostart on|off|status macOS: abre o Studio ao entrar na sessão
   calls validate | validation-report | network-probe
   removal-plan show | validate   Plano de remoção (somente prévia)
   desktop bridge | playback      Interno do Studio
