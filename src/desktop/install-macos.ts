@@ -3,13 +3,14 @@
 // `make install-studio` on macOS builds the Qt shell against Homebrew's Qt and puts
 // ~/Applications/FalaTrace.app together: the shell, its QML, an icon and a launcher that starts it
 // with the installed falatrace CLI as the library service (so `make install-cli` comes first).
-// The app is signed ad hoc, like the capture helper. Nothing runs with sudo and nothing is
-// downloaded. Removal only touches an app whose Info.plist carries this installer's marker.
+// The app is signed like the capture helper: with the local signing identity when there is one
+// (src/macos/signing.ts), else ad hoc. Nothing runs with sudo and nothing is downloaded. Removal only touches an app whose Info.plist carries this installer's marker.
 import { constants, promises as fs } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { delimiter, isAbsolute, join, resolve } from "node:path";
 import { version as productVersion } from "../../package.json";
 import { runCommand } from "../jobs/command";
+import { codesignArgs, resolveSigningIdentity, type SigningIdentity } from "../macos/signing";
 import { plistDocument } from "../runtime/launchd";
 import { MARKER, swapInto } from "./install";
 
@@ -49,7 +50,26 @@ here=$(cd "$(dirname "$0")" && pwd)
 exec "$here/recording-studio" "$here/../Resources/qml" ${shellQuote(cli)} --packaged "$@"
 `;
 
-export const macStudioInfo = (version = productVersion): Record<string, unknown> => ({
+/**
+ * The launcher of a self-contained app (make dmg, Homebrew): the CLI is inside the app, and the PATH
+ * is fixed rather than the building shell's, with Homebrew's directories for ffmpeg and whisper-cli.
+ * An app opened from the Finder has no LANG: it comes from the user's macOS region.
+ */
+export const macBundledLauncher = (): string => `#!/bin/sh
+# FalaTrace Studio: the CLI and the capture helper are inside this app.
+here=$(cd "$(dirname "$0")" && pwd)
+helpers=$(cd "$here/../Helpers" && pwd)
+PATH="$helpers:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin"; export PATH
+if [ -z "\${LANG:-}" ]; then
+  region=$(/usr/bin/defaults read -g AppleLocale 2>/dev/null | /usr/bin/sed 's/@.*//')
+  LANG="\${region:-en_US}.UTF-8"
+fi
+export LANG
+exec "$here/recording-studio" "$here/../Resources/qml" "$helpers/falatrace" --packaged "$@"
+`;
+
+/** Info.plist; `installedBy` is the marker uninstall-studio looks for (none for a distributed app). */
+export const macStudioInfo = (version = productVersion, installedBy: string | null = MARKER): Record<string, unknown> => ({
   CFBundleIdentifier: MAC_STUDIO_BUNDLE_ID,
   CFBundleName: MAC_STUDIO_NAME,
   CFBundleDisplayName: MAC_STUDIO_NAME,
@@ -61,14 +81,14 @@ export const macStudioInfo = (version = productVersion): Record<string, unknown>
   LSMinimumSystemVersion: "14.2",
   LSApplicationCategoryType: "public.app-category.productivity",
   NSHighResolutionCapable: true,
-  FalaTraceInstalledBy: MARKER
+  ...(installedBy ? { FalaTraceInstalledBy: installedBy } : {})
 });
 
 const owned = async (app: string): Promise<boolean> =>
   (await fs.readFile(join(app, "Contents", "Info.plist"), "utf8").catch(() => ""))?.includes(MARKER) === true;
 
 /** The app icon from the product's avatar: rendered by Quick Look, scaled by sips, packed by iconutil. */
-const buildIcon = async (svg: string, output: string, run: typeof runCommand): Promise<void> => {
+export const buildIcon = async (svg: string, output: string, run: typeof runCommand): Promise<void> => {
   const work = await fs.mkdtemp(join(tmpdir(), "falatrace-icon-"));
   try {
     await run("/usr/bin/qlmanage", ["-t", "-s", "1024", "-o", work, svg], { timeoutMs: 30_000 });
@@ -93,6 +113,8 @@ export type MacInstallOptions = {
   run?: typeof runCommand;
   env?: NodeJS.ProcessEnv;
   log?: (line: string) => void;
+  /** Resolved from the environment and the keychain when omitted. */
+  identity?: SigningIdentity;
 };
 
 export const installMacStudio = async (options: MacInstallOptions): Promise<MacStudioPaths> => {
@@ -125,8 +147,10 @@ export const installMacStudio = async (options: MacInstallOptions): Promise<MacS
     await fs.writeFile(join(contents, "Info.plist"), plistDocument(macStudioInfo()), { mode: 0o644 });
     await buildIcon(join(repo, "docs/assets/falatrace-avatar.svg"), join(contents, "Resources", `${MAC_STUDIO_NAME}.icns`), run)
       .catch(() => log("O ícone não pôde ser gerado; o app usa o ícone padrão."));
-    await run("/usr/bin/codesign", ["--force", "--sign", "-", join(contents, "MacOS", "recording-studio")], { timeoutMs: 60_000 });
-    await run("/usr/bin/codesign", ["--force", "--sign", "-", "--identifier", MAC_STUDIO_BUNDLE_ID, staging], { timeoutMs: 60_000 });
+    const identity = options.identity ?? await resolveSigningIdentity(env, run);
+    await run("/usr/bin/codesign", codesignArgs(identity, join(contents, "MacOS", "recording-studio")), { timeoutMs: 60_000 });
+    await run("/usr/bin/codesign", codesignArgs(identity, staging, MAC_STUDIO_BUNDLE_ID), { timeoutMs: 60_000 });
+    log(`Assinatura: ${identity.label}.`);
     await fs.mkdir(resolve(paths.app, ".."), { recursive: true });
     const leftover = await swapInto(staging, paths.app);
     if (leftover) log(`A cópia anterior do app não pôde ser apagada; remova ${leftover} quando puder.`);

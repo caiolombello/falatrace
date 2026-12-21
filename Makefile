@@ -7,7 +7,7 @@ DIST_DIR := dist
 ENTRY := $(DIST_DIR)/index.js
 STANDALONE_ENTRY := $(DIST_DIR)/$(APP_NAME)
 
-.PHONY: help install-deps install-cli install uninstall build build-standalone install-studio uninstall-studio install-helper
+.PHONY: help install-deps install-cli install uninstall build build-standalone install-studio uninstall-studio install-helper dmg verify-dmg signing-identity
 
 help:
 	@echo "Targets:"
@@ -21,6 +21,9 @@ help:
 	@echo "                  (needs install-cli; REPLACE=1 replaces a launcher another installer wrote)"
 	@echo "  uninstall-studio Remove only what install-studio created"
 	@echo "  install-helper  macOS only: build the audio helper app and install it for this user"
+	@echo "  dmg             macOS only: dist/FalaTrace-<version>.dmg with a self-contained FalaTrace.app"
+	@echo "  verify-dmg      macOS only: mount that DMG read-only and check signature, links and the CLI"
+	@echo "  signing-identity macOS only: create the local code-signing certificate (keeps permissions across rebuilds)"
 
 install-deps:
 	sudo apt-get update
@@ -53,3 +56,14 @@ uninstall-studio:
 # macOS: the app that records the microphone and the system audio (needs the Xcode Command Line Tools).
 install-helper:
 	bun run src/macos/build.ts --install
+
+# macOS: FalaTrace.app with the CLI, the helper and Qt inside, in a DMG (docs/MACOS.md).
+dmg: build-standalone
+	bun run src/macos/dmg.ts
+
+verify-dmg:
+	bun run src/macos/dmg.ts --verify "$(DIST_DIR)/FalaTrace-$$(bun -p 'require("./package.json").version').dmg"
+
+# macOS: a self-signed code-signing certificate in the login keychain, used by the builds above.
+signing-identity:
+	bash scripts/macos-signing-identity.sh

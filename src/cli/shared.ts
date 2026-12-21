@@ -77,7 +77,7 @@ export const CLI_USAGE = {
   reminders: "Use: reminders run|status|test|install-service|uninstall-service",
   live: "Use: live run --session <uuid> | live show <sessão> [--follow] [--json]",
   media: "Use: media retention [--dry-run|--apply] | media remove <job-id> [--keep-audio] --yes | media status <job-id>",
-  studio: "Use: studio open <link falatrace://>",
+  studio: "Use: studio open <link falatrace://> | studio autostart on|off|status",
   notify: "Use: notify ready --job <uuid> | notify reminder --event <hash>",
   assistant: "Use: assistant status|detect|login-chatgpt|logout-chatgpt|models",
   library: "Use: library refresh | library list [--limit N] | library search <consulta> [--limit N]"

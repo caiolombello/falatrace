@@ -222,10 +222,28 @@ test("media remove shows the plan, needs --yes, removes with the plan's consent 
   expect(blocked.calls).toEqual([]);
 });
 
+test("studio autostart takes on, off or status and prints the agent state", async () => {
+  const studio = captureIO();
+  const actions: string[] = [];
+  const deps = {
+    io: studio.io, open: async () => "queued" as const,
+    autostart: async (action: "on" | "off" | "status") => { actions.push(action); return { enabled: action === "on", path: "/home/u/Library/LaunchAgents/recording-cli.studio-autostart.plist" }; }
+  };
+  await runStudioCli(["studio", "autostart", "on"], deps);
+  expect(JSON.parse(studio.out())).toEqual({ autostart: { enabled: true, path: "/home/u/Library/LaunchAgents/recording-cli.studio-autostart.plist" } });
+  await expect(runStudioCli(["studio", "autostart"], deps)).rejects.toThrow(CLI_USAGE.studio);
+  await expect(runStudioCli(["studio", "autostart", "maybe"], deps)).rejects.toThrow(CLI_USAGE.studio);
+  await expect(runStudioCli(["studio", "autostart", "off", "extra"], deps)).rejects.toThrow(CLI_USAGE.studio);
+  expect(actions).toEqual(["on"]);
+});
+
 test("studio open validates the link before anything starts; notify runs the detached helpers", async () => {
   const opened: string[] = [];
   const studio = captureIO();
-  const studioDeps = { io: studio.io, open: async (uri: string) => { opened.push(uri); return "queued" as const; } };
+  const studioDeps = {
+    io: studio.io, open: async (uri: string) => { opened.push(uri); return "queued" as const; },
+    autostart: async () => { throw new Error("autostart is not part of studio open"); }
+  };
   await runStudioCli(["studio", "open", `falatrace://recording/${JOB}`], studioDeps);
   expect(JSON.parse(studio.out())).toEqual({ uri: `falatrace://recording/${JOB}`, target: { kind: "recording", jobId: JOB }, result: "queued" });
   await expect(runStudioCli(["studio", "open", "https://example.com"], studioDeps)).rejects.toThrow(OPEN_REQUEST_ERRORS.invalidUri);
