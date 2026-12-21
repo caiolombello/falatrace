@@ -112,6 +112,6 @@ test("on macOS the detached notice is a launchd job per job or event, and a seco
   const busy = async () => { throw new Error(LAUNCHD_ERRORS.alreadyRunning); };
   expect(await spawnDetachedNotify("ready", { job: JOB }, { platform: "darwin", launchCommand: ["/x"], launch: busy })).toBe("already-shown");
   const failed = spawnDetachedNotify("ready", { job: JOB }, { platform: "darwin", launchCommand: ["/x"], launch: async () => { throw new Error("launchctl"); } });
-  await expect(failed).rejects.toThrow(NOTIFY_ERRORS.spawnFailed);
+  await expect(failed).rejects.toThrow(NOTIFY_ERRORS.spawnFailedMac);
   await expect(spawnDetachedNotify("ready", { job: "../x" }, { platform: "darwin", launchCommand: ["/x"], launch })).rejects.toThrow(NOTIFY_ERRORS.invalidCommand);
 });

@@ -62,6 +62,7 @@ export const NOTIFY_ERRORS = {
   failed: "Não foi possível mostrar a notificação da área de trabalho.",
   invalidCommand: "Pedido de notificação inválido.",
   spawnFailed: "Não foi possível iniciar a notificação em segundo plano. Verifique o journal do usuário.",
+  spawnFailedMac: "Não foi possível iniciar a notificação em segundo plano pelo launchd.",
   macDenied: "O FalaTrace não pode mostrar notificações. Libere em Ajustes do Sistema › Notificações › FalaTrace."
 } as const;
 
@@ -288,7 +289,7 @@ export const spawnDetachedNotify = async (
       return "started";
     } catch (error) {
       if (error instanceof Error && error.message === LAUNCHD_ERRORS.alreadyRunning) return "already-shown";
-      throw new Error(NOTIFY_ERRORS.spawnFailed);
+      throw new Error(NOTIFY_ERRORS.spawnFailedMac);
     }
   }
   const argv = buildDetachedNotifyArgs(kind, args, deps);
