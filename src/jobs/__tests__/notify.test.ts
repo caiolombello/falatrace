@@ -84,16 +84,30 @@ test("the notice's title and counts come from the job: calendar title first, the
 
 test("on macOS the notice goes to Notification Center, with the text as arguments and never as script", async () => {
   const { run, runs } = runner(true);
+  // Without the clickable notice (no helper, launchd refused), the plain one is shown.
+  const noReady = async () => { throw new Error("no helper"); };
   const quoted = { ...job("completed"), sourcePath: '/Users/u/Movies/Recordings/reunião "x" & `y`/recording.mka' } as JobRecord;
-  await notifyJobOutcome(DEFAULT_CONFIG, quoted, run as never, "darwin");
-  await notifyJobOutcome(DEFAULT_CONFIG, job("failed"), run as never, "darwin");
-  await notifyJobOutcome(DEFAULT_CONFIG, job("pending"), run as never, "darwin");
-  await notifyJobOutcome({ ...DEFAULT_CONFIG, processing: { ...DEFAULT_CONFIG.processing, notifyOnCompletion: false } }, job("completed"), run as never, "darwin");
+  await notifyJobOutcome(DEFAULT_CONFIG, quoted, run as never, "darwin", noReady);
+  await notifyJobOutcome(DEFAULT_CONFIG, job("failed"), run as never, "darwin", noReady);
+  await notifyJobOutcome(DEFAULT_CONFIG, job("pending"), run as never, "darwin", noReady);
+  await notifyJobOutcome({ ...DEFAULT_CONFIG, processing: { ...DEFAULT_CONFIG.processing, notifyOnCompletion: false } }, job("completed"), run as never, "darwin", noReady);
   expect(runs).toEqual([
     ["osascript", "-e", "on run argv", "-e", "display notification (item 2 of argv) with title (item 1 of argv)", "-e", "end run", "--",
       "Gravação processada", 'reunião "x" & `y`: transcrição e resumo prontos no FalaTrace Studio.'],
     ["osascript", "-e", "on run argv", "-e", "display notification (item 2 of argv) with title (item 1 of argv)", "-e", "end run", "--",
       "Processamento falhou", "2026-10-05_14-30_daily-123e4567: abra o FalaTrace Studio para ver o motivo e tentar de novo."]
   ]);
-  await notifyJobOutcome(DEFAULT_CONFIG, job("completed"), (async () => { throw new Error("no window server"); }) as never, "darwin");
+  await notifyJobOutcome(DEFAULT_CONFIG, job("completed"), (async () => { throw new Error("no window server"); }) as never, "darwin", noReady);
+});
+
+test("on macOS a finished job gets the clickable notes-ready notice, and a failed one the plain notice", async () => {
+  const { run, runs } = runner(true);
+  const ready: string[] = [];
+  const spawnReady = async (id: string) => { ready.push(id); };
+  await notifyJobOutcome(DEFAULT_CONFIG, job("completed"), run as never, "darwin", spawnReady);
+  expect(ready).toEqual([job("completed").id]);
+  expect(runs).toEqual([]);
+  await notifyJobOutcome(DEFAULT_CONFIG, job("failed"), run as never, "darwin", spawnReady);
+  expect(ready).toHaveLength(1);
+  expect(runs.map((call) => call[0])).toEqual(["osascript"]);
 });

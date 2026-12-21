@@ -137,6 +137,8 @@
 			"src/recording/__tests__/controller-macos.test.ts",
 			"src/macos/helper.ts",
 			"src/macos/build.ts",
+			"src/macos/notify.ts",
+			"src/macos/__tests__/notify.test.ts",
 			"src/runtime/platform.ts",
 			"src/runtime/process-identity.ts",
 			"src/runtime/launchd.ts",

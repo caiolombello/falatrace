@@ -4,7 +4,9 @@
 // transient unit (`<launcher> notify <kind> …`) through buildDetachedNotifyArgs, which waits and acts.
 import type { AppConfig } from "../config/defaults";
 import { runCommandDirect } from "../jobs/command";
+import { LAUNCHD_ERRORS, launchTransient } from "../runtime/launchd";
 import { getServiceLaunchCommand } from "../runtime/launcher";
+import { type HostPlatform, hostPlatform } from "../runtime/platform";
 import { singleLine } from "../runtime/private-file";
 import { transientCommand, transientUnitEnvironment } from "../runtime/systemd-units";
 
@@ -37,6 +39,9 @@ export type NotifyDeps = {
   command?: string;
   /** Skips the `--help` probe when known. */
   supportsActions?: boolean;
+  platform?: HostPlatform;
+  /** macOS: shows the notice through the native helper (showMacNotification by default). */
+  mac?: (notification: { title: string; body: string; actions: NotificationAction[]; timeoutMs: number }, signal?: AbortSignal) => Promise<string | null>;
 };
 
 export const NOTIFY_DEFAULTS = { appName: "FalaTrace", icon: "media-record", desktopEntry: "recording-studio" } as const;
@@ -56,7 +61,8 @@ export const NOTIFY_ERRORS = {
   invalidNotification: "Notificação inválida.",
   failed: "Não foi possível mostrar a notificação da área de trabalho.",
   invalidCommand: "Pedido de notificação inválido.",
-  spawnFailed: "Não foi possível iniciar a notificação em segundo plano. Verifique o journal do usuário."
+  spawnFailed: "Não foi possível iniciar a notificação em segundo plano. Verifique o journal do usuário.",
+  macDenied: "O FalaTrace não pode mostrar notificações. Libere em Ajustes do Sistema › Notificações › FalaTrace."
 } as const;
 
 export const NOTIFY_KNOWN_ERRORS: readonly string[] = Object.values(NOTIFY_ERRORS);
@@ -161,6 +167,23 @@ const isTimeout = (error: unknown): boolean => /timed out|cancelled/i.test(error
  */
 export const notifyWithActions = async (options: NotifyWithActionsOptions, deps: NotifyDeps = {}): Promise<string | null> => {
   const clean = cleanNotification(options);
+  if ((deps.platform ?? hostPlatform()) === "darwin") {
+    if (options.signal?.aborted) return null;
+    const show = deps.mac ?? (async (notification: Parameters<NonNullable<NotifyDeps["mac"]>>[0], signal?: AbortSignal) =>
+      (await import("../macos/notify")).showMacNotification(notification, signal ? { signal } : {}));
+    try {
+      // Notification Center has no markup: the text goes as it is.
+      return await show({ title: clean.title, body: clean.body, actions: clean.actions, timeoutMs: clean.timeoutMs }, options.signal);
+    } catch (error) {
+      if (options.signal?.aborted) return null;
+      // No helper, an older one, or no permission for it: the system's own plain notice, without buttons.
+      const plain = await (deps.run ?? runCommandDirect)("osascript", [
+        "-e", "on run argv", "-e", "display notification (item 2 of argv) with title (item 1 of argv)", "-e", "end run", "--", clean.title, clean.body
+      ], { timeoutMs: 10_000 }).then(() => true, () => false);
+      if (plain) return null;
+      throw new Error(error instanceof Error && error.message === NOTIFY_ERRORS.macDenied ? NOTIFY_ERRORS.macDenied : NOTIFY_ERRORS.failed);
+    }
+  }
   const command = deps.command ?? "notify-send";
   const run = deps.run ?? runCommandDirect;
   const withActions = clean.actions.length > 0 && (deps.supportsActions ?? await notifySendSupportsActions({ run: deps.run, command }));
@@ -213,17 +236,22 @@ export const detachedNotifyUnitName = (kind: DetachedNotifyKind, args: { job?: s
  * `systemd-run` arguments (without the executable) for a non-waiting transient unit running
  * `<launcher> notify ready --job <uuid>` or `<launcher> notify reminder --event <hash>`.
  */
+/** `<launcher> notify ready --job <uuid>` or `<launcher> notify reminder --event <hash>`, validated. */
+const detachedCommand = (kind: DetachedNotifyKind, args: { job?: string; event?: string }, launchCommand: string[] = getServiceLaunchCommand()): string[] => {
+  const target = detachedTarget(kind, args);
+  if (!Array.isArray(launchCommand) || launchCommand.length === 0 || launchCommand.some((part) => typeof part !== "string" || !part || /[\0\r\n]/.test(part))) {
+    throw new Error(NOTIFY_ERRORS.invalidCommand);
+  }
+  const verb = target.kind === "ready" ? ["--job", target.job] : ["--event", target.event];
+  return [...launchCommand, "notify", target.kind, ...verb];
+};
+
 export const buildDetachedNotifyArgs = (
   kind: DetachedNotifyKind,
   args: { job?: string; event?: string },
   options: { launchCommand?: string[]; env?: NodeJS.ProcessEnv } = {}
 ): string[] => {
-  const target = detachedTarget(kind, args);
-  const launchCommand = options.launchCommand ?? getServiceLaunchCommand();
-  if (!Array.isArray(launchCommand) || launchCommand.length === 0 || launchCommand.some((part) => typeof part !== "string" || !part || /[\0\r\n]/.test(part))) {
-    throw new Error(NOTIFY_ERRORS.invalidCommand);
-  }
-  const verb = target.kind === "ready" ? ["--job", target.job] : ["--event", target.event];
+  const command = detachedCommand(kind, args, options.launchCommand);
   return [
     "--user",
     "--quiet",
@@ -232,7 +260,7 @@ export const buildDetachedNotifyArgs = (
     `--property=RuntimeMaxSec=${DETACHED_MAX_RUNTIME_SECONDS}`,
     ...transientUnitEnvironment(options.env ?? process.env),
     "--",
-    ...transientCommand([...launchCommand, "notify", target.kind, ...verb])
+    ...transientCommand(command)
   ];
 };
 
@@ -245,8 +273,24 @@ export const SYSTEMD_RUN = "/usr/bin/systemd-run";
 export const spawnDetachedNotify = async (
   kind: DetachedNotifyKind,
   args: { job?: string; event?: string },
-  deps: { run?: CommandRunner; launchCommand?: string[]; env?: NodeJS.ProcessEnv } = {}
+  deps: {
+    run?: CommandRunner; launchCommand?: string[]; env?: NodeJS.ProcessEnv; platform?: HostPlatform;
+    /** macOS: starts the launchd job (launchTransient by default). */
+    launch?: (unit: string, command: string[]) => Promise<unknown>;
+  } = {}
 ): Promise<"started" | "already-shown"> => {
+  if ((deps.platform ?? hostPlatform()) === "darwin") {
+    // The same one-per-job-or-event rule, as a launchd job named like the systemd unit.
+    const command = detachedCommand(kind, args, deps.launchCommand);
+    const unit = detachedNotifyUnitName(kind, args).replace(/^recording-cli-/, "");
+    try {
+      await (deps.launch ?? ((name: string, argv: string[]) => launchTransient(name, argv)))(unit, command);
+      return "started";
+    } catch (error) {
+      if (error instanceof Error && error.message === LAUNCHD_ERRORS.alreadyRunning) return "already-shown";
+      throw new Error(NOTIFY_ERRORS.spawnFailed);
+    }
+  }
   const argv = buildDetachedNotifyArgs(kind, args, deps);
   try {
     await (deps.run ?? runCommandDirect)(SYSTEMD_RUN, argv, { timeoutMs: 15_000 });

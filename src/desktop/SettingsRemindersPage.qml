@@ -10,21 +10,19 @@ SettingsPage {
     readonly property var service: settingsDiag.services && settingsDiag.services.reminders ? settingsDiag.services.reminders : null
     readonly property bool calendarConnected: !!settingsDialog.googleStatus.connected && settingsDraft["google.calendar"] === true
     readonly property bool kdeCalendar: settingsDraft["calendar.kde"] === true
-    // On macOS the reminders service does not exist yet; the calendar there is the Calendar app's.
+    // On macOS the calendar is the Calendar app's, and the service a launchd agent.
     readonly property bool mac: Qt.platform.os === "osx"
     readonly property bool macCalendar: mac && settingsDraft["calendar.macos"] === true
     readonly property bool localCalendar: kdeCalendar || macCalendar
 
-    SettingsHint { visible: remindersPage.mac; text: t("Os lembretes antes das reuniões ainda não funcionam no macOS.") }
     SettingsChoice {
-        visible: !remindersPage.mac
         objectName: "settingsReminderMode"
         field: "reminders.mode"; label: t("Avisar antes das reuniões da agenda")
         options: [{label: t("Automático: quando a gravação não for automática"), value: "auto"}, {label: t("Sempre"), value: "on"}, {label: t("Nunca"), value: "off"}]
     }
-    SettingsNumber { visible: !remindersPage.mac; field: "reminders.leadMinutes"; label: t("Minutos antes"); from: 1; to: 15 }
-    SettingsCheck { visible: !remindersPage.mac; field: "reminders.brief"; text: t("Incluir o que ficou da última reunião") }
-    SettingsHint { visible: !remindersPage.mac; text: t("O aviso mostra as decisões e as ações abertas da última reunião com as mesmas pessoas. Tudo é lido neste computador.") }
+    SettingsNumber { field: "reminders.leadMinutes"; label: t("Minutos antes"); from: 1; to: 15 }
+    SettingsCheck { field: "reminders.brief"; text: t("Incluir o que ficou da última reunião") }
+    SettingsHint { text: t("O aviso mostra as decisões e as ações abertas da última reunião com as mesmas pessoas. Tudo é lido neste computador.") }
 
     SettingsSection { text: t("Agenda") }
     RowLayout {
@@ -49,19 +47,18 @@ SettingsPage {
     SettingsCheck { visible: remindersPage.mac; objectName: "remindersMacCalendar"; field: "calendar.macos"; text: t("Usar o Calendário do macOS: título da reunião e nomes dos convidados") }
     SettingsHint { visible: remindersPage.mac; text: t("Lê todas as contas do app Calendário, só para leitura. Na primeira vez o macOS pede acesso ao Calendário para o FalaTrace. Nada sai deste computador.") }
 
-    SettingsSection { visible: !remindersPage.mac; text: t("Serviço de lembretes") }
+    SettingsSection { text: t("Serviço de lembretes") }
     SettingsCheckRow {
-        visible: !remindersPage.mac && !!settingsDiag.services
+        visible: !!settingsDiag.services
         label: t("Lembretes de reunião")
         status: !remindersPage.service ? "skipped" : !remindersPage.service.installed ? "missing" : remindersPage.service.active && !remindersPage.service.staleConfig && !remindersPage.service.outdated ? "ok" : "warning"
         detail: !remindersPage.service ? t("Estado indisponível.") : settingsServiceText("reminders")
     }
     Flow {
-        visible: !remindersPage.mac
         Layout.fillWidth: true
         spacing: 8
         FtButton { objectName: "remindersApply"; text: hasSettingsPending("settings-service") ? t("Aplicando…") : t("Aplicar os lembretes"); compact: true; variant: "outline"; enabled: backend.available && !settingsHasChanges() && !hasSettingsPending("settings-service"); onClicked: runSettingsService("reminders-apply") }
         FtButton { text: t("Desativar"); compact: true; variant: "outline"; enabled: backend.available && !!remindersPage.service && remindersPage.service.installed === true && !hasSettingsPending("settings-service"); onClicked: runSettingsService("reminders-disable") }
     }
-    SettingsHint { visible: !remindersPage.mac; text: settingsHasChanges() ? t("Salve antes de aplicar.") : t("O serviço lê a configuração ao iniciar: aplique de novo depois de mudar lembretes ou agenda.") }
+    SettingsHint { text: settingsHasChanges() ? t("Salve antes de aplicar.") : t("O serviço lê a configuração ao iniciar: aplique de novo depois de mudar lembretes ou agenda.") }
 }

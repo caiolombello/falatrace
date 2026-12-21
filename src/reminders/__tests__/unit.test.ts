@@ -90,10 +90,24 @@ describe("install and uninstall", () => {
     await expect(installRemindersService(config({ gnome: false }), { run, unitDir: await tempDir() })).rejects.toThrow(REMINDERS_UNIT_ERRORS.noCalendar);
   });
 
-  test("on macOS the service is refused with a clear message and there is nothing to uninstall", async () => {
-    const run = async () => { throw new Error("must not run"); };
-    await expect(installRemindersService(config(), { run, unitDir: await tempDir(), platform: "darwin" })).rejects.toThrow(REMINDERS_UNIT_ERRORS.unsupportedPlatform);
-    expect(await uninstallRemindersService({ run, platform: "darwin" })).toBe(REMINDERS_UNIT);
+  test("on macOS the service is a launchd agent restarted only after a failure, and uninstall removes it", async () => {
+    const home = await tempDir();
+    const calls: string[] = [];
+    const run = async (command: string, args: string[] = []) => { calls.push([command, ...args].join(" ")); return { stdout: "", stderr: "" }; };
+    const agent = { home, dir: join(home, "units"), uid: 501 };
+    const macConfig = { ...config({ gnome: false }), calendar: { ...config({ gnome: false }).calendar, macos: true } };
+    const path = await installRemindersService(macConfig, { run, platform: "darwin", launchCommand: ["/Users/u/.local/bin/falatrace"], agent });
+    expect(path).toBe(join(home, "Library", "LaunchAgents", "recording-cli.reminders.plist"));
+    const plist = await fs.readFile(path, "utf8");
+    expect(plist).toContain("<array><string>/Users/u/.local/bin/falatrace</string><string>reminders</string><string>run</string></array>");
+    expect(plist).toContain("<key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>");
+    expect(plist).toContain("<key>RunAtLoad</key><true/>");
+    expect(calls).toContain(`launchctl bootstrap gui/501 ${path}`);
+    expect(await uninstallRemindersService({ run, platform: "darwin", agent })).toBe(path);
+    await expect(fs.stat(path)).rejects.toThrow();
+    // Nothing to do, nothing installed: the macOS message names the macOS Calendar.
+    await expect(installRemindersService(config({ gnome: false }), { run, platform: "darwin", agent })).rejects.toThrow(REMINDERS_UNIT_ERRORS.noMacCalendar);
+    expect(remindersServiceProblem(config({ gnome: false }), "linux")).toBe(REMINDERS_UNIT_ERRORS.noCalendar);
   });
 
   test("uninstall tolerates a missing unit but stops on any other failure, before removing the file", async () => {
