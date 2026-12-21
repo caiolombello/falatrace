@@ -1455,7 +1455,7 @@ var EN = {
     "Os lembretes antes das reuniões ainda não funcionam no macOS.": "Reminders before meetings do not work on macOS yet.",
     "Usando o Calendário do macOS.": "Using the macOS Calendar.",
     "Use o Calendário do macOS ou conecte a Agenda do Google.": "Use the macOS Calendar or connect Google Calendar.",
-    "O FalaTrace não tem acesso ao Calendário do macOS. Libere em Ajustes do Sistema › Privacidade e Segurança › Calendários.": "FalaTrace has no access to the macOS Calendar. Allow it in System Settings › Privacy & Security › Calendars.",
+    "O FalaTrace não tem acesso ao Calendário do macOS. Libere em Ajustes do Sistema › Privacidade e Segurança › Calendários.": "FalaTrace has no access to the macOS Calendar. Allow it under Privacy & Security › Calendars in the System Settings app.",
     "Conecte uma agenda (Google, GNOME ou KOrganizer) para receber lembretes.": "Connect a calendar (Google, GNOME or KOrganizer) to get reminders.",
     "Comando do FalaTrace inválido para o serviço de lembretes.": "Invalid FalaTrace command for the reminder service.",
     "Aplicar os lembretes": "Apply reminders",
