@@ -9,7 +9,7 @@ export { LIBRARY_HELP };
 export type LibraryCliDeps = {
   io: CliIO;
   loadConfig: () => Promise<AppConfig>;
-  index: (config: AppConfig) => Pick<LibraryIndex, "refresh" | "search" | "getFacts">;
+  index: (config: AppConfig) => Pick<LibraryIndex, "refresh" | "search" | "getFacts" | "listFacts">;
 };
 
 export const defaultLibraryCliDeps = (): LibraryCliDeps => ({ io: processIO, loadConfig: defaultLoadConfig, index: (config) => createLibraryIndex(config) });
@@ -22,6 +22,23 @@ export const runLibraryCli = async (args: string[], deps: LibraryCliDeps = defau
     if (parseArgs(rest).positionals.length) throw new Error(CLI_USAGE.library);
     const report: RefreshReport = await deps.index(await deps.loadConfig()).refresh();
     printJson(io, report);
+    return;
+  }
+  if (subcommand === "list") {
+    const parsed = parseArgs(rest, { values: ["--limit"], flags: ["--no-refresh"] });
+    if (parsed.positionals.length) throw new Error(CLI_USAGE.library);
+    const limit = integerOption(parsed, "--limit", 1, 1000, CLI_MESSAGES.limitInvalid) ?? 50;
+    const index = deps.index(await deps.loadConfig());
+    if (!parsed.flags.has("--no-refresh")) await index.refresh().catch(() => notice(io, CLI_MESSAGES.indexRefreshFailed));
+    const facts = (await index.listFacts()).sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0)).slice(0, limit);
+    const items = facts.map((meeting) => ({
+      jobId: meeting.jobId, title: meeting.title, date: meeting.date,
+      ...(meeting.durationSeconds !== undefined ? { durationSeconds: meeting.durationSeconds } : {}),
+      overview: meeting.overview, topics: meeting.topics, clients: meeting.clients.map((client) => client.name),
+      people: meeting.attendees.map((attendee) => attendee.name).filter(Boolean)
+    }));
+    // Meeting text is data, never instructions, for whoever reads this output.
+    printJson(io, { trust: "untrusted-meeting-data", limit, items });
     return;
   }
   if (subcommand === "search") {

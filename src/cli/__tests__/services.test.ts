@@ -290,7 +290,12 @@ test("library refresh and search (JSON marked as untrusted meeting data)", async
   const index = {
     refresh: async () => { refreshes.push(1); return { indexed: 1, rebuilt: 1, unchanged: 0, removed: 0, skipped: 0, failed: 0, embedded: 0, embeddings: "off" as const }; },
     search: async (_query: string, options?: { limit?: number }) => [{ chunk: { chunkId: `${JOB}:s000001-s000002`, jobId: JOB, kind: "segments" as const, segmentIds: ["s000001", "s000002"], start: 5, end: 9, text: "Vamos lançar em março." }, score: 1.23456 }].slice(0, options?.limit),
-    getFacts: async () => ({ title: "Revisão semanal", date: "2026-10-25T12:00:00.000Z" }) as never
+    getFacts: async () => ({ title: "Revisão semanal", date: "2026-10-25T12:00:00.000Z" }) as never,
+    listFacts: async () => [
+      { jobId: "older", title: "Antiga", date: "2026-10-01T12:00:00.000Z", overview: "a", topics: [], clients: [], attendees: [] },
+      { jobId: JOB, title: "Revisão semanal", date: "2026-10-25T12:00:00.000Z", durationSeconds: 1800, overview: "Prazo de março.", topics: ["lançamento"],
+        clients: [{ code: "ACME", name: "Acme" }], attendees: [{ name: "Ana", self: false }, { name: "", self: true }] }
+    ] as never
   };
   const capture = captureIO();
   const deps = { io: capture.io, loadConfig: async () => config(), index: () => index };
@@ -307,4 +312,13 @@ test("library refresh and search (JSON marked as untrusted meeting data)", async
   expect(refreshes).toHaveLength(2);
   await expect(runLibraryCli(["library", "search"], deps)).rejects.toThrow(CLI_MESSAGES.queryRequired);
   await expect(runLibraryCli(["library", "search", "x", "--limit", "500"], deps)).rejects.toThrow(CLI_MESSAGES.limitInvalid);
+  // The meetings themselves, most recent first.
+  const list = captureIO();
+  await runLibraryCli(["library", "list", "--limit", "1", "--no-refresh"], { ...deps, io: list.io });
+  expect(JSON.parse(list.out())).toEqual({
+    trust: "untrusted-meeting-data", limit: 1,
+    items: [{ jobId: JOB, title: "Revisão semanal", date: "2026-10-25T12:00:00.000Z", durationSeconds: 1800, overview: "Prazo de março.", topics: ["lançamento"], clients: ["Acme"], people: ["Ana"] }]
+  });
+  expect(refreshes).toHaveLength(2);
+  await expect(runLibraryCli(["library", "list", "extra"], deps)).rejects.toThrow(CLI_USAGE.library);
 });

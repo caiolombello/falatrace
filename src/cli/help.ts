@@ -1,3 +1,4 @@
+import { hostPlatform } from "../runtime/platform";
 import { KEYS_HELP } from "./keys";
 import { MODELS_HELP } from "./models";
 import { REVIEW_EXPORT_HELP } from "./review-export";
@@ -122,6 +123,7 @@ export const ASSISTANT_HELP = `Assistente (assistant.*: Ollama local, API, agent
 
 export const LIBRARY_HELP = `Índice local da biblioteca (base de pessoas, clientes, ações e perguntas):
   library refresh                Atualiza o índice com as gravações processadas (JSON)
+  library list [--limit N]       Reuniões processadas, da mais recente (JSON)
   library search <consulta> [--limit N]
                                  Trechos que respondem à consulta (JSON)
 `;
@@ -277,7 +279,7 @@ export const commandHelp = (command: string | undefined): string | undefined =>
 export const HELP_COMMANDS: readonly string[] = Object.freeze(Object.keys(COMMAND_HELP));
 
 /** `falatrace help`: banner and pitch first, then one line per task, grouped. */
-export const mainHelp = (version: string): string => `FalaTrace ${version} (Linux, experimental)
+export const mainHelp = (version: string): string => `FalaTrace ${version} (${hostPlatform() === "darwin" ? "macOS" : "Linux"}, experimental)
 Notas de reunião locais: você anota, o FalaTrace completa com o que foi dito, e cada linha leva ao momento da gravação.
 
 Uso: falatrace <comando> [opções]     Detalhes de um comando: falatrace help <comando>
@@ -314,7 +316,7 @@ Notas e resumos
 Perguntar
   ask [--meeting <id>] <pergunta>  Pergunta às reuniões, com citações (--yes para destinos externos)
   recipes list | show | run      Receitas prontas: follow-up, riscos, ata...
-  library refresh | search       Índice local da biblioteca
+  library refresh | list | search  Índice local da biblioteca
   context search <consulta>      Busca reuniões (JSON, para agentes)
   context meeting <job-id>       Contexto limitado de uma reunião (JSON)
   context build | list | show    Memória derivada por cliente
