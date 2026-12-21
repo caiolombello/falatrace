@@ -616,7 +616,7 @@ var EN = {
     "Reconhecimento de voz instalado e conferido. Ligue a opção abaixo e salve para usá-lo.": "Voice recognition installed and checked. Turn on the option below and save to use it.",
     "Reconhecimento de voz": "Voice recognition",
     "Assinatura de voz calculada neste computador com o sherpa-onnx e o modelo ERes2Net do 3D-Speaker (Apache-2.0). O download vem do npm e do GitHub e é conferido pelo tamanho e pelo SHA-256.": "Voice signatures computed on this computer with sherpa-onnx and the 3D-Speaker ERes2Net model (Apache-2.0). The download comes from npm and GitHub and is checked by size and SHA-256.",
-    "O reconhecimento de voz está disponível só em Linux x86-64 nesta versão.": "Voice recognition is only available on Linux x86-64 in this version.",
+    "O reconhecimento de voz está disponível só em Linux x86-64 e no macOS com Apple Silicon nesta versão.": "Voice recognition is only available on Linux x86-64 and macOS on Apple Silicon in this version.",
     "Reconhecimento de voz local": "Local voice recognition",
     "Reconhecimento de voz instalado.": "Voice recognition installed.",
     " de registry.npmjs.org e github.com para a pasta de modelos? Nenhum dado seu é enviado; o download continua mesmo se você fechar o Studio.": " from registry.npmjs.org and github.com into the models folder? None of your data is sent; the download continues even if you close the Studio.",
