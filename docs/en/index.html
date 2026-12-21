@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FalaTrace — meeting notes that point back to the recording</title>
-<meta name="description" content="Take notes during the meeting; FalaTrace completes them with what was said, and every line leads to the moment in the recording. Local by default, for Linux. Open source (MIT), experimental alpha.">
+<meta name="description" content="Take notes during the meeting; FalaTrace completes them with what was said, and every line leads to the moment in the recording. Local by default, for Linux and macOS. Open source (MIT), experimental alpha.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F4F1E9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1716" media="(prefers-color-scheme: dark)">
@@ -18,16 +18,16 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://caiolombello.github.io/falatrace/en/">
 <meta property="og:title" content="FalaTrace — meeting notes that point back to the recording">
-<meta property="og:description" content="Meeting notes on Linux: you take notes, the AI completes them with what was said, and every line leads to the moment in the recording. Open source, experimental alpha.">
+<meta property="og:description" content="Meeting notes on Linux and macOS: you take notes, the AI completes them with what was said, and every line leads to the moment in the recording. Open source, experimental alpha.">
 <meta property="og:image" content="https://caiolombello.github.io/falatrace/assets/falatrace-social-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FalaTrace, experimental Linux alpha. Your recordings. A trace you can follow.">
+<meta property="og:image:alt" content="FalaTrace, experimental Linux and macOS alpha. Your recordings. A trace you can follow.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../style.css">
 <script src="../site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FalaTrace","description":"Meeting notes on Linux that point back to the recording: you take notes, the AI completes them with citations.","applicationCategory":"MultimediaApplication","operatingSystem":"Linux","softwareVersion":"0.2.0-alpha.21","license":"https://opensource.org/licenses/MIT","url":"https://caiolombello.github.io/falatrace/en/","downloadUrl":"https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.21","sameAs":"https://github.com/caiolombello/falatrace","inLanguage":"en","author":{"@type":"Person","name":"Caio Barbieri"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FalaTrace","description":"Meeting notes on Linux and macOS that point back to the recording: you take notes, the AI completes them with citations.","applicationCategory":"MultimediaApplication","operatingSystem":"Linux, macOS","softwareVersion":"0.2.0-alpha.22","license":"https://opensource.org/licenses/MIT","url":"https://caiolombello.github.io/falatrace/en/","downloadUrl":"https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22","sameAs":"https://github.com/caiolombello/falatrace","inLanguage":"en","author":{"@type":"Person","name":"Caio Barbieri"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -53,8 +53,8 @@
 <div class="announce">
  <div class="wrap announce-inner">
   <span class="announce-badge">New</span>
-  <p>Alpha.15: you take notes during the meeting, the AI completes them with citations, and you can ask your meetings, track people and actions and share the notes, in a redesigned Studio.</p>
-  <a href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.21">See what’s new <span aria-hidden="true">↗</span></a>
+  <p>Alpha.22: FalaTrace comes to macOS, with audio and screen recording, call detection and a DMG for Macs with Apple Silicon.</p>
+  <a href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22">See what’s new <span aria-hidden="true">↗</span></a>
  </div>
 </div>
 
@@ -80,11 +80,11 @@
 <main id="main" tabindex="-1">
  <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
-   <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Linux · open source · experimental alpha</p>
+   <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Linux and macOS · open source · experimental alpha</p>
    <h1 id="hero-title">You note what matters.<br><em>The AI completes it, with the source.</em></h1>
    <p class="hero-lead">During the meeting you type short notes. Afterwards, FalaTrace completes them with what was said, in the right shape for that meeting, and every line leads to the moment in the recording. Recording, transcription and notes run on your computer by default.</p>
    <div class="cta-row">
-    <a class="btn btn-lg" href="#install">Install alpha.21 <span aria-hidden="true">↓</span></a>
+    <a class="btn btn-lg" href="#install">Install alpha.22 <span aria-hidden="true">↓</span></a>
     <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace">View code on GitHub <span aria-hidden="true">↗</span></a>
    </div>
    <ul class="hero-facts">
@@ -169,7 +169,7 @@
       <li>Detection stays off until you enable it; the initial mode only notifies. A reminder before a calendar meeting offers to record or skip it.</li>
       <li>“Pause new recordings” and “Stop” are separate actions.</li>
       <li>The setup assistant’s quick start picks processing on this computer and, at the end, offers a one-minute test recording.</li>
-      <li>Microphone and system audio on separate tracks; screen via OBS or GPU Screen Recorder. Optional live transcript.</li>
+      <li>Microphone and system audio on separate tracks; screen via OBS or GPU Screen Recorder on Linux and the system’s own capture on macOS. Optional live transcript.</li>
      </ul>
     </div>
     <figure class="feature-visual">
@@ -381,24 +381,24 @@
      <caption>Compatibility in alpha.15</caption>
      <thead><tr><th scope="col">Capability</th><th scope="col">Status</th></tr></thead>
      <tbody>
-      <tr><th scope="row">Automatic detection in Slack, Zoom, Teams for Linux, Chromium, Chrome, Brave, Edge, Vivaldi, Opera, Firefox, Zen and Helium<small>Via local microphone or camera signals; it doesn’t identify the calling service. The apps new in alpha.12 were tested with synthetic data.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
+      <tr><th scope="row">Automatic detection in Slack, Zoom, Teams for Linux, Chromium, Chrome, Brave, Edge, Vivaldi, Opera, Firefox, Zen and Helium; on macOS, in Chrome, Brave, Edge, Safari, Orion, Zoom, Teams and Slack<small>Via local microphone or camera signals; it doesn’t identify the calling service. The apps new in alpha.12 were tested with synthetic data.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
       <tr><th scope="row">Discord, Signal, Telegram and Element<small>Off by default because they also carry personal calls; turn each one on in the configuration.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Optional</span></td></tr>
       <tr><th scope="row">Full settings in the Studio<small>Every option, API keys in a private file, verified model downloads and services, with diagnostics.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
-      <tr><th scope="row">Manual recording (FFmpeg audio, OBS, GPU Screen Recorder)<small>Depends on the backend and desktop.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
+      <tr><th scope="row">Manual recording (FFmpeg audio, OBS, GPU Screen Recorder; on macOS, audio and screen through the system)<small>Depends on the backend and desktop.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
       <tr><th scope="row">Transcription with local Whisper.cpp, OpenAI or Gemini</th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
       <tr><th scope="row">Notes with local Ollama or OpenAI, in nine meeting templates or your own<small>Model quality not validated.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
       <tr><th scope="row">Questions through local Ollama, APIs, ACP agents, subscription CLIs or Sign in with ChatGPT<small>Tested only against fake servers and programs; real accounts and agents were not exercised.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
       <tr><th scope="row">Sharing to Obsidian, Notion, Slack and AI apps<small>Notion, Slack and AI apps tested only against fake destinations.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
       <tr><th scope="row">Calendar reminders, live transcript and media retention<small>The reminders service runs only if you install it; live transcript and retention are off by default. Notification buttons not checked on a real desktop.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Optional</span></td></tr>
       <tr><th scope="row">Desktop Studio (Qt)<small>Redesigned around the notes; English and Portuguese interface.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
-      <tr><th scope="row">Windows and macOS</th><td><span class="state state-out"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Out of scope</span></td></tr>
+      <tr><th scope="row">Windows</th><td><span class="state state-out"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Out of scope</span></td></tr>
      </tbody>
     </table>
    </div>
    <ul class="doc-links">
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/docs/ALPHA15.md">Alpha.15 scope and verification <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/docs/COMPATIBILITY.md">Compatibility matrix <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/docs/ROADMAP.md">Roadmap <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ALPHA15.md">Alpha.15 scope and verification <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/COMPATIBILITY.md">Compatibility matrix <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ROADMAP.md">Roadmap <span aria-hidden="true">↗</span></a></li>
    </ul>
   </div>
  </section>
@@ -408,30 +408,32 @@
    <div class="start-copy">
     <div class="section-head">
      <p class="eyebrow">Start from source</p>
-     <h2 id="start-title">Install alpha.21 in a few commands.</h2>
-     <p>The alpha ships as source code for Linux. None of these commands starts a recording: automation is enabled separately, after you review rules and consent.</p>
+     <h2 id="start-title">Install alpha.22 in a few commands.</h2>
+     <p>The alpha ships as source code for Linux and macOS, and also as a DMG for Macs with Apple Silicon. None of these commands starts a recording: automation is enabled separately, after you review rules and consent.</p>
     </div>
     <h3>You’ll need</h3>
     <ul class="reqs">
-     <li><strong>Linux</strong> with <strong>Bun 1.4</strong> and <strong>FFmpeg</strong></li>
+     <li><strong>Linux</strong> or <strong>macOS 14.2</strong> or newer, with <strong>Bun 1.4</strong> and <strong>FFmpeg</strong> (on a Mac, follow the <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">macOS guide</a>, in Portuguese)</li>
      <li>Optional: <strong>Whisper.cpp</strong> and <strong>Ollama</strong> for local processing</li>
      <li>Optional: <strong>Qt 6.10</strong> with MpvQt for the Studio, from system packages or <code>bun run desktop:setup</code></li>
     </ul>
     <ul class="start-links">
-     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.21/falatrace-0.2.0-alpha.21-source.tar.gz">Download source code (.tar.gz)</a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.21/falatrace-0.2.0-alpha.21-source.sha256">Check SHA-256</a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/skills/README.md">Install the skill in your agents <span aria-hidden="true">↗</span></a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/docs/QUICKSTART.md">Quickstart guide <span aria-hidden="true">↗</span></a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/README.md">Full guide in the README <span aria-hidden="true">↗</span></a></li>
+     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg">Download for Mac (.dmg, Apple Silicon, macOS 14.4 or newer)</a></li>
+     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md#gatekeeper">Opening the DMG the first time (in Portuguese) <span aria-hidden="true">↗</span></a></li>
+     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22-source.tar.gz">Download source code (.tar.gz)</a></li>
+     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22.sha256">Check SHA-256</a></li>
+     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/skills/README.md">Install the skill in your agents <span aria-hidden="true">↗</span></a></li>
+     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/QUICKSTART.md">Quickstart guide <span aria-hidden="true">↗</span></a></li>
+     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/README.md">Full guide in the README <span aria-hidden="true">↗</span></a></li>
     </ul>
    </div>
    <div>
     <div class="code-card">
      <div class="code-bar"><span>Terminal</span><span class="copy-status" id="install-status" role="status"></span><button class="copy-btn" type="button" data-copy-target="install-code" data-copy-status="install-status" data-copied="Copied" data-failed="Couldn’t copy" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copy commands</button></div>
-     <pre id="install-code" tabindex="0" role="region" aria-label="Installation commands"><code><span class="c"># 1. Get the code and pin alpha.21</span>
+     <pre id="install-code" tabindex="0" role="region" aria-label="Installation commands"><code><span class="c"># 1. Get the code and pin alpha.22</span>
 git clone https://github.com/caiolombello/falatrace.git
 cd falatrace
-git switch --detach v0.2.0-alpha.21
+git switch --detach v0.2.0-alpha.22
 
 <span class="c"># 2. Install the CLI into ~/.local/bin</span>
 bun install --frozen-lockfile --ignore-scripts
@@ -487,7 +489,7 @@ falatrace record doctor</code></pre>
     </details>
     <details>
      <summary>Is there a Windows or macOS version?</summary>
-     <div class="faq-answer"><p>No. This alpha is Linux-only and distributed as source code.</p></div>
+     <div class="faq-answer"><p>For macOS, yes, since alpha.22: as a DMG (Apple Silicon, macOS 14.4 or newer) or from source (macOS 14.2). The DMG is not notarized: macOS asks you to allow the app the first time you open it. See the <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">macOS guide</a> (in Portuguese). For Windows, no.</p></div>
     </details>
     <details>
      <summary>Is the interface available in English?</summary>
@@ -501,10 +503,10 @@ falatrace record doctor</code></pre>
   <div class="wrap">
    <svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
    <h2 id="cta-title">Stop hunting for what was already said.</h2>
-   <p>Install alpha.21, configure it at your own pace and keep every decision with its source.</p>
+   <p>Install alpha.22, configure it at your own pace and keep every decision with its source.</p>
    <div class="cta-row">
-    <a class="btn btn-lg" href="#install">Install alpha.21</a>
-    <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.21">View the release on GitHub <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-lg" href="#install">Install alpha.22</a>
+    <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22">View the release on GitHub <span aria-hidden="true">↗</span></a>
    </div>
   </div>
  </section>
@@ -514,31 +516,31 @@ falatrace record doctor</code></pre>
  <div class="wrap footer-grid">
   <div class="footer-brand">
    <a class="brand" href="#" aria-label="FalaTrace, back to top"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
-   <p>Meeting notes with their source, for Linux. Created and used by Caio Barbieri.</p>
+   <p>Meeting notes with their source, for Linux and macOS. Created and used by Caio Barbieri.</p>
   </div>
   <nav aria-labelledby="footer-project">
    <h2 id="footer-project">Project</h2>
    <ul>
     <li><a href="https://github.com/caiolombello/falatrace">Code on GitHub</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.21">Alpha.21 release</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/CHANGELOG.md">Changelog</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/docs/ROADMAP.md">Roadmap</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22">Alpha.22 release</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/CHANGELOG.md">Changelog</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ROADMAP.md">Roadmap</a></li>
    </ul>
   </nav>
   <nav aria-labelledby="footer-docs">
    <h2 id="footer-docs">Documentation</h2>
    <ul>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/README.md">README</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/docs/COMPATIBILITY.md">Compatibility</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/skills/README.md">Agent skill</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/SECURITY.md">Security</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/README.md">README</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/COMPATIBILITY.md">Compatibility</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/skills/README.md">Agent skill</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/SECURITY.md">Security</a></li>
    </ul>
   </nav>
   <nav aria-labelledby="footer-legal">
    <h2 id="footer-legal">License</h2>
    <ul>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/LICENSE">MIT</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.21/THIRD-PARTY-NOTICES.md">Third-party notices</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/LICENSE">MIT</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/THIRD-PARTY-NOTICES.md">Third-party notices</a></li>
    </ul>
   </nav>
  </div>

@@ -3,8 +3,8 @@
 # Built locally, so nothing is quarantined and Gatekeeper never asks. Homebrew only installs formulas
 # from a tap: copy this file into a local tap (`brew tap-new`) or into a GitHub tap repository.
 #
-# HEAD only (it builds `main`, which needs the macOS support merged) until a tagged release includes
-# macOS support; then add, for that tag:
+# HEAD only: it builds `main`. To pin a release (0.2.0-alpha.22 is the first with macOS support),
+# add, for that tag:
 #   url "https://github.com/caiolombello/falatrace/archive/refs/tags/vX.Y.Z.tar.gz"
 #   sha256 "<shasum -a 256 of that tarball>"
 class Falatrace < Formula
