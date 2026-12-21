@@ -14,6 +14,9 @@ struct CaptureOptions {
   var microphone: String?
   var desktop = false
   var statusPath: String?
+  /// Stop as if signalled once this process is gone: a capture started for someone else (the live
+  /// text's tap) must not outlive it, even when it was not started as its child.
+  var parentPID: pid_t?
   var command: [String] = []
 }
 
@@ -430,6 +433,11 @@ final class CaptureSession {
 
   private func tick() {
     guard !stopping else { return }
+    if let parent = options.parentPID, kill(parent, 0) != 0, errno == ESRCH {
+      logEvent("parent-gone", ["pid": Int(parent)])
+      stop()
+      return
+    }
     // Exact digital silence is what a refused permission or a switched-off microphone delivers.
     microphoneSilentSeconds = microphonePeak > 0 ? 0 : microphoneSilentSeconds + 1
     desktopSilentSeconds = desktopPeak > 0 ? 0 : desktopSilentSeconds + 1

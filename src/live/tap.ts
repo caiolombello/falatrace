@@ -3,6 +3,8 @@ import { promises as fs } from "node:fs";
 import { join, resolve } from "node:path";
 import type { AppConfig } from "../config/defaults";
 import type { RecordingSession } from "../recording/session";
+import { MAC_CAPTURE_RATE } from "../recording/macos-capture";
+import { launchTransient, transientActive, transientLogPath } from "../runtime/launchd";
 import { LIVE_MESSAGES, LiveError, readOwnedFile } from "./store";
 
 /**
@@ -55,12 +57,86 @@ export const buildLiveTapCommand = (options: LiveTapOptions): LiveTapCommand => 
   return { command: "ffmpeg", args };
 };
 
+/**
+ * The macOS tap: a second capture by the native helper (the system has no PulseAudio sources to read),
+ * which hands the same audio to an ffmpeg that cuts the chunks as on Linux. `parentPid` makes the
+ * helper stop when the worker is gone, since it runs as a launchd job of its own (so the microphone
+ * permission is FalaTrace's) instead of as the worker's child.
+ */
+export const buildMacLiveTapCommand = (options: LiveTapOptions & {
+  helper: string; ffmpeg: string; parentPid: number; microphoneSelection?: "default" | "explicit";
+}): { command: string; args: string[] } => {
+  const { helper, ffmpeg, parentPid, microphone, desktop } = options;
+  if (!helper.startsWith("/") || !ffmpeg.startsWith("/")) throw new Error("Live tap helper and ffmpeg must be absolute paths");
+  if (!Number.isSafeInteger(parentPid) || parentPid < 2) throw new Error("Live tap parent pid is invalid");
+  if (microphone !== undefined && !validDevice(microphone)) throw new Error("Invalid live tap microphone source");
+  // The Linux builder checks the chunk options and the folder; its device inputs are replaced below.
+  const linux = buildLiveTapCommand({ chunkSeconds: options.chunkSeconds, dir: options.dir, microphone: "unused" });
+  const output = linux.args.slice(linux.args.indexOf("-ac"));
+  const channels = (microphone ? 1 : 0) + (desktop ? 2 : 0);
+  if (channels === 0) throw new LiveError(LIVE_MESSAGES.noAudioSource);
+  // Channel 0 is the microphone, 1 and 2 the system output (as in the recording's own encoder).
+  const mix = microphone && desktop ? ["-af", "pan=mono|c0=c0+0.5*c1+0.5*c2"] : [];
+  return {
+    command: helper,
+    args: [
+      "capture",
+      ...(microphone ? ["--microphone", options.microphoneSelection === "explicit" ? microphone : "default"] : []),
+      ...(desktop ? ["--desktop"] : []),
+      "--parent-pid", String(parentPid),
+      "--", ffmpeg, "-hide_banner", "-nostdin", "-loglevel", "error",
+      "-f", "f32le", "-ar", String(MAC_CAPTURE_RATE), "-ac", String(channels), "-i", "pipe:0", ...mix, ...output
+    ]
+  };
+};
+
+/** Name of the launchd job of a session's macOS tap. */
+export const macLiveTapUnit = (sessionId: string): string => `live-tap-${sessionId}`;
+
+export type LaunchdLiveProcessDeps = {
+  launch?: typeof launchTransient;
+  active?: (unit: string) => Promise<boolean>;
+  sleep?: (ms: number) => Promise<void>;
+  kill?: (pid: number, signal: NodeJS.Signals) => void;
+  readLog?: (unit: string) => Promise<string>;
+  pollMs?: number;
+};
+
+/** A tap running as a launchd job, seen through the same interface as a child process. */
+export const launchdLiveProcess = (unit: string, command: string, args: string[], deps: LaunchdLiveProcessDeps = {}): LiveProcess => {
+  const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
+  const signalProcess = deps.kill ?? ((pid: number, signal: NodeJS.Signals) => { process.kill(pid, signal); });
+  let pid: number | undefined;
+  const started = (deps.launch ?? launchTransient)(unit, [command, ...args], { nice: 5 });
+  const exited = (async (): Promise<LiveProcessExit> => {
+    try {
+      pid = (await started)?.pid;
+    } catch (error) {
+      return { code: null, signal: null, spawnError: "failed", stderr: (error instanceof Error ? error.message : String(error)).slice(0, 2_000) };
+    }
+    while (await (deps.active ?? ((name: string) => transientActive(name)))(unit)) await sleep(deps.pollMs ?? 500);
+    const log = await (deps.readLog ?? ((name: string) => fs.readFile(transientLogPath(name), "utf8")))(unit).catch(() => "");
+    return { code: null, signal: null, stderr: log.slice(-8_000) };
+  })();
+  return {
+    get pid() { return pid; },
+    kill: (signal = "SIGTERM") => {
+      void started.then((record) => {
+        if (record) signalProcess(record.pid, signal);
+      }).catch(() => undefined);
+    },
+    exited
+  };
+};
+
 /** The subset of a recording session the live worker needs. `RecordingSession` satisfies it. */
 export type LiveSessionInput = {
   startedAt: string;
   /** When the first media byte was written (Stage C adds it to the session); falls back to startedAt. */
   mediaStartedAt?: string;
   audio?: { microphone?: string; desktop?: string };
+  /** Whether the microphone was the system default (followed as it changes) or a chosen device. */
+  audioSelection?: RecordingSession["audioSelection"];
   /** The capture backend; only "obs" may fall back to the capture settings for its sources. */
   backend?: RecordingSession["backend"];
 };

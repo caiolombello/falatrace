@@ -118,6 +118,21 @@ test("a changed destination, a provider failure and a missing diarization are ex
   } finally { await context.cleanup(); }
 }, 60_000);
 
+test("on macOS the suggestion worker starts as a launchd job instead of systemd", async () => {
+  const context = await fixture();
+  try {
+    const launched: string[][] = [];
+    const queued = await queueSpeakerSuggestions(openaiConfig(), id, {}, context.dependencies({
+      platform: "darwin", launch: async (unit, command) => { launched.push([unit, ...command.slice(-3)]); return null; }
+    }));
+    expect(queued).toEqual({ id, status: "queued", unit: `recording-cli-speakers-${id}.service` });
+    expect(launched).toEqual([[`recording-cli-speakers-${id}`, "speakers", "suggest", id]]);
+    expect(context.calls.run).toEqual([]);
+  } finally {
+    await context.cleanup();
+  }
+});
+
 test("queues a background unit; the conversation needs consent bound to the configured destination", async () => {
   const context = await fixture();
   try {

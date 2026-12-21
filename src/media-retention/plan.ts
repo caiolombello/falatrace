@@ -1,3 +1,5 @@
+import { launchdUnit, transientActive } from "../runtime/launchd";
+import { hostPlatform } from "../runtime/platform";
 import { promises as fs, type Stats } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import type { AppConfig } from "../config/defaults";
@@ -204,6 +206,8 @@ export const jobWorkLeases = (store: Pick<JobStore, "stateDir">, jobId: string):
 export const visualSessionLease = (key: string): string => `visual-session-${key.slice(0, 32)}`;
 
 export const defaultUnitActive = async (unit: string): Promise<boolean> => {
+  // On macOS the same work runs as launchd jobs named after the systemd units.
+  if (hostPlatform() === "darwin") return transientActive(launchdUnit(unit)).catch(() => true);
   const result = await runCommand("systemctl", ["--user", "show", unit, "--property=ActiveState"], { timeoutMs: 5_000 }).catch(() => ({ stdout: "" }));
   return /^ActiveState=(active|activating)$/m.test(result.stdout);
 };

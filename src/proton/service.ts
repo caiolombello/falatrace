@@ -2,6 +2,8 @@ import { promises as fs } from "node:fs";
 import { join } from "node:path";
 import type { AppConfig } from "../config/defaults";
 import { runCommand } from "../jobs/command";
+import { installAgent, removeAgent, type AgentOptions } from "../runtime/launchd";
+import { type HostPlatform, hostPlatform } from "../runtime/platform";
 import { createUnitWritablePaths, execStart, persistentUnitEnvironment, persistentUnitWritablePaths, removeUserUnits, serviceLaunchCommand, userUnitDir } from "../runtime/systemd-units";
 
 export const buildProtonBackupUnits = (config: AppConfig, launchCommand = serviceLaunchCommand(), env: NodeJS.ProcessEnv = process.env): { service: string; timer: string } => ({
@@ -9,7 +11,13 @@ export const buildProtonBackupUnits = (config: AppConfig, launchCommand = servic
   timer: `[Unit]\nDescription=Periodically back up FalaTrace jobs to Proton Drive\n\n[Timer]\nOnBootSec=5min\nOnUnitActiveSec=${config.processing.syncIntervalMinutes}min\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n`
 });
 
-export const installProtonBackupTimer = async (config: AppConfig): Promise<string[]> => {
+/** The launchd agent that stands for the backup timer on macOS. */
+export const BACKUP_AGENT = "proton-backup";
+
+export const installProtonBackupTimer = async (config: AppConfig, platform: HostPlatform = hostPlatform(), agent: AgentOptions = {}): Promise<string[]> => {
+  if (platform === "darwin") {
+    return [await installAgent(BACKUP_AGENT, [...serviceLaunchCommand(), "backup", "sync"], { ...agent, intervalSeconds: config.processing.syncIntervalMinutes * 60 })];
+  }
   const unitDir = await userUnitDir();
   const servicePath = join(unitDir, "recording-cli-proton-backup.service");
   const timerPath = join(unitDir, "recording-cli-proton-backup.timer");
@@ -25,5 +33,5 @@ export const installProtonBackupTimer = async (config: AppConfig): Promise<strin
 };
 
 /** Stop periodic Proton backups. Existing remote copies and the backup ledger are kept. */
-export const uninstallProtonBackupTimer = async (run: typeof runCommand = runCommand): Promise<string[]> =>
-  removeUserUnits(["recording-cli-proton-backup.timer", "recording-cli-proton-backup.service"], ["recording-cli-proton-backup.timer", "recording-cli-proton-backup.service"], run);
+export const uninstallProtonBackupTimer = async (run: typeof runCommand = runCommand, platform: HostPlatform = hostPlatform(), agent: AgentOptions = {}): Promise<string[]> =>
+  platform === "darwin" ? removeAgent(BACKUP_AGENT, { ...agent, run }) : removeUserUnits(["recording-cli-proton-backup.timer", "recording-cli-proton-backup.service"], ["recording-cli-proton-backup.timer", "recording-cli-proton-backup.service"], run);
