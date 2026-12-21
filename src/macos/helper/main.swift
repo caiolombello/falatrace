@@ -4,7 +4,8 @@
 //   falatrace-helper watch
 //   falatrace-helper calendar --from <ISO 8601> --to <ISO 8601> [--output <path>]
 //   falatrace-helper notify --title <text> [--body <text>] [--action <id>=<label>]… [--timeout <seconds>] [--output <path>]
-//   falatrace-helper capture [--microphone <uid|default>] [--desktop] [--status-file <path>] [--parent-pid <pid>] -- <encoder> <args…>
+//   falatrace-helper capture [--microphone <uid|default>] [--desktop] [--status-file <path>] [--parent-pid <pid>]
+//     [--screen <pipe path> [--fps <1-60>] [--max-size <W>x<H>] [--light] [--screen-required]] -- <encoder> <args…>
 //   falatrace-helper version
 import Foundation
 
@@ -70,6 +71,7 @@ case "notify":
   showNotification(options)
 case "capture":
   var options = CaptureOptions()
+  var screen = ScreenOptions()
   while !arguments.isEmpty {
     let argument = arguments.removeFirst()
     switch argument {
@@ -84,6 +86,21 @@ case "capture":
     case "--parent-pid":
       guard !arguments.isEmpty, let pid = Int32(arguments.removeFirst()), pid > 1 else { usage("--parent-pid needs a process id") }
       options.parentPID = pid
+    case "--screen":
+      guard !arguments.isEmpty, arguments[0].hasPrefix("/") else { usage("--screen needs an absolute path") }
+      screen.pipePath = arguments.removeFirst()
+    case "--fps":
+      guard !arguments.isEmpty, let value = Int(arguments.removeFirst()), (1...60).contains(value) else { usage("--fps needs 1 to 60") }
+      screen.framesPerSecond = value
+    case "--max-size":
+      let size = arguments.isEmpty ? [] : arguments.removeFirst().split(separator: "x").compactMap { Int($0) }
+      guard size.count == 2, size.allSatisfy({ (64...4096).contains($0) }) else { usage("--max-size needs <width>x<height>") }
+      screen.maxWidth = size[0]
+      screen.maxHeight = size[1]
+    case "--light":
+      screen.quality = 0.06
+    case "--screen-required":
+      screen.required = true
     case "--":
       options.command = arguments
       arguments = []
@@ -93,6 +110,7 @@ case "capture":
   }
   guard options.microphone != nil || options.desktop else { usage("nothing to capture: pass --microphone or --desktop") }
   guard let encoder = options.command.first, encoder.hasPrefix("/") else { usage("an absolute encoder command is required after --") }
+  if !screen.pipePath.isEmpty { options.screen = screen }
   CaptureSession(options).run()
 default:
   usage("unknown command \(command)")

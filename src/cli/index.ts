@@ -635,8 +635,8 @@ const main = async (): Promise<void> => {
       }
       if (subcommand === "doctor") {
         const { config } = await loadConfig();
-        const selected = parseChoice(args, "--backend", ["audio", "gpu-screen-recorder", "obs"] as const);
-        if (selected) config.backend = selected;
+        const selected = parseChoice(args, "--backend", ["audio", "screen", "gpu-screen-recorder", "obs"] as const);
+        if (selected) config.backend = selected === "screen" ? "gpu-screen-recorder" : selected;
         console.log(JSON.stringify(await diagnoseRecordingBackend(config), null, 2));
         break;
       }
@@ -674,8 +674,8 @@ const main = async (): Promise<void> => {
           let finished = false;
 
           const { config } = await loadConfig();
-          const backendOverride = parseChoice(args, "--backend", ["audio", "gpu-screen-recorder", "obs", "gnome", "wf-recorder"] as const);
-          if (backendOverride) config.backend = backendOverride;
+          const backendOverride = parseChoice(args, "--backend", ["audio", "screen", "gpu-screen-recorder", "obs", "gnome", "wf-recorder"] as const);
+          if (backendOverride) config.backend = backendOverride === "screen" ? "gpu-screen-recorder" : backendOverride;
           const microphone = parseFlag(args, "--microphone");
           const desktopSource = parseFlag(args, "--desktop-source");
           const encoder = parseChoice(args, "--encoder", ["gpu", "cpu"] as const);
@@ -688,7 +688,7 @@ const main = async (): Promise<void> => {
           if (audioSource) config.capture.audioSource = audioSource;
           validateConfig(config);
           if (["audio", "gpu-screen-recorder"].includes(config.backend) && (foreground || monitor || geometry)) {
-            throw new Error("Use record stop to end managed capture; choose the screen or window in the desktop portal");
+            throw new Error(`Use record stop to end managed capture; ${process.platform === "darwin" ? "macOS records the display in use when the recording starts" : "choose the screen or window in the desktop portal"}`);
           }
           // Override audio source if specified
           if (audioSource) {

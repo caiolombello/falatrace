@@ -77,6 +77,41 @@ test("the capture command writes the same three tracks as the Linux capture", ()
   expect(encoder.slice(-11)).toEqual(["-c:a", "flac", "-sample_fmt", "s16", "-ar", "48000", "-f", "matroska", "-flush_packets", "1", "/rec/recording.mka"]);
 });
 
+test("with the screen, the picture comes through its own pipe and is copied, and the audio stays the same", () => {
+  const screen = { pipePath: "/state/screen.pipe", framerate: 30, profile: "standard" as const, required: true };
+  const build = (audio: { microphone?: string; desktop?: string }, overrides: { profile?: "standard" | "call-light"; required?: boolean } = {}) =>
+    buildMacCaptureCommand("/opt/helper", "/opt/ffmpeg", audio, { microphone: "default", desktop: "default" }, "/rec/recording.mkv", "/state/s.json", { ...screen, ...overrides }).args;
+  const args = build({ microphone: YETI, desktop: "system" });
+  expect(args.slice(0, args.indexOf("--") + 2)).toEqual(["capture", "--microphone", "default", "--desktop", "--screen", "/state/screen.pipe", "--fps", "30",
+    "--screen-required", "--status-file", "/state/s.json", "--", "/opt/ffmpeg"]);
+  const encoder = args.slice(args.indexOf("--") + 2);
+  expect(encoder.filter((_, index) => encoder[index - 1] === "-i")).toEqual(["/state/screen.pipe", "pipe:0"]);
+  expect(encoder.filter((_, index) => encoder[index - 1] === "-map")).toEqual(["0:v:0", "[mix]", "[microphone]", "[desktop]"]);
+  expect(encoder[encoder.indexOf("-filter_complex") + 1]).toStartWith("[1:a]asplit=2");
+  expect(encoder.slice(encoder.indexOf("-c:v"), encoder.indexOf("-c:v") + 2)).toEqual(["-c:v", "copy"]);
+  const single = build({ microphone: YETI });
+  expect(single.filter((_, index) => single[index - 1] === "-map")).toEqual(["0:v:0", "1:a"]);
+  // An automatic recording goes on without the screen; the light profile asks for less of it.
+  const light = build({ microphone: YETI }, { profile: "call-light", required: false });
+  expect(light.slice(light.indexOf("--screen"), light.indexOf("--status-file"))).toEqual(["--screen", "/state/screen.pipe", "--fps", "15", "--max-size", "1280x720", "--light"]);
+});
+
+test.skipIf(!Bun.which("ffmpeg") || !Bun.which("ffprobe"))("FFmpeg accepts the command and writes the picture and the audio tracks", async () => {
+  const root = await fs.mkdtemp(join(tmpdir(), "mac-encoder-"));
+  try {
+    const [picture, output] = [join(root, "screen.flv"), join(root, "recording.mkv")];
+    const made = Bun.spawnSync(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=s=64x64:r=10", "-t", "1", "-c:v", "flv1", picture]);
+    expect(made.stderr.toString()).toBe("");
+    const { args } = buildMacCaptureCommand("/opt/helper", "ffmpeg", { microphone: "mic", desktop: "system" }, {}, output, "/state/s.json",
+      { pipePath: picture, framerate: 30, profile: "standard", required: true });
+    // Three channels of silence for one second, as the helper would write to standard input.
+    const encoder = Bun.spawnSync(args.slice(args.indexOf("--") + 1), { stdin: new Uint8Array(48_000 * 3 * 4) });
+    expect({ code: encoder.exitCode, error: encoder.exitCode ? encoder.stderr.toString() : "" }).toEqual({ code: 0, error: "" });
+    const probed = Bun.spawnSync(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type:stream_tags=title", "-of", "csv=p=0", output]);
+    expect(probed.stdout.toString().trim().split("\n")).toEqual([expect.stringMatching(/^video/), "audio,Mixed", "audio,Microphone", "audio,Desktop"]);
+  } finally { await fs.rm(root, { recursive: true, force: true }); }
+});
+
 test("a source chosen by default stays the helper's to follow; a single source is one plain track", () => {
   const followed = buildMacCaptureCommand("/opt/helper", "/opt/ffmpeg", { microphone: "BuiltInMicrophoneDevice" }, { microphone: "default" }, "/rec/a.mka", "/state/s.json");
   expect(followed.args.slice(0, 3)).toEqual(["capture", "--microphone", "default"]);
@@ -108,6 +143,12 @@ test("what the helper reports becomes the warnings a person can act on", async (
     expect(silent).toHaveLength(2);
     expect(silent[0]).toContain("O microfone (Yeti) está em silêncio total.");
     expect(silent[1]).toContain("Nenhum áudio do sistema chegou à gravação.");
+    for (const [state, warning] of [["denied", "não tem permissão de Gravação de Tela"], ["stopped-by-user", "o compartilhamento foi interrompido"], ["restarting", "está sendo retomada"]]) {
+      await write({ screen: { state, width: 1920, height: 1080, frames: 0 } });
+      expect(macCaptureWarnings(await readMacCaptureStatus(path), now)).toEqual([expect.stringContaining(warning)]);
+    }
+    await write({ screen: { state: "capturing", width: 1920, height: 1080, frames: 30 } });
+    expect(macCaptureWarnings(await readMacCaptureStatus(path), now)).toEqual([]);
     await write({ state: "no-audio" });
     expect(macCaptureWarnings(await readMacCaptureStatus(path), now)).toEqual(["A captura não está recebendo áudio."]);
     await write({ state: "microphone-missing", microphone: { uid: "", name: "", peak: 0, silentSeconds: 30 }, desktop: { peak: 0.3, silentSeconds: 0 } });

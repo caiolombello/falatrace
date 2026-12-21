@@ -130,7 +130,7 @@ export const LIBRARY_HELP = `Índice local da biblioteca (base de pessoas, clien
 `;
 
 const RECORD_HELP = `Recording:
-  record doctor [--backend <audio|gpu-screen-recorder|obs>]  Inspect backends without starting capture
+  record doctor [--backend <audio|screen|obs>]  Inspect backends without starting capture
   record start                   Start a recording (review consent and providers first)
   record stop                    Stop and enqueue the current recording
   record status                  Show recording status
@@ -139,10 +139,10 @@ const RECORD_HELP = `Recording:
   record check <file>            Check audio tracks and silence locally
   record logs                    Recent capture log lines
 Recording options:
-  --backend <audio|gpu-screen-recorder|obs>
+  --backend <audio|screen|obs>   screen is gpu-screen-recorder on Linux, the system's own capture on macOS
   --microphone <device-name>
   --desktop-source <device-name>
-  --capture-profile <standard|call-light>  Explicit video quality tradeoff (GPU only)
+  --capture-profile <standard|call-light>  Explicit video quality tradeoff (screen only)
   --encoder <gpu|cpu>
   --title <name>
   --duration-mins <mins>

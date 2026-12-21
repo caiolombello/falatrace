@@ -170,7 +170,7 @@ FtDialog {
         if (state === "notify") return t("Só notifica: nenhuma gravação começa sozinha.")
         if (state === "none") return t("O backend atual não grava automaticamente. Escolha um em Captura e áudio.")
         if (state === "obs-disabled") return t("Do jeito atual, a gravação automática usaria o OBS, que está desativado. Escolha Só áudio ou Tela e áudio em Captura e áudio, ou ative o OBS em Integrações.")
-        return state === "audio" ? t("As chamadas detectadas serão gravadas com só áudio.") : state === "gpu-screen-recorder" ? t("As chamadas detectadas serão gravadas com tela e áudio pelo GPU Screen Recorder.") : t("As chamadas detectadas serão gravadas com o OBS.")
+        return state === "audio" ? t("As chamadas detectadas serão gravadas com só áudio.") : state === "gpu-screen-recorder" ? (Qt.platform.os==="osx" ? t("As chamadas detectadas serão gravadas com tela e áudio.") : t("As chamadas detectadas serão gravadas com tela e áudio pelo GPU Screen Recorder.")) : t("As chamadas detectadas serão gravadas com o OBS.")
     }
     function automaticBackendOk() { return ["none", "obs-disabled"].indexOf(automaticBackendState()) < 0 }
     function remoteConfiguredDraft() {
@@ -404,7 +404,7 @@ FtDialog {
 
         // 1 · Captura e áudio
         SectionPage {
-          SettingsChoice { id:backendChoice; objectName:"settingsBackend"; field:"backend"; label:t("O que gravar"); options:[{label:t("Só áudio (FFmpeg)"),value:"audio"},{label:t("Tela e áudio (GPU Screen Recorder)"),value:"gpu-screen-recorder"},{label:t("OBS (cena configurada no OBS)"),value:"obs"}] }
+          SettingsChoice { id:backendChoice; objectName:"settingsBackend"; field:"backend"; label:t("O que gravar"); options:[{label:t("Só áudio (FFmpeg)"),value:"audio"},{label:Qt.platform.os==="osx"?t("Tela e áudio"):t("Tela e áudio (GPU Screen Recorder)"),value:"gpu-screen-recorder"},{label:t("OBS (cena configurada no OBS)"),value:"obs"}] }
           SettingsHint { visible:!!(settingsData.readOnly&&settingsData.readOnly.backendOutsideList)&&!settingsDialog.fieldChanged("backend"); color:warningColor; text:t("O backend atual (“")+(settingsData.readOnly?settingsData.readOnly.backendOutsideList:"")+t("”) é legado. Na gravação automática ele usa o OBS; nas capturas manuais depende da área de trabalho. Escolha um dos três acima.") }
           SettingsHint { visible:settingsDraft["backend"]==="obs"&&settingsDraft["obs.enabled"]!==true; color:warningColor; text:t("Ative e configure o OBS em Integrações para usar esta opção.") }
           SettingsChoice { field:"capture.audioSource"; label:t("Fontes de áudio"); options:[{label:t("Microfone e áudio do sistema"),value:"both"},{label:t("Só microfone"),value:"microphone"},{label:t("Só áudio do sistema"),value:"desktop"},{label:t("Sem áudio"),value:"none"}] }
@@ -433,10 +433,11 @@ FtDialog {
           StatusLine { visible:!!(settingsDialog.audioTest&&settingsDialog.audioTest.error); text:settingsDialog.audioTest&&settingsDialog.audioTest.error?t(settingsDialog.audioTest.error):""; good:false }
           StatusLine { visible:!!(settingsDialog.audioTest&&settingsDialog.audioTest.tracks&&!(settingsDialog.audioTest.warnings||[]).length); text:t("Todas as faixas tiveram sinal."); good:true }
           SettingsSection { text:t("Vídeo") }
-          SettingsChoice { visible:settingsDraft["backend"]==="gpu-screen-recorder"; field:"capture.encoder"; label:t("Codificação de vídeo"); options:[{label:t("GPU (recomendado)"),value:"gpu"},{label:"CPU",value:"cpu"}] }
+          SettingsChoice { visible:settingsDraft["backend"]==="gpu-screen-recorder"&&Qt.platform.os!=="osx"; field:"capture.encoder"; label:t("Codificação de vídeo"); options:[{label:t("GPU (recomendado)"),value:"gpu"},{label:"CPU",value:"cpu"}] }
           SettingsChoice { visible:settingsDraft["backend"]==="gpu-screen-recorder"; field:"capture.profile"; label:t("Qualidade do vídeo"); options:[{label:t("Padrão"),value:"standard"},{label:t("Leve para chamadas (menor resolução e fps)"),value:"call-light"}] }
           SettingsNumber { visible:settingsDraft["backend"]==="gpu-screen-recorder"; field:"capture.framerate"; label:t("Quadros por segundo"); from:1; to:60 }
-          SettingsHint { visible:settingsDraft["backend"]!=="gpu-screen-recorder"; text:t("As opções de vídeo valem para Tela e áudio (GPU Screen Recorder). No OBS, o vídeo segue a cena configurada nele.") }
+          SettingsHint { visible:settingsDraft["backend"]!=="gpu-screen-recorder"; text:Qt.platform.os==="osx"?t("As opções de vídeo valem para Tela e áudio. No OBS, o vídeo segue a cena configurada nele."):t("As opções de vídeo valem para Tela e áudio (GPU Screen Recorder). No OBS, o vídeo segue a cena configurada nele.") }
+          SettingsHint { visible:settingsDraft["backend"]==="gpu-screen-recorder"&&Qt.platform.os==="osx"; text:t("Grava a tela inteira em que está a janela em uso quando a gravação começa, com tudo o que aparecer nela. O macOS pede a permissão de Gravação de Tela na primeira vez.") }
           SettingsSection { text:t("Pasta das gravações") }
           SettingsText { field:"recordingsDir"; label:t("Pasta das gravações"); placeholder:t("/home/voce/Videos/Recordings"); picker:"folder" }
           SettingsHint { visible:settingsDialog.fieldChanged("recordingsDir"); color:warningColor; text:t("As gravações da pasta atual não serão movidas. As que ainda não foram processadas deixam de aparecer na biblioteca até você voltar a esta pasta. Depois de salvar, aplique de novo o monitor e o processamento em segundo plano em Serviços.") }

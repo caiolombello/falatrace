@@ -3,7 +3,8 @@
 // Both sources sit in one private aggregate device, so one IO callback delivers them on one clock:
 // the microphone's streams first, then the process tap's. The stream written to the child is always
 // 32-bit float at 48 kHz, the microphone mixed to one channel followed by two system channels, and it
-// follows the wall clock: time lost while a device is switched is written as silence.
+// follows the wall clock: time lost while a device is switched is written as silence. With a screen
+// (Screen.swift), the picture goes to the same child through a pipe of its own and starts with the audio.
 import AVFoundation
 import AudioToolbox
 import CoreAudio
@@ -17,6 +18,7 @@ struct CaptureOptions {
   /// Stop as if signalled once this process is gone: a capture started for someone else (the live
   /// text's tap) must not outlive it, even when it was not started as its child.
   var parentPID: pid_t?
+  var screen: ScreenOptions?
   var command: [String] = []
 }
 
@@ -27,6 +29,9 @@ final class CaptureSession {
 
   private let options: CaptureOptions
   private let queue = DispatchQueue(label: "falatrace.capture")
+  /// The child reads its picture before its audio: writing apart keeps the audio callback free meanwhile.
+  private let writer = DispatchQueue(label: "falatrace.capture.writer")
+  private let screen: ScreenSource?
   private let outChannels: Int
   private let child = Process()
   private let pipe = Pipe()
@@ -66,6 +71,7 @@ final class CaptureSession {
 
   init(_ options: CaptureOptions) {
     self.options = options
+    screen = options.screen.map(ScreenSource.init)
     outChannels = (options.microphone != nil ? 1 : 0) + (options.desktop ? 2 : 0)
   }
 
@@ -79,11 +85,13 @@ final class CaptureSession {
   private func start() {
     do {
       try requireMicrophonePermission()
+      try screen?.prepare()
       try build()
     } catch let error as HelperError {
       fail(error)
     } catch {
       logEvent("capture-failed", ["message": "\(error)"])
+      screen?.discard()
       exit(ExitCode.setupFailed)
     }
     installListeners()
@@ -95,8 +103,14 @@ final class CaptureSession {
     logEvent("capture-failed", ["message": error.message])
     teardown()
     writeStatus(final: true, failure: error.code == ExitCode.microphoneDenied ? "microphone-denied"
+      : error.code == ExitCode.screenDenied ? "screen-denied"
       : error.code == ExitCode.deviceMissing ? "device-missing" : "setup-failed")
-    if encoderStarted, child.isRunning { try? pipe.fileHandleForWriting.close(); child.waitUntilExit() }
+    if encoderStarted, child.isRunning {
+      screen?.finish()
+      closePipe()
+      child.waitUntilExit()
+    }
+    screen?.discard()
     exit(error.code)
   }
 
@@ -130,6 +144,7 @@ final class CaptureSession {
         logEvent("encoder-exited", ["status": Int(process.terminationStatus)])
         self.teardown()
         self.writeStatus(final: true)
+        self.screen?.discard()
         exit(process.terminationStatus != 0 ? process.terminationStatus : ExitCode.setupFailed)
       }
     }
@@ -217,8 +232,8 @@ final class CaptureSession {
 
     generation += 1
     let current = generation
-    status = AudioDeviceCreateIOProcIDWithBlock(&ioProc, aggregate, queue) { [weak self] _, input, _, _, _ in
-      self?.cycle(input, generation: current)
+    status = AudioDeviceCreateIOProcIDWithBlock(&ioProc, aggregate, queue) { [weak self] _, input, inputTime, _, _ in
+      self?.cycle(input, at: inputTime, generation: current)
     }
     guard status == noErr else { throw HelperError(code: ExitCode.setupFailed, message: "capture callback failed (\(status))") }
     cyclesSinceBuild = 0
@@ -257,7 +272,7 @@ final class CaptureSession {
 
   // MARK: - Audio
 
-  private func cycle(_ input: UnsafePointer<AudioBufferList>, generation current: Int) {
+  private func cycle(_ input: UnsafePointer<AudioBufferList>, at time: UnsafePointer<AudioTimeStamp>, generation current: Int) {
     guard current == generation, !stopping else { return }
     let buffers = UnsafeMutableAudioBufferListPointer(UnsafeMutablePointer(mutating: input))
     var count = 0
@@ -266,6 +281,13 @@ final class CaptureSession {
       break
     }
     guard count > 0 else { return }
+    if let screen, !encoderStarted {
+      // The recording starts once there is a picture, both at the time of this first sample.
+      guard screen.isReady else { lastCycle = .now(); return }
+      let sampled = time.pointee.mFlags.contains(.hostTimeValid)
+        ? Double(AudioConvertHostTimeToNanos(time.pointee.mHostTime)) / 1_000_000_000 : ScreenSource.hostSeconds()
+      screen.begin(at: sampled)
+    }
     lastCycle = .now()
     cyclesSinceBuild += 1
     if cyclesSinceBuild == 1 {
@@ -373,10 +395,14 @@ final class CaptureSession {
   }
 
   private func write(_ samples: [Float32]) {
-    samples.withUnsafeBytes { bytes in
-      do { try pipe.fileHandleForWriting.write(contentsOf: Data(bytes)) } catch { /* the encoder's exit handler ends the capture */ }
+    let data = samples.withUnsafeBytes { Data($0) }
+    writer.async { [pipe] in
+      do { try pipe.fileHandleForWriting.write(contentsOf: data) } catch { /* the encoder's exit handler ends the capture */ }
     }
   }
+
+  /// Ends the child's audio once everything before it is written.
+  private func closePipe() { writer.sync { try? pipe.fileHandleForWriting.close() } }
 
   // MARK: - Routes, status and shutdown
 
@@ -468,6 +494,7 @@ final class CaptureSession {
     if options.desktop {
       status["desktop"] = ["peak": Double(desktopPeak), "silentSeconds": desktopSilentSeconds] as [String: Any]
     }
+    if let screen { status["screen"] = screen.status }
     if let failure { status["failure"] = failure }
     guard let data = try? JSONSerialization.data(withJSONObject: status, options: [.sortedKeys]) else { return }
     try? data.write(to: URL(fileURLWithPath: path), options: .atomic)
@@ -494,12 +521,15 @@ final class CaptureSession {
     guard encoderStarted else {
       // Stopped before any audio arrived: there is no file to finish.
       writeStatus(final: true)
+      screen?.discard()
       exit(0)
     }
     child.terminationHandler = nil
-    try? pipe.fileHandleForWriting.close()
-    writeStatus(final: true)
     let child = self.child
+    // Each ends one of the child's inputs; neither may wait for the other.
+    DispatchQueue.global().async { [self] in screen?.finish() }
+    DispatchQueue.global().async { [self] in closePipe() }
+    writeStatus(final: true)
     DispatchQueue.global().async {
       child.waitUntilExit()
       logEvent("encoder-finished", ["status": Int(child.terminationStatus)])

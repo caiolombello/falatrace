@@ -1,6 +1,7 @@
 import type { CallMonitorStatus } from "../calls/status";
 import { callApplicationLabel } from "../calls/apps";
 import type { RecordingSession } from "../recording/session";
+import { hostPlatform } from "../runtime/platform";
 import type { TimeEntryCounts } from "../timesheet/store";
 
 export type TrayPresentation = {
@@ -109,7 +110,7 @@ const recordingSourceText = (session: RecordingSession): Pick<
   ].filter(Boolean);
   return {
     screenText: session.backend === "gpu-screen-recorder"
-      ? "Tela/janela selecionada no portal"
+      ? hostPlatform() === "darwin" ? "Tela em uso no início da gravação" : "Tela/janela selecionada no portal"
       : session.backend === "audio"
         ? "Tela · não capturada"
         : "Tela e áudio · conforme cena do OBS",

@@ -102,6 +102,8 @@ export class RecordingController {
 
   /** Where the macOS helper reports what it is capturing. */
   private macStatusPath(id: string): string { return join(dirname(this.store.path), `capture-status-${validateJobId(id)}.json`); }
+  /** The pipe a screen capture passes through on macOS; the helper removes it once it is open. */
+  private macScreenPath(id: string): string { return join(dirname(this.store.path), `capture-screen-${validateJobId(id)}.pipe`); }
 
   ownsRecording(): boolean { return this.session?.owner === this.owner; }
   getSession(): RecordingSession | null { return this.session; }
@@ -302,9 +304,11 @@ export class RecordingController {
       const folder = join(this.config.recordingsDir, `${safeName}-${id.slice(0, 8)}`);
       const outputPath = join(folder, `recording.${backend === "audio" ? "mka" : "mkv"}`);
       const captureConfig = { ...this.config.capture, audioSource: options.audioSource || this.config.capture.audioSource };
-      const profile = assertCaptureProfile(backend,captureConfig);
       const mac = this.platform === "darwin" && backend !== "obs";
-      if (mac && backend !== "audio") throw new Error(MAC_CAPTURE_ERRORS.screenUnsupported);
+      // On macOS the picture is always encoded by the system's hardware encoder.
+      if (mac) captureConfig.encoder = "gpu";
+      const profile = assertCaptureProfile(backend,captureConfig);
+      if (mac && backend !== "audio" && captureConfig.audioSource === "none") throw new Error(MAC_CAPTURE_ERRORS.screenNeedsAudio);
       const macHelper = mac ? await resolveMacHelper() : null;
       const macEncoder = mac ? await resolveExecutable("ffmpeg") : null;
       if (mac && !macHelper) throw new Error(MAC_HELPER_MISSING);
@@ -317,13 +321,13 @@ export class RecordingController {
       for (const kind of Object.keys(audio) as (keyof AudioSources)[]) {
         audioSelection[kind] = captureConfig[kind] === "default" ? "default" : "explicit";
       }
-      const gpu = backend === "gpu-screen-recorder" ? await resolveGpuRecorder() : null;
-      if (backend === "gpu-screen-recorder" && !gpu) throw new Error("GPU Screen Recorder is not installed (native or Flatpak)");
-      if(profile === "call-light") { await verifyCallLightSupport(gpu!,this.run); console.error(captureProfileNotice(captureConfig)); }
+      const gpu = backend === "gpu-screen-recorder" && !mac ? await resolveGpuRecorder() : null;
+      if (backend === "gpu-screen-recorder" && !gpu && !mac) throw new Error("GPU Screen Recorder is not installed (native or Flatpak)");
+      if(profile === "call-light") { if (gpu) await verifyCallLightSupport(gpu,this.run); console.error(captureProfileNotice(captureConfig)); }
       await fs.mkdir(folder, { recursive: true, mode: 0o700 });
       const session: RecordingSession = { version: 1, id, owner: this.owner, backend,
         ...(backend === "audio" && this.owner === "call" && !mac ? { namedPulseInputs: true } : {}),
-        ...(backend === "gpu-screen-recorder" && this.owner === "call" ? { nativeDefaultRoutes: true } : {}),
+        ...(backend === "gpu-screen-recorder" && this.owner === "call" && !mac ? { nativeDefaultRoutes: true } : {}),
         phase: "starting", captureProfile: profile, outputPath, startedAt: new Date().toISOString(), audio, audioSelection,
         audioWarnings: audioInspection.warnings || [], app: options.app,
         ...(gpu?.args.includes("run") ? { flatpak: true } : {}) };
@@ -338,7 +342,9 @@ export class RecordingController {
           session.mediaStartedAt = session.startedAt;
         } else {
           const capture = mac
-            ? buildMacCaptureCommand(macHelper!, macEncoder!, audio, audioSelection, outputPath, this.macStatusPath(id))
+            ? buildMacCaptureCommand(macHelper!, macEncoder!, audio, audioSelection, outputPath, this.macStatusPath(id),
+              backend === "audio" ? undefined
+                : { pipePath: this.macScreenPath(id), framerate: captureConfig.framerate, profile, required: this.owner === "manual" })
             : buildCaptureCommand(backend, captureConfig, audio, outputPath, join(dirname(this.store.path), "portal-token"),
               this.owner === "call" ? id : undefined);
           const command = gpu?.command || capture.command;
@@ -359,9 +365,9 @@ export class RecordingController {
               return "cancelled";
             }
             if (!await this.isActive(session)) {
-              if (mac && (await readMacCaptureStatus(this.macStatusPath(id)))?.failure === "microphone-denied") {
-                throw new Error(MAC_CAPTURE_ERRORS.microphoneDenied);
-              }
+              const failure = mac ? (await readMacCaptureStatus(this.macStatusPath(id)))?.failure : undefined;
+              if (failure === "microphone-denied") throw new Error(MAC_CAPTURE_ERRORS.microphoneDenied);
+              if (failure === "screen-denied") throw new Error(MAC_CAPTURE_ERRORS.screenDenied);
               throw new Error(mac ? `${MAC_CAPTURE_ERRORS.exited} ${transientLogPath(macUnitName(id))}`
                 : "Capture process exited before recording; inspect record logs");
             }
@@ -542,7 +548,9 @@ export class RecordingController {
 
   private async clearSession(id: string): Promise<void> {
     await this.store.clear(id);
-    if (this.platform === "darwin") await fs.rm(this.macStatusPath(id), { force: true }).catch(() => undefined);
+    if (this.platform === "darwin") {
+      for (const path of [this.macStatusPath(id), this.macScreenPath(id)]) await fs.rm(path, { force: true }).catch(() => undefined);
+    }
     this.session = null;
   }
 }
