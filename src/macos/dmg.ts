@@ -1,9 +1,11 @@
 import { promises as fs } from "node:fs";
-import { join, relative, resolve } from "node:path";
+import { homedir, tmpdir, userInfo } from "node:os";
+import { dirname, join, relative, resolve } from "node:path";
 import { buildIcon, MAC_STUDIO_BUNDLE_ID, MAC_STUDIO_NAME, macBundledLauncher, macStudioInfo } from "../desktop/install-macos";
 import { runCommandDirect } from "../jobs/command";
 import { plistDocument } from "../runtime/launchd";
 import { buildMacHelper } from "./build";
+import { BUNDLED_BUN, BUNDLED_QT, LICENCE_FILES, licencesReadme, MAC_RELEASE_MINIMUM_SYSTEM, REVIEWED_FRAMEWORKS } from "./bundled";
 import { MAC_HELPER_APP } from "./helper";
 import { codesignArgs, resolveSigningIdentity, type SigningIdentity } from "./signing";
 
@@ -13,20 +15,34 @@ import { codesignArgs, resolveSigningIdentity, type SigningIdentity } from "./si
  *   bun run src/macos/dmg.ts                         dist/FalaTrace-<version>.dmg (Qt bundled)
  *   bun run src/macos/dmg.ts --app-only --out DIR [--system-qt]
  *                                                    only DIR/FalaTrace.app (Homebrew uses --system-qt)
- *   bun run src/macos/dmg.ts --verify FILE.dmg       checks a built image, read-only
+ *   bun run src/macos/dmg.ts --verify FILE.dmg [--release]
+ *                                                    checks a built image, read-only
  *
  * Inside the app: the Qt shell and its QML, the compiled CLI (Contents/Helpers/falatrace, built by
  * `make build-standalone`) and the capture helper beside it. Not in Contents/MacOS: on a
  * case-insensitive disk `falatrace` there is the same file as the `FalaTrace` launcher. With Qt bundled, macdeployqt
  * copies Homebrew's Qt into Contents/Frameworks and PlugIns, so the app needs no Homebrew Qt;
  * ffmpeg and whisper-cli stay external (the setup checks name what is missing).
+ *
+ * That image is for the Mac that built it. One for other people is built with FALATRACE_QT_DIR set to
+ * an official Qt and run by an official Bun, both at the versions in bundled.ts: it runs on older
+ * macOS versions, holds only reviewed libraries and carries their licences (docs/MACOS.md).
  * Everything is signed inside out, with the local signing identity when there is one, else ad hoc.
  */
 
 const brew = process.env.HOMEBREW_PREFIX || (process.arch === "arm64" ? "/opt/homebrew" : "/usr/local");
 const HOMEBREW_PATH = /^\/(opt\/homebrew|usr\/local)\//;
-/** QML modules macdeployqt copies that the Studio never imports and that link Qt modules it lacks. */
-const UNUSED_QML = ["QtQuick/Timeline"];
+const SYSTEM_PATH = /^\/(usr\/lib|System)\//;
+/** An official Qt build, for an image meant for other people. */
+const officialQt = process.env.FALATRACE_QT_DIR;
+const qtLibraries = officialQt ? join(officialQt, "lib") : null;
+/**
+ * What macdeployqt copies and the Studio never uses: QML modules, their plug-ins and libraries. The
+ * databases link clients that are not there; FFmpeg is Qt Multimedia's second backend, and the player
+ * uses AVFoundation.
+ */
+const UNUSED_QML = ["QtQuick/Timeline", "QtQuick/LocalStorage"];
+const UNUSED_FILES = /^(PlugIns\/(quick\/lib(qtquicktimeline|qmllocalstorage)|sqldrivers\/|multimedia\/libffmpeg)|Frameworks\/(QtSql\.framework|QtQmlLocalStorage\.framework|lib(avcodec|avformat|avutil|swresample|swscale)\.))/;
 /** Image plugins macdeployqt leaves out: the Studio draws its icons from SVG data URLs. */
 const SVG_PLUGINS = ["imageformats/libqsvg.dylib", "iconengines/libqsvgicon.dylib"];
 
@@ -46,10 +62,10 @@ export const rpathsOf = (otoolLoadCommands: string): string[] => {
   return paths;
 };
 
-/** Library references (`otool -L`) and rpaths that point into a Homebrew prefix. */
-export const homebrewReferences = (otoolLibraries: string, otoolLoadCommands: string): string[] => [
-  ...otoolLibraries.split("\n").slice(1).map((line) => line.trim().split(" (")[0]).filter((path) => HOMEBREW_PATH.test(path)),
-  ...rpathsOf(otoolLoadCommands).filter((path) => HOMEBREW_PATH.test(`${path}/`))
+/** Library references (`otool -L`) and rpaths that point outside the app and macOS: Homebrew, or any folder of the building machine. */
+export const outsideReferences = (otoolLibraries: string, otoolLoadCommands: string): string[] => [
+  ...otoolLibraries.split("\n").slice(1).map((line) => line.trim().split(" (")[0]).filter((path) => path.startsWith("/") && !SYSTEM_PATH.test(path)),
+  ...rpathsOf(otoolLoadCommands).filter((path) => path.startsWith("/") && !SYSTEM_PATH.test(`${path}/`))
 ];
 
 const BUNDLED = "@executable_path/../Frameworks/";
@@ -128,19 +144,27 @@ const bundleQt = async (app: string, root: string, log: (line: string) => void):
   for (const plugin of SVG_PLUGINS) {
     const target = join(contents, "PlugIns", plugin);
     await fs.mkdir(resolve(target, ".."), { recursive: true });
-    await fs.copyFile(join(brew, "share/qt/plugins", plugin), target);
+    await fs.copyFile(join(officialQt ?? join(brew, "share/qt"), "plugins", plugin), target);
     await fs.chmod(target, 0o755);
     // Its @rpath points next to the Homebrew tree; an absolute path lets macdeployqt find QtSvg.
-    await run("/usr/bin/install_name_tool", ["-change", "@rpath/QtSvg.framework/Versions/A/QtSvg", join(brew, "opt/qtsvg/lib/QtSvg.framework/Versions/A/QtSvg"), target]);
+    if (!officialQt) await run("/usr/bin/install_name_tool", ["-change", "@rpath/QtSvg.framework/Versions/A/QtSvg", join(brew, "opt/qtsvg/lib/QtSvg.framework/Versions/A/QtSvg"), target]);
     extra.push(`-executable=${target}`);
   }
   log("macdeployqt: copiando o Qt para dentro do app…");
-  await run(join(brew, "bin/macdeployqt"), [app, `-qmldir=${join(root, "src/desktop")}`, "-no-codesign", ...extra], 1_200_000)
-    .catch((error) => { throw new Error(`macdeployqt falhou: ${(error as Error).message.slice(-2000)}`); });
+  // The video player imports its module from C++ (mac-video.h), where macdeployqt does not look.
+  const imports = await fs.mkdtemp(join(tmpdir(), "falatrace-qml-"));
+  try {
+    await fs.writeFile(join(imports, "Imports.qml"), "import QtQuick\nimport QtMultimedia\nVideoOutput {}\n");
+    await run(join(officialQt ?? brew, "bin/macdeployqt"), [app, `-qmldir=${join(root, "src/desktop")}`, `-qmldir=${imports}`, "-no-codesign", ...extra], 1_200_000)
+      .catch((error) => { throw new Error(`macdeployqt falhou: ${(error as Error).message.slice(-2000)}`); });
+  } finally { await fs.rm(imports, { recursive: true, force: true }); }
   for (const module of UNUSED_QML) await fs.rm(join(contents, "Resources", "qml", module), { recursive: true, force: true });
-  for (const name of await fs.readdir(join(contents, "PlugIns", "quick")).catch(() => [] as string[])) {
-    if (name.startsWith("libqtquicktimeline")) await fs.rm(join(contents, "PlugIns", "quick", name), { force: true });
+  for (const directory of ["PlugIns/quick", "PlugIns/sqldrivers", "PlugIns/multimedia", "Frameworks"]) {
+    for (const name of await fs.readdir(join(contents, directory)).catch(() => [] as string[])) {
+      if (UNUSED_FILES.test(`${directory}/${name}`)) await fs.rm(join(contents, directory, name), { recursive: true, force: true });
+    }
   }
+  await fs.rmdir(join(contents, "PlugIns", "sqldrivers")).catch(() => undefined);
   const frameworks = join(contents, "Frameworks");
   const present = new Set((await walk(frameworks)).map((file) => relative(frameworks, file)));
   const missing = new Set<string>();
@@ -150,13 +174,67 @@ const bundleQt = async (app: string, root: string, log: (line: string) => void):
     ]);
     const id = idText.split("\n")[1]?.trim() || null;
     const references = libraries.split("\n").slice(1).map((line) => line.trim().split(" (")[0]).filter(Boolean);
+    // Qt's official libraries carry two architectures; the CLI and the helper have one, so the app does too.
+    if (officialQt && (await run("/usr/bin/lipo", ["-archs", file])).stdout.trim().includes(" ")) {
+      await run("/usr/bin/lipo", [file, "-thin", process.arch === "arm64" ? "arm64" : "x86_64", "-output", file]);
+    }
     const relink = relinkArgs(id, references, present);
     for (const reference of relink.missing) missing.add(`${relative(contents, file)} → ${reference}`);
-    const rpaths = rpathsOf(commands).filter((entry) => HOMEBREW_PATH.test(`${entry}/`)).flatMap((path) => ["-delete_rpath", path]);
+    const rpaths = rpathsOf(commands).filter((entry) => HOMEBREW_PATH.test(`${entry}/`) || entry === qtLibraries).flatMap((path) => ["-delete_rpath", path]);
     if (relink.args.length || rpaths.length) await run("/usr/bin/install_name_tool", [...relink.args, ...rpaths, file]);
   }
   if (missing.size) throw new Error(`Bibliotecas do Homebrew sem cópia no app:\n${[...missing].join("\n")}`);
   await fs.writeFile(join(contents, "Resources", "qt.conf"), "[Paths]\nPlugins = PlugIns\nQmlImports = Resources/qml\n");
+};
+
+const bunVersionOf = (cli: string): Promise<string> =>
+  runCommandDirect(cli, ["--version"], { timeoutMs: 60_000, env: { ...process.env, BUN_BE_BUN: "1" } }).then(({ stdout }) => stdout.trim());
+
+/** The licence texts in the repository are those of two exact versions. */
+const checkOfficialVersions = async (qt: string, cli: string): Promise<void> => {
+  const qtVersion = (await run(join(qt, "bin/qtpaths6"), ["--query", "QT_VERSION"]).catch(() => run(join(qt, "bin/qmake6"), ["-query", "QT_VERSION"]))).stdout.trim();
+  if (qtVersion !== BUNDLED_QT) throw new Error(`O Qt em FALATRACE_QT_DIR é ${qtVersion}; as licenças revisadas são do Qt ${BUNDLED_QT}.`);
+  const bun = await bunVersionOf(cli);
+  if (bun !== BUNDLED_BUN) throw new Error(`A CLI foi compilada com o Bun ${bun}; as licenças revisadas são do Bun ${BUNDLED_BUN}.`);
+};
+
+const copyLicences = async (root: string, target: string, version: string): Promise<void> => {
+  await fs.mkdir(target, { recursive: true });
+  await fs.writeFile(join(target, "README.txt"), licencesReadme(version));
+  await fs.copyFile(join(root, "LICENSE"), join(target, "FalaTrace.txt"));
+  await fs.copyFile(join(root, "THIRD-PARTY-NOTICES.md"), join(target, "npm-packages.md"));
+  for (const name of ["Qt.txt", "Bun.txt"]) await fs.copyFile(join(root, "packaging/macos/licenses", name), join(target, name));
+};
+
+/** The oldest macOS a Mach-O file runs on, from `otool -l` (LC_BUILD_VERSION, or the older LC_VERSION_MIN_MACOSX). */
+export const minimumSystemOf = (otoolLoadCommands: string): string | null =>
+  /\bminos (\d+(?:\.\d+)*)/.exec(otoolLoadCommands)?.[1] ?? /cmd LC_VERSION_MIN_MACOSX\s+cmdsize \d+\s+version (\d+(?:\.\d+)*)/.exec(otoolLoadCommands)?.[1] ?? null;
+
+export const newerSystem = (left: string, right: string): boolean => left.localeCompare(right, "en", { numeric: true }) > 0;
+
+/** What an image for other people must also be: reviewed libraries, their licences, an older macOS, nothing of the builder. */
+const verifyRelease = async (app: string, code: string[], check: (passed: boolean, line: string) => void): Promise<void> => {
+  const contents = join(app, "Contents");
+  const frameworks = await fs.readdir(join(contents, "Frameworks"));
+  const unknown = frameworks.filter((name) => !REVIEWED_FRAMEWORKS.test(name.replace(/\.framework$/, "")) || !name.endsWith(".framework"));
+  check(frameworks.length > 0 && unknown.length === 0, `${frameworks.length} bibliotecas revisadas para redistribuição${unknown.length ? `; fora da revisão: ${unknown.join(", ")}` : ""}`);
+  const qt = await run("/usr/bin/plutil", ["-extract", "CFBundleVersion", "raw", join(contents, "Frameworks/QtCore.framework/Resources/Info.plist")]).then((r) => r.stdout.trim(), () => "ausente");
+  const bun = await bunVersionOf(join(contents, "Helpers", "falatrace")).catch(() => "ausente");
+  check(qt === BUNDLED_QT && bun === BUNDLED_BUN, `versões das licenças: Qt ${qt}, Bun ${bun}`);
+  const licences = await Promise.all(LICENCE_FILES.map((name) => fs.stat(join(contents, "Resources", "Licenses", name)).then((stat) => stat.size > 0, () => false)));
+  check(licences.every(Boolean), `licenças no app: ${LICENCE_FILES.filter((_, index) => licences[index]).join(", ")}`);
+  const system = await run("/usr/bin/plutil", ["-extract", "LSMinimumSystemVersion", "raw", join(contents, "Info.plist")]).then((r) => r.stdout.trim());
+  const newer: string[] = [];
+  const traces: string[] = [];
+  const personal = [homedir(), "/opt/homebrew/Cellar", userInfo().username];
+  for (const file of code) {
+    const [{ stdout: commands }, bytes] = await Promise.all([run("/usr/bin/otool", ["-l", file]), fs.readFile(file)]);
+    const minimum = minimumSystemOf(commands);
+    if (!minimum || newerSystem(minimum, system)) newer.push(`${relative(app, file)} (${minimum ?? "?"})`);
+    for (const trace of personal) if (bytes.includes(trace)) traces.push(`${relative(app, file)}: ${trace === "/opt/homebrew/Cellar" ? trace : "pasta ou usuário de quem compilou"}`);
+  }
+  check(newer.length === 0, `tudo roda a partir do macOS ${system}${newer.length ? `; exceto ${newer.slice(0, 10).join(", ")}` : ""}`);
+  check(traces.length === 0, `sem caminhos de quem compilou${traces.length ? `: ${traces.slice(0, 10).join("; ")}` : ""}`);
 };
 
 export type BuildAppOptions = { root: string; out: string; bundleQt: boolean; identity: SigningIdentity; log?: (line: string) => void };
@@ -172,6 +250,7 @@ export const buildMacApp = async (options: BuildAppOptions): Promise<string> => 
   if (existing !== null && !existing.includes(MAC_STUDIO_BUNDLE_ID)) throw new Error(`${app} existe e não é o FalaTrace; nada foi alterado.`);
   await fs.rm(app, { recursive: true, force: true });
 
+  if (officialQt && options.bundleQt) await checkOfficialVersions(officialQt, cli);
   log("Compilando o Studio…");
   const studio = Bun.spawn([process.execPath, join(root, "src/desktop/run.ts"), "--build"], { stdout: "inherit", stderr: "inherit" });
   if (await studio.exited) throw new Error("A compilação do Studio falhou.");
@@ -191,7 +270,8 @@ export const buildMacApp = async (options: BuildAppOptions): Promise<string> => 
   // macdeployqt reads the main executable from Info.plist: the Qt shell, until the launcher replaces it.
   await fs.writeFile(join(contents, "Info.plist"), plistDocument({ ...macStudioInfo(version, null), CFBundleExecutable: "recording-studio" }));
   if (options.bundleQt) await bundleQt(app, root, log);
-  await fs.writeFile(join(contents, "Info.plist"), plistDocument(macStudioInfo(version, null)));
+  await fs.writeFile(join(contents, "Info.plist"), plistDocument(macStudioInfo(version, null, officialQt && options.bundleQt ? MAC_RELEASE_MINIMUM_SYSTEM : undefined)));
+  if (officialQt && options.bundleQt) await copyLicences(root, join(contents, "Resources", "Licenses"), version);
   await fs.writeFile(join(contents, "MacOS", MAC_STUDIO_NAME), macBundledLauncher(), { mode: 0o755 });
   await fs.copyFile(cli, join(contents, "Helpers", "falatrace"));
   await fs.chmod(join(contents, "Helpers", "falatrace"), 0o755);
@@ -229,7 +309,7 @@ export const buildDmg = async (root: string, identity: SigningIdentity, log = (l
 };
 
 /** Mounts the image read-only and checks the signature, the links to Homebrew and the embedded CLI. */
-export const verifyDmg = async (dmg: string, log = (line: string) => console.log(line)): Promise<boolean> => {
+export const verifyDmg = async (dmg: string, release = false, log = (line: string) => console.log(line)): Promise<boolean> => {
   const mount = await fs.mkdtemp(join(process.env.TMPDIR || "/private/tmp", "falatrace-dmg-"));
   let ok = true;
   const check = (passed: boolean, line: string) => { ok &&= passed; log(`${passed ? "ok  " : "FAIL"} ${line}`); };
@@ -244,9 +324,14 @@ export const verifyDmg = async (dmg: string, log = (line: string) => console.log
     const offenders: string[] = [];
     for (const file of code) {
       const [libraries, commands] = await Promise.all([run("/usr/bin/otool", ["-L", file]), run("/usr/bin/otool", ["-l", file])]);
-      for (const reference of homebrewReferences(libraries.stdout, commands.stdout)) offenders.push(`${relative(app, file)} → ${reference}`);
+      for (const reference of outsideReferences(libraries.stdout, commands.stdout)) offenders.push(`${relative(app, file)} → ${reference}`);
+      // A reference inside the app must lead to a file that is there: a plug-in left without its library would just not load.
+      for (const reference of libraries.stdout.split("\n").slice(1).map((line) => line.trim().split(" (")[0]).filter((path) => path.startsWith("@"))) {
+        const target = reference.replace(/^@executable_path/, join(app, "Contents", "MacOS")).replace(/^@loader_path/, dirname(file));
+        if (target.startsWith("@") || !await fs.access(target).then(() => true, () => false)) offenders.push(`${relative(app, file)} → ${reference} (ausente)`);
+      }
     }
-    check(offenders.length === 0, `${code.length} arquivos Mach-O sem referência a Homebrew (otool -L e LC_RPATH)`);
+    check(offenders.length === 0, `${code.length} arquivos Mach-O só com referências ao app e ao macOS (otool -L e LC_RPATH)`);
     for (const offender of offenders.slice(0, 20)) log(`     ${offender}`);
     const cli = join(app, "Contents", "Helpers", "falatrace");
     const versionText = await run(cli, ["--version"], 60_000).then((r) => r.stdout.trim(), (e: Error) => `erro: ${e.message}`);
@@ -258,11 +343,16 @@ export const verifyDmg = async (dmg: string, log = (line: string) => console.log
       const child = Bun.spawn([join(app, "Contents", "MacOS", "recording-studio")], { env: { ...process.env, DYLD_PRINT_LIBRARIES: "1" }, stdout: "pipe", stderr: "pipe" });
       void new Response(child.stderr).text().then(done);
     });
-    const outside = loaded.split("\n").filter((line) => HOMEBREW_PATH.test(line.replace(/^dyld\[\d+\]: <[^>]+> /, "")));
-    check(outside.length === 0, `recording-studio carregou ${loaded.split("\n").filter(Boolean).length} bibliotecas, nenhuma do Homebrew`);
+    const libraries = loaded.split("\n").map((line) => /^dyld\[\d+\]: <[^>]+> (\/.+)$/.exec(line)?.[1]).filter((path): path is string => !!path);
+    const outside = libraries.filter((path) => !SYSTEM_PATH.test(path) && !path.includes(`/${mount.split("/").pop()}/`));
+    check(libraries.length > 0 && outside.length === 0, `recording-studio carregou ${libraries.length} bibliotecas, todas do app ou do macOS${outside.length ? `; exceto ${outside.slice(0, 5).join(", ")}` : ""}`);
+    const video = await Promise.all(["Resources/qml/QtMultimedia/qmldir", "PlugIns/multimedia/libdarwinmediaplugin.dylib"]
+      .map((path) => fs.access(join(app, "Contents", path)).then(() => true, () => false)));
+    check(video.every(Boolean), "módulo de vídeo do Qt e reprodução pelo AVFoundation no app");
     const helper = join(app, "Contents", "Helpers", MAC_HELPER_APP);
     const helperVerify = await run("/usr/bin/codesign", ["--verify", "--strict", helper]).then(() => true, () => false);
     check(helperVerify, "auxiliar de captura assinado");
+    if (release) await verifyRelease(app, code, check);
   } finally {
     await run("/usr/bin/hdiutil", ["detach", mount]).catch(() => run("/usr/bin/hdiutil", ["detach", "-force", mount]));
     await fs.rmdir(mount).catch(() => undefined);
@@ -278,7 +368,7 @@ if (import.meta.main) {
   if (args.includes("--verify")) {
     const dmg = value("--verify");
     if (!dmg) throw new Error("Use: --verify <arquivo.dmg>");
-    process.exit(await verifyDmg(resolve(dmg)) ? 0 : 1);
+    process.exit(await verifyDmg(resolve(dmg), args.includes("--release")) ? 0 : 1);
   }
   const identity = await resolveSigningIdentity();
   console.log(`Assinatura: ${identity.label}`);

@@ -7,7 +7,7 @@ DIST_DIR := dist
 ENTRY := $(DIST_DIR)/index.js
 STANDALONE_ENTRY := $(DIST_DIR)/$(APP_NAME)
 
-.PHONY: help install-deps install-cli install uninstall build build-standalone install-studio uninstall-studio install-helper dmg verify-dmg signing-identity
+.PHONY: help install-deps install-cli install uninstall build build-standalone install-studio uninstall-studio install-helper dmg verify-dmg release-dmg signing-identity
 
 help:
 	@echo "Targets:"
@@ -22,6 +22,7 @@ help:
 	@echo "  uninstall-studio Remove only what install-studio created"
 	@echo "  install-helper  macOS only: build the audio helper app and install it for this user"
 	@echo "  dmg             macOS only: dist/FalaTrace-<version>.dmg with a self-contained FalaTrace.app"
+	@echo "  release-dmg     macOS only: the same DMG for other people, from official Qt and Bun (docs/MACOS.md)"
 	@echo "  verify-dmg      macOS only: mount that DMG read-only and check signature, links and the CLI"
 	@echo "  signing-identity macOS only: create the local code-signing certificate (keeps permissions across rebuilds)"
 
@@ -60,6 +61,15 @@ install-helper:
 # macOS: FalaTrace.app with the CLI, the helper and Qt inside, in a DMG (docs/MACOS.md).
 dmg: build-standalone
 	bun run src/macos/dmg.ts
+
+# For other people: FALATRACE_QT_DIR is an official Qt and FALATRACE_BUN an official Bun, at the versions
+# in src/macos/bundled.ts, whose licences go inside the app. Signed ad hoc, never with a local identity.
+release-dmg: export FALATRACE_CODESIGN_IDENTITY = -
+release-dmg:
+	@test -n "$$FALATRACE_QT_DIR" && test -x "$$FALATRACE_BUN" || { echo "Set FALATRACE_QT_DIR and FALATRACE_BUN (docs/MACOS.md)." >&2; exit 1; }
+	"$$FALATRACE_BUN" build --compile src/cli/index.ts --outfile $(STANDALONE_ENTRY)
+	"$$FALATRACE_BUN" run src/macos/dmg.ts
+	"$$FALATRACE_BUN" run src/macos/dmg.ts --verify "$(DIST_DIR)/FalaTrace-$$(bun -p 'require("./package.json").version').dmg" --release
 
 verify-dmg:
 	bun run src/macos/dmg.ts --verify "$(DIST_DIR)/FalaTrace-$$(bun -p 'require("./package.json").version').dmg"

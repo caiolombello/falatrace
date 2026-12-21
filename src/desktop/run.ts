@@ -22,8 +22,13 @@ const include = useSdk ? join(sdk, "usr/include") : "/usr/include";
 const qt = join(include, "x86_64-linux-gnu/qt6");
 // macOS: Qt 6 from Homebrew (qtbase, qtdeclarative, qtmultimedia), as frameworks under its prefix.
 const brew = process.env.HOMEBREW_PREFIX || (process.arch === "arm64" ? "/opt/homebrew" : "/usr/local");
+// FALATRACE_QT_DIR: an official Qt build instead, for the app meant for other people (docs/MACOS.md).
+const officialQt = mac ? process.env.FALATRACE_QT_DIR : undefined;
+const macQt = officialQt || brew;
+// What the official builds of Qt and Bun need; Homebrew's Qt only has to run on this Mac.
+const macTarget = officialQt ? ["-mmacosx-version-min=14.4"] : [];
 const macFrameworks = ["QtCore", "QtGui", "QtQml", "QtQuick", "QtQuickControls2", "QtMultimedia"];
-const moc = mac ? join(brew, "share/qt/libexec/moc") : useSdk ? sdkMoc : "/usr/lib/qt6/libexec/moc";
+const moc = mac ? (officialQt ? join(officialQt, "libexec/moc") : join(brew, "share/qt/libexec/moc")) : useSdk ? sdkMoc : "/usr/lib/qt6/libexec/moc";
 const executable = join(build, "recording-studio");
 const pendingPath = join(build, "build-pending");
 const run = async (args: string[]): Promise<void> => {
@@ -57,10 +62,10 @@ const buildPending = await fs.lstat(pendingPath).then(() => true, (error) => {
 });
 if (buildPending || metadataChanged || !binaryStat || binaryStat.mtimeMs < inputMtime || process.argv.includes("--build")) {
   const includes = mac
-    ? [`-F${join(brew, "lib")}`, ...[...macFrameworks.map((name) => join(brew, "lib", `${name}.framework/Headers`)), join(brew, "include"), build].map((dir) => `-I${dir}`)]
+    ? [`-F${join(macQt, "lib")}`, ...[...macFrameworks.map((name) => join(macQt, "lib", `${name}.framework/Headers`)), join(macQt, "include"), build].map((dir) => `-I${dir}`)]
     : [include, join(include, "MpvQt"), qt, ...["QtCore", "QtGui", "QtQml", "QtQuick", "QtOpenGL"].map(name => join(qt, name)), build].map(dir => `-I${dir}`);
   const libraries = mac
-    ? [`-F${join(brew, "lib")}`, ...macFrameworks.flatMap((name) => ["-framework", name]), `-Wl,-rpath,${join(brew, "lib")}`]
+    ? [`-F${join(macQt, "lib")}`, ...macFrameworks.flatMap((name) => ["-framework", name]), `-Wl,-rpath,${join(macQt, "lib")}`]
     : ["Qt6QuickControls2.so.6", "Qt6Quick.so.6", "Qt6Qml.so.6", "Qt6Gui.so.6", "Qt6Core.so.6", "MpvQt.so.2"].map(name => `/usr/lib/x86_64-linux-gnu/lib${name}`);
   // On macOS the player class lives in a header: moc reads it into a file compiled with main.cpp.
   const extraSources = mac ? [join(build, "moc_mac-video.cpp")] : [];
@@ -71,7 +76,7 @@ if (buildPending || metadataChanged || !binaryStat || binaryStat.mtimeMs < input
     await run([moc, ...includes, source, "-o", join(build, "main.moc")]);
     if (mac) await run([moc, ...includes, macVideo, "-o", extraSources[0]]);
     await fs.rm(executable, { force: true });
-    await run([mac ? "clang++" : "g++", "-std=c++20", "-O2", "-fPIC", ...includes, `-I${root}`, source, ...extraSources, ...libraries, "-o", executable]);
+    await run([mac ? "clang++" : "g++", "-std=c++20", "-O2", "-fPIC", ...macTarget, ...includes, `-I${root}`, source, ...extraSources, ...libraries, "-o", executable]);
     if (!(await fs.lstat(executable)).isFile()) throw new Error("Compilação não gerou um executável regular.");
     await fs.rm(pendingPath);
   } catch (error) {

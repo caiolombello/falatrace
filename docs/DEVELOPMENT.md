@@ -17,7 +17,7 @@ falatrace init
 - `make install` installs the CLI without running sudo or apt. OS dependencies are a separate, explicit `make install-deps` (Ubuntu packages for capture and the tray).
 - `make install-studio` builds the Studio with the local Qt headers (system packages, or `bun run desktop:setup`, which downloads them into a user cache) and adds the `recording-studio` launcher, a menu entry and the icon, without sudo or downloads. `make uninstall-studio` and `make uninstall` remove only what they installed.
 - `bun run desktop` builds and runs the Qt shell with an existing local SDK. The tested native runtime was Qt 6.10.2 with MpvQt on Linux; it is not bundled, and runtime compatibility across distributions is not universal.
-- Qt, GTK/mpv playback, Whisper.cpp and its models, and the desktop capture backends have their own requirements. Windows and macOS are not supported.
+- Qt, GTK/mpv playback, Whisper.cpp and its models, and the desktop capture backends have their own requirements. Windows is not supported; macOS has [its own guide](MACOS.md).
 - `falatrace init` creates a private configuration only when none exists. Existing and invalid configurations are preserved, `XDG_CONFIG_HOME` is honored, and an existing legacy configuration is kept when the new location has none. Defaults disable automatic processing and point summaries at Ollama on loopback. No command downloads a model on its own.
 
 ## Checks before a commit
@@ -92,4 +92,4 @@ The public workflow runs on `main` and pull requests: install, type checks, lint
 
 ## Packaging boundaries
 
-MIT applies to code authored by Caio Barbieri; third-party notices and licenses stay their own. Dependencies, native runtimes and models are not bundled. Compiling a standalone binary locally is supported; distributing that binary needs a separate review of the embedded runtime's obligations. The npm package is private: FalaTrace is distributed as source through GitHub. No private configuration, recording or history belongs in the package.
+MIT applies to code authored by Caio Barbieri; third-party notices and licenses stay their own. Dependencies, native runtimes and models are not bundled in the source package. Compiling a standalone binary locally is supported. The one binary meant for other people is the macOS DMG from `make release-dmg`: it carries official Qt (LGPL-3.0) and Bun (MIT, with LGPL parts), their licence texts, where their source is and how to replace them, and its build refuses libraries that were not reviewed ([macOS guide](MACOS.md#dmg-para-distribuir)). Any other binary needs its own review of the embedded runtime's obligations. The npm package is private: FalaTrace is distributed as source through GitHub. No private configuration, recording or history belongs in the package.
