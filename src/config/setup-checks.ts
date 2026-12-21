@@ -263,20 +263,22 @@ const readTimer = async (
 };
 
 /**
- * macOS: the services are launchd agents. Only the call monitor and the sync timer exist there; a
+ * macOS: the services are launchd agents: the call monitor and the sync, archive and backup timers; a
  * service reads the configuration when it starts, which is when its agent file was last written.
  */
 export const readMacServiceStatus = async (configPath: string, agent: AgentOptions = {}): Promise<ServiceStatuses> => {
   const configChangedAt = await fs.stat(configPath).then((stat) => stat.mtimeMs, () => null);
-  const [calls, sync] = await Promise.all([agentState("calls", agent), agentState("sync", agent)]);
+  const [calls, sync, archive, backup] = await Promise.all([
+    agentState("calls", agent), agentState("sync", agent), agentState("archive", agent), agentState("proton-backup", agent)
+  ]);
+  const timer = (state: typeof sync): TimerStatus =>
+    ({ installed: state.installed, enabled: state.loaded, active: state.running, outdated: false, nextRunAt: null, lastResult: null });
   const absent: ServiceStatus = { installed: false, enabled: false, active: false, outdated: false, staleConfig: false };
-  const absentTimer: TimerStatus = { installed: false, enabled: false, active: false, outdated: false, nextRunAt: null, lastResult: null };
   return {
     calls: { installed: calls.installed, enabled: calls.loaded, active: calls.running, outdated: false,
       staleConfig: calls.running && calls.installedAt !== null && configChangedAt !== null && configChangedAt > calls.installedAt },
     tray: absent, reminders: absent,
-    sync: { installed: sync.installed, enabled: sync.loaded, active: sync.running, outdated: false, nextRunAt: null, lastResult: null },
-    archive: absentTimer, backup: absentTimer
+    sync: timer(sync), archive: timer(archive), backup: timer(backup)
   };
 };
 

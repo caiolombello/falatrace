@@ -4,6 +4,8 @@ import type { AppConfig } from "../config/defaults";
 import { runCommand } from "../jobs/command";
 import { getArchiveStateDir } from "./store";
 import { getArchiveDataDir } from "./proton";
+import { installAgent, removeAgent, type AgentOptions } from "../runtime/launchd";
+import { type HostPlatform, hostPlatform } from "../runtime/platform";
 import { createUnitWritablePaths, execStart, persistentUnitEnvironment, persistentUnitWritablePaths, removeUserUnits, serviceLaunchCommand, userUnitDir } from "../runtime/systemd-units";
 
 export const buildArchiveUnits = (config: AppConfig, command: string[], env: NodeJS.ProcessEnv = process.env): { service: string; timer: string } => ({
@@ -11,8 +13,16 @@ export const buildArchiveUnits = (config: AppConfig, command: string[], env: Nod
   timer: `[Unit]\nDescription=Retry original recording archive copies\n\n[Timer]\nOnBootSec=2min\nOnUnitInactiveSec=${config.archive.syncIntervalMinutes}min\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n`
 });
 
-export const installArchiveTimer = async (config: AppConfig): Promise<string[]> => {
+/** The launchd agent that stands for the archive timer on macOS. */
+export const ARCHIVE_AGENT = "archive";
+
+export const installArchiveTimer = async (config: AppConfig, platform: HostPlatform = hostPlatform(), agent: AgentOptions = {}): Promise<string[]> => {
   if (!config.archive.enabled || (!config.archive.vaio && !config.archive.proton)) throw new Error("Habilite ao menos um destino em archive antes de instalar o timer");
+  if (platform === "darwin") {
+    for (const directory of [getArchiveStateDir(), getArchiveDataDir()]) await fs.mkdir(directory, { recursive: true, mode: 0o700 });
+    return [await installAgent(ARCHIVE_AGENT, [...serviceLaunchCommand(), "archive", "sync", "--limit", "3"],
+      { ...agent, intervalSeconds: config.archive.syncIntervalMinutes * 60 })];
+  }
   const units = buildArchiveUnits(config, serviceLaunchCommand());
   const unitDir = await userUnitDir();
   for (const directory of [unitDir, getArchiveStateDir(), getArchiveDataDir()]) await fs.mkdir(directory, { recursive: true, mode: 0o700 });
@@ -32,5 +42,5 @@ export const installArchiveTimer = async (config: AppConfig): Promise<string[]> 
 };
 
 /** Stop periodic original-media copies. Existing copies and the archive catalog are kept. */
-export const uninstallArchiveTimer = async (run: typeof runCommand = runCommand): Promise<string[]> =>
-  removeUserUnits(["recording-cli-archive.timer", "recording-cli-archive.service"], ["recording-cli-archive.timer", "recording-cli-archive.service"], run);
+export const uninstallArchiveTimer = async (run: typeof runCommand = runCommand, platform: HostPlatform = hostPlatform(), agent: AgentOptions = {}): Promise<string[]> =>
+  platform === "darwin" ? removeAgent(ARCHIVE_AGENT, { ...agent, run }) : removeUserUnits(["recording-cli-archive.timer", "recording-cli-archive.service"], ["recording-cli-archive.timer", "recording-cli-archive.service"], run);

@@ -128,3 +128,35 @@ test("on macOS the monitor is an agent kept running by launchd, and the settings
     await expect(installCallMonitorService({ ...config, callDetection: { ...config.callDetection, enabled: false } }, "darwin", agent)).rejects.toThrow("callDetection.enabled");
   });
 });
+
+test("on macOS the archive and backup timers are launchd agents, read back by the service status", async () => {
+  const { installArchiveTimer, uninstallArchiveTimer } = await import("../../archive/service");
+  const { installProtonBackupTimer, uninstallProtonBackupTimer } = await import("../../proton/service");
+  await withDir(async (dir) => {
+    const calls: string[][] = [];
+    const run: LaunchdRun = async (command, args) => {
+      calls.push([command, ...args]);
+      return { stdout: args[0] === "print" ? "\tstate = not running\n" : "", stderr: "" };
+    };
+    const agent = { dir: join(dir, "units"), home: join(dir, "home"), uid: 501, run, env: {} };
+    const config = structuredClone(DEFAULT_CONFIG);
+    config.archive = { ...config.archive, enabled: true, proton: true, syncIntervalMinutes: 30 };
+    config.processing = { ...config.processing, syncIntervalMinutes: 15 };
+    const [archive] = await installArchiveTimer(config, "darwin", agent);
+    const [backup] = await installProtonBackupTimer(config, "darwin", agent);
+    expect(archive).toBe(join(dir, "home", "Library", "LaunchAgents", "recording-cli.archive.plist"));
+    expect(await fs.readFile(archive!, "utf8")).toContain("<string>archive</string><string>sync</string><string>--limit</string><string>3</string>");
+    expect(await fs.readFile(archive!, "utf8")).toContain("<key>StartInterval</key><integer>1800</integer>");
+    expect(await fs.readFile(backup!, "utf8")).toContain("<key>StartInterval</key><integer>900</integer>");
+    expect(calls.some((call) => call[0] === "systemctl")).toBe(false);
+    const configPath = join(dir, "config.json");
+    await fs.writeFile(configPath, "{}");
+    const status = await readMacServiceStatus(configPath, agent);
+    expect(status.archive).toMatchObject({ installed: true, enabled: true, active: false });
+    expect(status.backup).toMatchObject({ installed: true, enabled: true, active: false });
+    await uninstallArchiveTimer(run, "darwin", agent);
+    await uninstallProtonBackupTimer(run, "darwin", agent);
+    expect((await readMacServiceStatus(configPath, agent)).archive.installed).toBe(false);
+    expect((await readMacServiceStatus(configPath, agent)).backup.installed).toBe(false);
+  });
+});

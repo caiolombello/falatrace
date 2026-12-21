@@ -3,7 +3,7 @@
 //   falatrace-helper devices
 //   falatrace-helper watch
 //   falatrace-helper calendar --from <ISO 8601> --to <ISO 8601> [--output <path>]
-//   falatrace-helper capture [--microphone <uid|default>] [--desktop] [--status-file <path>] -- <encoder> <args…>
+//   falatrace-helper capture [--microphone <uid|default>] [--desktop] [--status-file <path>] [--parent-pid <pid>] -- <encoder> <args…>
 //   falatrace-helper version
 import Foundation
 
@@ -56,6 +56,9 @@ case "capture":
     case "--status-file":
       guard !arguments.isEmpty else { usage("--status-file needs a path") }
       options.statusPath = arguments.removeFirst()
+    case "--parent-pid":
+      guard !arguments.isEmpty, let pid = Int32(arguments.removeFirst()), pid > 1 else { usage("--parent-pid needs a process id") }
+      options.parentPID = pid
     case "--":
       options.command = arguments
       arguments = []

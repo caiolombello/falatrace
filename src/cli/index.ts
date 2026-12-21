@@ -15,7 +15,7 @@ import { RecordingController } from "../recording/controller";
 import { RecordingSessionStore } from "../recording/session";
 import { checkRecordingAudio } from "../recording/health";
 import { runCommand } from "../jobs/command";
-import { openerCommand } from "../runtime/platform";
+import { hostPlatform, openerCommand } from "../runtime/platform";
 import { diagnoseRecordingBackend } from "../recording/capabilities";
 import { clearState, readState } from "../recording/state";
 import { stopLegacyRecording } from "../recording/legacy-stop";
@@ -833,7 +833,10 @@ const main = async (): Promise<void> => {
         try {
           const managed = await new RecordingSessionStore().read();
           if (managed && managed.backend !== "obs") {
-            const { stdout } = await runCommand("journalctl", ["--user", "--no-pager", "-n", "50", "-u", `recording-cli-capture-${managed.id}.service`], { timeoutMs: 5_000 });
+            // macOS has no journal: the capture's launchd job writes its own log file.
+            const stdout = hostPlatform() === "darwin"
+              ? (await (await import("node:fs")).promises.readFile((await import("../runtime/launchd")).transientLogPath(`capture-${managed.id}`), "utf8").catch(() => "")).split("\n").slice(-51).join("\n")
+              : (await runCommand("journalctl", ["--user", "--no-pager", "-n", "50", "-u", `recording-cli-capture-${managed.id}.service`], { timeoutMs: 5_000 })).stdout;
             console.log(stdout.split("\n").map((line) => /token|password|secret|api.?key/i.test(line) ? "[sensitive log line omitted]" : line).join("\n"));
             break;
           }

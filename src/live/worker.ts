@@ -13,9 +13,15 @@ import {
   normalizeLiveText,
   validateLiveSessionId
 } from "./store";
+import { resolveMacHelper, MAC_HELPER_MISSING } from "../macos/helper";
+import { resolveExecutable } from "../recording/obsLauncher";
+import { type HostPlatform, hostPlatform } from "../runtime/platform";
 import {
   buildLiveTapCommand,
+  buildMacLiveTapCommand,
   clearChunkDir,
+  launchdLiveProcess,
+  macLiveTapUnit,
   type LiveProcess,
   type LiveProcessExit,
   type LiveSessionInput,
@@ -73,6 +79,11 @@ export type LiveWorkerDeps = {
   continueCheckMs?: number;
   /** status.json refresh interval while a chunk is being transcribed (default LIVE_STATUS_HEARTBEAT_MS). */
   heartbeatMs?: number;
+  platform?: HostPlatform;
+  /** macOS: the native helper and an absolute ffmpeg for the tap; resolved like the recording's by default. */
+  macTools?: () => Promise<{ helper: string | null; ffmpeg: string | null }>;
+  /** macOS: starts the tap's launchd job (tests swap it). */
+  macSpawn?: typeof launchdLiveProcess;
 };
 
 export type LiveWorkerOptions = {
@@ -170,6 +181,8 @@ class LiveWorkerRun {
   private statusWrites: Promise<void> = Promise.resolve();
   private statusWritesPending = 0;
   private tap: Tap | undefined;
+  /** Set on macOS by the preflight: the tap is a helper capture there. */
+  private macTools: { helper: string; ffmpeg: string } | undefined;
   private tapStopping: Promise<unknown> | undefined;
   private apiKey: string | undefined;
   private previousText = "";
@@ -249,6 +262,12 @@ class LiveWorkerRun {
     const { config, session } = this.options;
     const sources = resolveLiveSources(session, config.capture);
     if (!sources.microphone && !sources.desktop) throw new StopWorker(LIVE_MESSAGES.noAudioSource);
+    if ((this.deps.platform ?? hostPlatform()) === "darwin") {
+      const tools = await (this.deps.macTools ?? (async () => ({ helper: await resolveMacHelper(), ffmpeg: await resolveExecutable("ffmpeg") })))();
+      if (!tools.helper) throw new StopWorker(MAC_HELPER_MISSING);
+      if (!tools.ffmpeg) throw new StopWorker(LIVE_MESSAGES.ffmpegMissing);
+      this.macTools = { helper: tools.helper, ffmpeg: tools.ffmpeg };
+    }
     if (this.provider === "whisper-cpp") {
       if (!(await (this.deps.fileExists ?? defaultFileExists)(config.live.whisperModelPath))) {
         throw new StopWorker(LIVE_MESSAGES.whisperModelMissing);
@@ -261,9 +280,18 @@ class LiveWorkerRun {
   }
 
   private startTap(sources: { microphone?: string; desktop?: string }): Tap {
-    const command = buildLiveTapCommand({ ...sources, chunkSeconds: this.chunkSeconds, dir: this.chunkDir });
     const startedMs = this.now();
-    const child = (this.deps.spawn ?? spawnLiveProcess)(this.deps.ffmpeg ?? command.command, command.args);
+    let child: LiveProcess;
+    if (this.macTools) {
+      const command = buildMacLiveTapCommand({
+        ...sources, ...this.macTools, chunkSeconds: this.chunkSeconds, dir: this.chunkDir, parentPid: process.pid,
+        microphoneSelection: this.options.session.audioSelection?.microphone
+      });
+      child = (this.deps.macSpawn ?? launchdLiveProcess)(macLiveTapUnit(this.sessionId), command.command, command.args);
+    } else {
+      const command = buildLiveTapCommand({ ...sources, chunkSeconds: this.chunkSeconds, dir: this.chunkDir });
+      child = (this.deps.spawn ?? spawnLiveProcess)(this.deps.ffmpeg ?? command.command, command.args);
+    }
     const tap: Tap = { process: child, startedMs, offset: (startedMs - this.mediaStartedMs) / 1_000 };
     child.exited.then((exit) => {
       tap.exit = exit;

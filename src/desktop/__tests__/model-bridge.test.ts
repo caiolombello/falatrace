@@ -199,3 +199,32 @@ test("voice recognition is one more explicit download: listed in the catalog, st
   expect(launch.slice(launch.indexOf("--") + 1)).toEqual(["/opt/falatrace/falatrace", "models", "voice-download", "eres2net-base"]);
   expect(await handleModelOperation("settings-model-status", { kind: "voice", model: "eres2net-base" }, value)).toMatchObject({ kind: "voice", totalBytes: 11_089_653 + 39_593_761 });
 });
+
+test("on macOS a download starts, reports and cancels as a launchd job, never through systemd", async () => {
+  const directory = await fs.mkdtemp(join(tmpdir(), "falatrace-model-bridge-"));
+  try {
+    const started: string[][] = [];
+    const stopped: string[] = [];
+    let running = false;
+    const { value, runs } = deps(directory, {
+      platform: "darwin",
+      launchd: {
+        start: async (unit, command) => { started.push([unit, ...command]); running = true; return null; },
+        stop: async (unit, options) => { stopped.push(`${unit}:${options?.signal}`); running = false; },
+        active: async () => running
+      }
+    });
+    const unit = modelUnitName("whisper", "tiny");
+    const result = await handleModelOperation("settings-model-download", { kind: "whisper", model: "tiny", consent: true }, value);
+    expect(result).toMatchObject({ kind: "whisper", id: "tiny", state: "running", unit });
+    expect(started).toEqual([[unit, "/opt/falatrace/falatrace", "models", "download", "tiny"]]);
+    // A second request while it runs starts nothing.
+    expect(await handleModelOperation("settings-model-download", { kind: "whisper", model: "tiny", consent: true }, value)).toMatchObject({ state: "running" });
+    expect(started).toHaveLength(1);
+    expect(await handleModelOperation("settings-model-cancel", { kind: "whisper", model: "tiny" }, value)).toMatchObject({ cancelled: true });
+    expect(stopped).toEqual([`${unit}:SIGTERM`]);
+    expect(runs).toEqual([]);
+  } finally {
+    await fs.rm(directory, { recursive: true, force: true });
+  }
+});

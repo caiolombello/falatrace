@@ -128,6 +128,20 @@ test("queues a new diarization unit with the worker EnvironmentFile", async () =
   expect(fixture.operations).toEqual(["running"]);
 });
 
+test("on macOS the diarization worker starts as a launchd job instead of systemd", async () => {
+  const id = "123e4567-e89b-42d3-a456-426614174009";
+  const fixture = queueDeps(id);
+  const launched: string[][] = [];
+  const result = await queueDiarization(id, {
+    ...fixture.dependencies, platform: "darwin",
+    launch: async (unit, command, options) => { launched.push([unit, String(options?.nice), ...command.slice(-3)]); return null; }
+  });
+  expect(result).toEqual({ id, status: "queued", unit: `recording-cli-diarization-${id}.service` });
+  expect(launched).toEqual([[`recording-cli-diarization-${id}`, "10", "diarization", "create", id]]);
+  expect(fixture.calls).toEqual([]);
+  expect(fixture.operations).toEqual(["running"]);
+});
+
 test("returns review for cached diarization without launching a unit", async () => {
   const id = "123e4567-e89b-42d3-a456-426614174002";
   const fixture = queueDeps(id, { cached: true });
