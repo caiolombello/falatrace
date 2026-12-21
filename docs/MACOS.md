@@ -1,7 +1,7 @@
 # FalaTrace no macOS
 
-Requer macOS 14.2 ou mais novo (é a versão que permite gravar o áudio do sistema). Há três formas de
-instalar. Nenhuma delas precisa de conta de desenvolvedor da Apple.
+Requer macOS 14.2 ou mais novo (é a versão que permite gravar o áudio do sistema); o DMG publicado
+requer o 14.4, por causa do Qt e do Bun que ele carrega. Há três formas de instalar. Nenhuma delas precisa de conta de desenvolvedor da Apple.
 
 | Forma | Para quem | O Gatekeeper reclama? | As permissões sobrevivem a atualizações? |
 | --- | --- | --- | --- |
@@ -49,9 +49,11 @@ make dmg          # dist/FalaTrace-<versão>.dmg
 make verify-dmg   # monta a imagem só para leitura e confere assinatura, bibliotecas e a CLI
 ```
 
-O `FalaTrace.app` do DMG é autocontido: o Qt vai dentro dele (copiado pelo `macdeployqt` do Homebrew),
-assim como a CLI e o auxiliar de captura, em `FalaTrace.app/Contents/Helpers/`. Ele não depende de
-`~/.local/bin/falatrace` nem do Qt do Homebrew. O DMG tem cerca de 90 MB, e o app instalado, cerca de
+Esse DMG é para o Mac que o gerou: ele leva o Qt do Homebrew, compilado para a versão do macOS dessa
+máquina. Para outras pessoas, veja [DMG para distribuir](#dmg-para-distribuir).
+
+O `FalaTrace.app` do DMG é autocontido: o Qt vai dentro dele (copiado pelo `macdeployqt`), assim como a CLI e o auxiliar de captura, em `FalaTrace.app/Contents/Helpers/`. Ele não depende de
+`~/.local/bin/falatrace` nem do Qt do Homebrew. O DMG tem cerca de 75 a 90 MB, e o app instalado, de 170 a
 215 MB.
 
 Para instalar, arraste o `FalaTrace.app` para a pasta Aplicativos e só depois ligue os serviços
@@ -61,6 +63,30 @@ Para instalar, arraste o `FalaTrace.app` para a pasta Aplicativos e só depois l
 mkdir -p ~/.local/bin
 ln -sf /Applications/FalaTrace.app/Contents/Helpers/falatrace ~/.local/bin/falatrace
 ```
+
+### DMG para distribuir
+
+O DMG de uma versão publicada é gerado com os builds oficiais do Qt e do Bun, nas versões exatas de
+[`src/macos/bundled.ts`](../src/macos/bundled.ts):
+
+```sh
+# Qt oficial (aqtinstall), só os módulos usados
+aqt install-qt mac desktop <versão> clang_64 -m qtmultimedia qtshadertools --outputdir ~/Qt
+# Bun oficial: github.com/oven-sh/bun/releases, conferido com o SHASUMS256.txt da mesma versão
+FALATRACE_QT_DIR=~/Qt/<versão>/macos FALATRACE_BUN=<pasta>/bun make release-dmg
+```
+
+O build é assinado ad hoc e falha se alguma destas condições não valer:
+
+- Só há bibliotecas da lista revisada para redistribuição (todas do Qt sob LGPL-3.0). Módulos do Qt
+  disponíveis só sob GPL e o FFmpeg do Qt Multimedia ficam fora.
+- As versões do Qt e do Bun são as dos textos de licença em
+  [`packaging/macos/licenses`](../packaging/macos/licenses). Ao trocar de versão, atualize
+  `bundled.ts` e rode `bun scripts/macos-licenses.ts <pasta com as fontes do Qt>`.
+- Tudo roda no macOS mínimo declarado, sem referência a pastas da máquina que compilou.
+
+As licenças vão em `FalaTrace.app/Contents/Resources/Licenses`. O `README.txt` de lá diz onde está o
+código-fonte do Qt e do Bun e como usar o app com versões modificadas deles.
 
 ### Gatekeeper
 

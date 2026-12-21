@@ -6,7 +6,8 @@ import { macBundledLauncher, macStudioInfo } from "../../desktop/install-macos";
 import { AUTOSTART_ERRORS, disableStudioAutostart, enableStudioAutostart, studioAutostartJob, studioAutostartStatus } from "../autostart";
 import { helperStampInput } from "../build";
 import { bundledMacHelpers } from "../helper";
-import { bundledLibraryPath, dmgFileName, homebrewReferences, relinkArgs, rpathsOf, signingOrder } from "../dmg";
+import { BUNDLED_BUN, BUNDLED_QT, licencesReadme, REVIEWED_FRAMEWORKS } from "../bundled";
+import { bundledLibraryPath, dmgFileName, minimumSystemOf, newerSystem, outsideReferences, relinkArgs, rpathsOf, signingOrder } from "../dmg";
 import { AD_HOC, chooseSigningIdentity, codesignArgs, parseCodesigningIdentities, resolveSigningIdentity, SIGNING_IDENTITY_NAME } from "../signing";
 import { macStudioAppCandidates } from "../studio-app";
 
@@ -72,12 +73,34 @@ describe("self-contained app", () => {
     expect(dmgFileName("0.2.0-alpha.21")).toBe("FalaTrace-0.2.0-alpha.21.dmg");
   });
 
-  test("finds rpaths and every reference into Homebrew", () => {
+  test("finds rpaths and every reference outside the app and macOS", () => {
     const loadCommands = "Load command 20\n          cmd LC_RPATH\n      cmdsize 32\n         path /opt/homebrew/lib (offset 12)\nLoad command 21\n          cmd LC_RPATH\n      cmdsize 32\n         path @executable_path/../Frameworks (offset 12)\n";
     expect(rpathsOf(loadCommands)).toEqual(["/opt/homebrew/lib", "@executable_path/../Frameworks"]);
     const libraries = "/x/recording-studio:\n\t@rpath/QtCore.framework/Versions/A/QtCore (compatibility version 6.0.0)\n\t/opt/homebrew/opt/icu4c/lib/libicuuc.79.dylib (compatibility version 79.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0)\n";
-    expect(homebrewReferences(libraries, loadCommands)).toEqual(["/opt/homebrew/opt/icu4c/lib/libicuuc.79.dylib", "/opt/homebrew/lib"]);
-    expect(homebrewReferences("/x:\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0)\n", "")).toEqual([]);
+    expect(outsideReferences(libraries, loadCommands)).toEqual(["/opt/homebrew/opt/icu4c/lib/libicuuc.79.dylib", "/opt/homebrew/lib"]);
+    expect(outsideReferences("/x:\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0)\n\t/System/Library/Frameworks/AppKit.framework/AppKit (compatibility version 1.0.0)\n", "")).toEqual([]);
+    // Any other folder of the building machine counts too, not only Homebrew's.
+    expect(outsideReferences("/x:\n\t/tmp/qt/lib/QtSvg.framework/Versions/A/QtSvg (compatibility version 6.0.0)\n", "")).toEqual(["/tmp/qt/lib/QtSvg.framework/Versions/A/QtSvg"]);
+  });
+
+  test("an app for other people: oldest macOS, reviewed libraries only, licences and where the source is", () => {
+    expect(minimumSystemOf("      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 1\n    minos 14.4\n      sdk 26.0\n")).toBe("14.4");
+    expect(minimumSystemOf("      cmd LC_VERSION_MIN_MACOSX\n  cmdsize 16\n  version 10.15\n      sdk 12.1\n")).toBe("10.15");
+    expect(minimumSystemOf("")).toBeNull();
+    expect([newerSystem("27.0", "14.4"), newerSystem("14.4", "14.4"), newerSystem("9.0", "14.4")]).toEqual([true, false, false]);
+    for (const name of ["QtCore", "QtQuickControls2FusionStyleImpl", "QtSvg"]) expect(REVIEWED_FRAMEWORKS.test(name)).toBe(true);
+    // Qt modules under GPL only, and libraries nobody reviewed.
+    for (const name of ["QtQuick3D", "QtQuickTimeline", "QtVirtualKeyboard", "QtCharts", "QtSql", "libavcodec.63.dylib"]) expect(REVIEWED_FRAMEWORKS.test(name)).toBe(false);
+    const readme = licencesReadme("0.2.0");
+    for (const text of ["LGPL-3.0", `qtbase-everywhere-src-${BUNDLED_QT}.tar.xz`, `bun-v${BUNDLED_BUN}`, "codesign --force --deep --sign -", "reverse engineer"]) expect(readme).toContain(text);
+  });
+
+  test("the licence texts in the repository are those of the versions in the app", async () => {
+    const [qt, bun] = await Promise.all(["Qt.txt", "Bun.txt"].map((name) => fs.readFile(join(import.meta.dir, "../../../packaging/macos/licenses", name), "utf8")));
+    expect(qt).toStartWith(`Qt ${BUNDLED_QT} in FalaTrace.app`);
+    for (const text of ["GNU LESSER GENERAL PUBLIC LICENSE", "GNU GENERAL PUBLIC LICENSE", "HarfBuzz", "PCRE2"]) expect(qt).toContain(text);
+    expect(bun).toStartWith(`Bun ${BUNDLED_BUN} in FalaTrace.app`);
+    for (const text of ["JavaScriptCore", "GNU LIBRARY GENERAL PUBLIC LICENSE", "GNU LESSER GENERAL PUBLIC LICENSE", "boringssl"]) expect(bun).toContain(text);
   });
 
   test("points ids and Homebrew or @rpath references at the copies in Frameworks, and names the ones missing", () => {

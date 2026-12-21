@@ -69,7 +69,7 @@ exec "$here/recording-studio" "$here/../Resources/qml" "$helpers/falatrace" --pa
 `;
 
 /** Info.plist; `installedBy` is the marker uninstall-studio looks for (none for a distributed app). */
-export const macStudioInfo = (version = productVersion, installedBy: string | null = MARKER): Record<string, unknown> => ({
+export const macStudioInfo = (version = productVersion, installedBy: string | null = MARKER, minimumSystem = "14.2"): Record<string, unknown> => ({
   CFBundleIdentifier: MAC_STUDIO_BUNDLE_ID,
   CFBundleName: MAC_STUDIO_NAME,
   CFBundleDisplayName: MAC_STUDIO_NAME,
@@ -78,7 +78,7 @@ export const macStudioInfo = (version = productVersion, installedBy: string | nu
   CFBundlePackageType: "APPL",
   CFBundleShortVersionString: version.replace(/-.*$/, ""),
   CFBundleVersion: version,
-  LSMinimumSystemVersion: "14.2",
+  LSMinimumSystemVersion: minimumSystem,
   LSApplicationCategoryType: "public.app-category.productivity",
   NSHighResolutionCapable: true,
   ...(installedBy ? { FalaTraceInstalledBy: installedBy } : {})
