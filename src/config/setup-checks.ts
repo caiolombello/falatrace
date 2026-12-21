@@ -354,7 +354,8 @@ const DETECTION_DRY_RUN = "O modo de teste da detecção está ativado: o monito
  */
 export const checkAutomation = (
   config: AppConfig,
-  services: ServiceStatusesInput | null
+  services: ServiceStatusesInput | null,
+  platform: HostPlatform = hostPlatform()
 ): SetupCheck[] => {
   const checks: SetupCheck[] = [];
   if (config.callDetection.enabled && config.callDetection.mode !== "notify-only") {
@@ -370,7 +371,7 @@ export const checkAutomation = (
     } else if (config.callDetection.dryRun) {
       checks.push({ id: "automatic-backend", label: "Gravação automática", status: "warning", action: "detection", detail: DETECTION_DRY_RUN });
     } else {
-      const label = automatic === "audio" ? "só áudio" : automatic === "gpu-screen-recorder" ? "tela e áudio pelo GPU Screen Recorder" : "o OBS";
+      const label = automatic === "audio" ? "só áudio" : automatic === "gpu-screen-recorder" ? (platform === "darwin" ? "tela e áudio" : "tela e áudio pelo GPU Screen Recorder") : "o OBS";
       // Detection runs in the call monitor: while it is not running, nothing records on its own,
       // and while its state cannot be read nothing is promised.
       const calls = services?.calls;

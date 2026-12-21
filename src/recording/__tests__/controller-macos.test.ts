@@ -52,7 +52,7 @@ const argument = (plist: string, pattern: RegExp): string => {
   if (!found) throw new Error("the job does not have the expected argument");
   return found;
 };
-const outputOf = (plist: string): string => argument(plist, /<string>([^<]*recording\.mka)<\/string>/);
+const outputOf = (plist: string): string => argument(plist, /<string>([^<]*recording\.mk[av])<\/string>/);
 const statusOf = (plist: string): string => argument(plist, /<string>([^<]*capture-status-[^<]*\.json)<\/string>/);
 const sleeper = (): number => {
   const pid = spawn("/bin/sleep", ["60"], { stdio: "ignore" }).pid;
@@ -127,11 +127,49 @@ macOnly("a refused microphone permission is said as such, and leaves no session"
   expect(await store.read()).toBeNull();
 });
 
-macOnly("screen recording is refused on macOS before anything starts", async () => {
+const withScreen = (recorder: RecordingController, capture: Partial<typeof DEFAULT_CONFIG.capture> = {}): void => {
+  const { config } = recorder as unknown as { config: typeof DEFAULT_CONFIG };
+  config.backend = "gpu-screen-recorder";
+  Object.assign(config.capture, capture);
+};
+
+macOnly("the screen is recorded by the helper, without looking for a Linux recorder", async () => {
+  const calls: string[][] = [];
+  let plist = "";
+  const { recorder, store } = controller(runner(async (text) => {
+    plist = text;
+    await fs.writeFile(outputOf(text), "media");
+    return sleeper();
+  }, calls));
+  // A CPU encoder chosen on Linux does not matter here: macOS always uses the hardware one.
+  withScreen(recorder, { encoder: "cpu", profile: "call-light" });
+  expect(await recorder.start({ sessionId: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb" })).toBe("started");
+  const session = await store.read();
+  expect(session).toMatchObject({ backend: "gpu-screen-recorder", phase: "recording", captureProfile: "call-light", audio: { microphone: "mic 1", desktop: "system" } });
+  expect(session?.nativeDefaultRoutes).toBeUndefined();
+  expect(session?.outputPath).toEndWith("/recording.mkv");
+  expect(plist).toContain("<string>--screen-required</string>");
+  expect(argument(plist, /<string>([^<]*capture-screen-[^<]*\.pipe)<\/string>/)).toBe(join(root, "capture-screen-bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb.pipe"));
+  expect(calls.every((call) => call[0] === "launchctl" || call[0] === "/usr/bin/true")).toBe(true);
+});
+
+macOnly("a refused screen permission is said as such, and leaves neither a session nor a pipe", async () => {
+  const { recorder, store } = controller(runner(async (text) => {
+    await fs.writeFile(argument(text, /<string>([^<]*capture-screen-[^<]*\.pipe)<\/string>/), "");
+    await fs.writeFile(statusOf(text), JSON.stringify({ version: 1, state: "failed", failure: "screen-denied", updatedAt: new Date().toISOString() }));
+    return spawnSync("/usr/bin/true").pid;
+  }));
+  withScreen(recorder);
+  await expect(recorder.start()).rejects.toThrow(MAC_CAPTURE_ERRORS.screenDenied);
+  expect(await store.read()).toBeNull();
+  expect((await fs.readdir(root)).filter((name) => name.startsWith("capture-"))).toEqual([]);
+});
+
+macOnly("a screen without any audio is refused before anything starts", async () => {
   const calls: string[][] = [];
   const { recorder, store } = controller(runner(async () => sleeper(), calls));
-  (recorder as unknown as { config: typeof DEFAULT_CONFIG }).config.backend = "gpu-screen-recorder";
-  await expect(recorder.start()).rejects.toThrow(MAC_CAPTURE_ERRORS.screenUnsupported);
+  withScreen(recorder, { audioSource: "none" });
+  await expect(recorder.start()).rejects.toThrow(MAC_CAPTURE_ERRORS.screenNeedsAudio);
   expect(calls).toEqual([]);
   expect(await store.read()).toBeNull();
 });

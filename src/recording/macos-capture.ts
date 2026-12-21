@@ -3,12 +3,14 @@ import type { AppConfig } from "../config/defaults";
 import { runCommand } from "../jobs/command";
 import { MAC_HELPER_MISSING, resolveMacHelper } from "../macos/helper";
 import { resolveAudioSources, type AudioInspection, type AudioSources, type CaptureCommand } from "./capture";
+import { CALL_LIGHT_PROFILE } from "./profile";
 import type { AudioSelection } from "./session";
 
 /**
  * Audio capture on macOS. The native helper reads the microphone and the system output on one clock
  * and writes them as one PCM stream (48 kHz float; the microphone as one channel, then two system
- * channels) to FFmpeg, which writes the same Matroska tracks the Linux capture does.
+ * channels) to FFmpeg, which writes the same Matroska tracks the Linux capture does. With the
+ * screen, the helper also encodes the display (H.264) and hands it to FFmpeg through a named pipe.
  */
 
 /** macOS has one system output to record, whatever device plays it. */
@@ -18,7 +20,8 @@ export const MAC_CAPTURE_RATE = 48_000;
 export const MAC_CAPTURE_ERRORS = {
   microphoneDenied: "O FalaTrace não tem permissão para usar o microfone. Libere em Ajustes do Sistema > Privacidade e Segurança > Microfone.",
   invalidReport: "O auxiliar do FalaTrace retornou dispositivos de áudio inválidos.",
-  screenUnsupported: "A gravação de tela ainda não está disponível no macOS. Use o backend de áudio.",
+  screenDenied: "O FalaTrace não tem permissão para gravar a tela. Libere em Ajustes do Sistema > Privacidade e Segurança > Gravação de Tela e Áudio do Sistema e grave de novo.",
+  screenNeedsAudio: "No macOS, a gravação de tela precisa do microfone ou do áudio do sistema. Escolha uma fonte de áudio.",
   ffmpegMissing: "O FFmpeg (com o ffprobe) não foi encontrado. Instale com `brew install ffmpeg`.",
   exited: "A captura de áudio terminou antes de gravar. Veja o registro em:",
   startTimeout: "A captura de áudio não começou a tempo. Se o macOS pediu permissão, responda ao aviso e tente de novo."
@@ -101,6 +104,15 @@ export const inspectMacAudioSources = async (
   return { available, selected, warnings };
 };
 
+/** The display of a capture: where its pipe is created and how much of the picture is kept. */
+export type MacScreen = {
+  pipePath: string;
+  framerate: number;
+  profile: "standard" | "call-light";
+  /** Refuse to record without the screen. Automatic recordings go on with a black picture instead: the call's audio matters more. */
+  required: boolean;
+};
+
 /**
  * The helper and FFmpeg command for a capture. A source selected as "default" is passed as such, so
  * the helper follows the system default when it changes; an explicit one stays on its device.
@@ -111,19 +123,26 @@ export const buildMacCaptureCommand = (
   sources: AudioSources,
   selection: AudioSelection,
   outputPath: string,
-  statusPath: string
+  statusPath: string,
+  screen?: MacScreen
 ): CaptureCommand => {
   if (!sources.microphone && !sources.desktop) throw new Error("Audio recording requires microphone or desktop audio");
   const channels = (sources.microphone ? 1 : 0) + (sources.desktop ? 2 : 0);
-  const encoder = ["-hide_banner", "-nostdin", "-n", "-f", "f32le", "-ar", String(MAC_CAPTURE_RATE), "-ac", String(channels), "-i", "pipe:0"];
+  const audio = screen ? "1:a" : "0:a";
+  const encoder = ["-hide_banner", "-nostdin", "-n",
+    // The picture comes first and already carries its size and times: nothing to wait for or guess.
+    // One microsecond, as zero means FFmpeg's default: five seconds before the first byte is written.
+    ...(screen ? ["-analyzeduration", "1", "-fpsprobesize", "0", "-f", "flv", "-i", screen.pipePath] : []),
+    "-f", "f32le", "-ar", String(MAC_CAPTURE_RATE), "-ac", String(channels), "-i", "pipe:0",
+    ...(screen ? ["-map", "0:v:0", "-c:v", "copy"] : [])];
   if (sources.microphone && sources.desktop) {
     // Channel 0 is the microphone; 1 and 2 are the system output.
     encoder.push("-filter_complex",
-      "[0:a]asplit=2[m][d];[m]pan=stereo|c0=c0|c1=c0,asplit=2[micmix][microphone];[d]pan=stereo|c0=c1|c1=c2,asplit=2[deskmix][desktop];[micmix][deskmix]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[mix]",
+      `[${audio}]asplit=2[m][d];[m]pan=stereo|c0=c0|c1=c0,asplit=2[micmix][microphone];[d]pan=stereo|c0=c1|c1=c2,asplit=2[deskmix][desktop];[micmix][deskmix]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[mix]`,
       "-map", "[mix]", "-map", "[microphone]", "-map", "[desktop]",
       "-metadata:s:a:0", "title=Mixed", "-metadata:s:a:1", "title=Microphone", "-metadata:s:a:2", "title=Desktop");
   } else {
-    encoder.push("-map", "0:a", "-metadata:s:a:0", `title=${sources.microphone ? "microphone" : "desktop"}`);
+    encoder.push("-map", audio, "-metadata:s:a:0", `title=${sources.microphone ? "microphone" : "desktop"}`);
   }
   encoder.push("-c:a", "flac", "-sample_fmt", "s16", "-ar", String(MAC_CAPTURE_RATE), "-f", "matroska", "-flush_packets", "1", outputPath);
   return {
@@ -131,17 +150,23 @@ export const buildMacCaptureCommand = (
     args: ["capture",
       ...(sources.microphone ? ["--microphone", selection.microphone === "default" ? "default" : sources.microphone] : []),
       ...(sources.desktop ? ["--desktop"] : []),
+      ...(screen ? ["--screen", screen.pipePath,
+        "--fps", String(screen.profile === "call-light" ? Math.min(screen.framerate, CALL_LIGHT_PROFILE.maxFps) : screen.framerate),
+        ...(screen.profile === "call-light" ? ["--max-size", CALL_LIGHT_PROFILE.maxResolution, "--light"] : []),
+        ...(screen.required ? ["--screen-required"] : [])] : []),
       "--status-file", statusPath, "--", ffmpeg, ...encoder]
   };
 };
 
 export type MacCaptureStatus = {
   state: string;
-  /** Why the helper gave up, when it did: microphone-denied, device-missing or setup-failed. */
+  /** Why the helper gave up, when it did: microphone-denied, screen-denied, device-missing or setup-failed. */
   failure?: string;
   updatedAt: string;
   microphone?: { uid: string; name: string; silentSeconds: number };
   desktop?: { silentSeconds: number };
+  /** capturing, or why the picture is black or still: denied, stopped-by-user or restarting. */
+  screen?: { state: string };
 };
 
 /** What the running helper last reported, or null when there is no usable report. */
@@ -155,6 +180,7 @@ export const readMacCaptureStatus = async (path: string): Promise<MacCaptureStat
   const seconds = (value: unknown): number => typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : 0;
   const microphone = isRecord(status.microphone) ? status.microphone : undefined;
   const desktop = isRecord(status.desktop) ? status.desktop : undefined;
+  const screen = isRecord(status.screen) && typeof status.screen.state === "string" ? status.screen.state.slice(0, 64) : undefined;
   return {
     state: status.state.slice(0, 64), updatedAt: status.updatedAt,
     ...(typeof status.failure === "string" ? { failure: status.failure.slice(0, 64) } : {}),
@@ -162,7 +188,8 @@ export const readMacCaptureStatus = async (path: string): Promise<MacCaptureStat
       uid: typeof microphone.uid === "string" ? microphone.uid.slice(0, 512) : "",
       name: typeof microphone.name === "string" ? microphone.name.replace(/\p{Cc}+/gu, " ").slice(0, 200) : "",
       silentSeconds: seconds(microphone.silentSeconds) } } : {}),
-    ...(desktop ? { desktop: { silentSeconds: seconds(desktop.silentSeconds) } } : {})
+    ...(desktop ? { desktop: { silentSeconds: seconds(desktop.silentSeconds) } } : {}),
+    ...(screen ? { screen: { state: screen } } : {})
   };
 };
 
@@ -182,6 +209,13 @@ export const macCaptureWarnings = (status: MacCaptureStatus | null, now = Date.n
     warnings.push("O microfone desta gravação não está disponível; só o áudio da chamada está sendo gravado.");
   } else if (status.microphone && status.microphone.silentSeconds >= MAC_MICROPHONE_SILENCE_SECONDS) {
     warnings.push(`O microfone (${status.microphone.name || status.microphone.uid}) está em silêncio total. Confira se é o microfone certo e se ele está ligado; com a tampa do notebook fechada, o microfone interno fica desligado.`);
+  }
+  if (status.screen?.state === "denied") {
+    warnings.push("A tela não está sendo gravada: o FalaTrace não tem permissão de Gravação de Tela. O áudio continua sendo gravado.");
+  } else if (status.screen?.state === "stopped-by-user") {
+    warnings.push("A tela deixou de ser gravada porque o compartilhamento foi interrompido no macOS. O áudio continua sendo gravado.");
+  } else if (status.screen?.state === "restarting") {
+    warnings.push("A captura da tela foi interrompida e está sendo retomada. O áudio continua sendo gravado.");
   }
   if (status.desktop && status.desktop.silentSeconds >= MAC_DESKTOP_SILENCE_SECONDS) {
     warnings.push("Nenhum áudio do sistema chegou à gravação. Se a chamada está com som, confira a permissão do FalaTrace em Ajustes do Sistema > Privacidade e Segurança > Gravação de Tela e Áudio do Sistema e grave de novo.");

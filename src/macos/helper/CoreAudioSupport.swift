@@ -14,6 +14,7 @@ enum ExitCode {
   static let microphoneDenied: Int32 = 65
   static let setupFailed: Int32 = 66
   static let deviceMissing: Int32 = 67
+  static let screenDenied: Int32 = 68
 }
 
 func halAddress(

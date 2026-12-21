@@ -14,6 +14,23 @@ Em todas elas, `ffmpeg` e `whisper-cli` continuam vindo do Homebrew:
 mostra o que está faltando (FFmpeg, Whisper.cpp ou o modelo do Whisper), e a gravação no macOS falha
 com a mensagem `brew install ffmpeg`.
 
+## O que é gravado
+
+Em Configurações › Captura e áudio, ou com `falatrace record start --backend <audio|screen>`:
+
+- **Só áudio** (padrão): microfone e áudio do sistema, em `recording.mka`.
+- **Tela e áudio**: o mesmo áudio e a tela, em `recording.mkv`. É gravada a tela inteira em que está a
+  janela em uso quando a gravação começa, com tudo o que aparecer nela, inclusive notificações. A
+  gravação não muda de tela no meio.
+
+O vídeo é H.264, codificado pelo hardware do Mac, com até 2560×1440 e 30 quadros por segundo. O
+perfil **Leve para chamadas** usa até 1280×720 e 15 quadros por segundo. Com a tela parada, o arquivo
+quase não cresce.
+
+Se a tela não puder ser gravada, uma gravação iniciada por você é recusada com o motivo. Uma gravação
+automática de chamada continua com o áudio e a imagem preta, e o Studio avisa. O mesmo acontece se você
+clicar em "Parar de Compartilhar" no meio.
+
 ## Código-fonte
 
 Precisa do Xcode Command Line Tools (`xcode-select --install`), do Bun e do Qt 6 do Homebrew
@@ -21,7 +38,7 @@ Precisa do Xcode Command Line Tools (`xcode-select --install`), do Bun e do Qt 6
 
 ```sh
 make install-cli      # ~/.local/bin/falatrace
-make install-helper   # ~/.local/share/falatrace/FalaTrace Helper.app (grava microfone e áudio do sistema)
+make install-helper   # ~/.local/share/falatrace/FalaTrace Helper.app (grava microfone, áudio do sistema e tela)
 make install-studio   # ~/Applications/FalaTrace.app
 ```
 
@@ -87,7 +104,7 @@ dele, e cria `falatrace` no `bin` do Homebrew. Para ver o app no Spotlight:
 
 ## Assinatura e permissões
 
-O macOS (TCC) guarda as permissões de Microfone, Áudio do Sistema e Calendários pela assinatura do
+O macOS (TCC) guarda as permissões de Microfone, Áudio do Sistema, Gravação de Tela e Calendários pela assinatura do
 app. Uma assinatura *ad hoc* (`codesign --sign -`) equivale ao hash do código. Por isso, cada nova
 compilação é um app "novo", e as permissões são pedidas de novo.
 
@@ -131,6 +148,8 @@ As permissões ficam em Ajustes do Sistema › Privacidade e Segurança:
 
 - **Microfone**: FalaTrace.
 - **Gravação de Tela e Áudio do Sistema › Somente Áudio do Sistema**: FalaTrace.
+- **Gravação de Tela e Áudio do Sistema** (a lista de cima): FalaTrace, só se você grava a tela. O
+  macOS pode pedir a confirmação dessa permissão de tempos em tempos.
 - **Calendários**: FalaTrace, se você usa a agenda.
 
 As notificações ficam à parte, em Ajustes do Sistema › Notificações › FalaTrace. O macOS pede

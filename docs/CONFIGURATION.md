@@ -74,12 +74,12 @@ App ids on by default: `slack`, `zen`, `helium`, `chromium`, `chrome`, `brave`, 
 
 | Field | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `backend` | `audio`, `gpu-screen-recorder`, `obs` | `simple` (legacy) | The Studio offers the three current backends. Older values load, but automatic recording treats them as OBS. |
+| `backend` | `audio`, `gpu-screen-recorder`, `obs` | `simple` (legacy) | The Studio offers the three current backends. On macOS, `gpu-screen-recorder` is the system's own screen capture; `--backend screen` is the same value on the command line. Older values load, but automatic recording treats them as OBS. |
 | `capture.audioSource` | `both`, `microphone`, `desktop`, `none` | `both` | |
 | `capture.microphone` | `default` or a PipeWire/PulseAudio source name | `default` | The Studio lists the devices it finds. |
 | `capture.desktop` | `default` or a monitor source name | `default` | |
-| `capture.encoder` | `gpu`, `cpu` | `gpu` | GPU Screen Recorder only. |
-| `capture.profile` | `standard`, `call-light` | standard | GPU Screen Recorder only; call-light lowers resolution and frame rate. |
+| `capture.encoder` | `gpu`, `cpu` | `gpu` | GPU Screen Recorder only; ignored on macOS, which always uses the hardware encoder. |
+| `capture.profile` | `standard`, `call-light` | standard | Screen recording only; call-light lowers resolution and frame rate. |
 | `capture.framerate` | 1–60 | 30 | |
 | `recordingsDir` | absolute path | `~/Videos/Recordings` | Changing it does not move existing recordings. |
 

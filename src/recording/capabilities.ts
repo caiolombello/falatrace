@@ -229,11 +229,12 @@ export const resolveConfiguredBackend = (
   platform: HostPlatform = hostPlatform()
 ): EffectiveRecordingBackend => {
   if (platform === "darwin" && (config.backend === "audio" || config.backend === "gpu-screen-recorder")) {
-    if (config.backend !== "audio") throw new Error(MAC_CAPTURE_ERRORS.screenUnsupported);
     if (!capabilities.commands.ffmpeg || !capabilities.commands.ffprobe) throw new Error(MAC_CAPTURE_ERRORS.ffmpegMissing);
     if (!capabilities.commands.macHelper) throw new Error(MAC_HELPER_MISSING);
-    if (config.capture.audioSource === "none") throw new Error("Audio recording requires microphone or desktop audio");
-    return "audio";
+    if (config.capture.audioSource === "none") {
+      throw new Error(config.backend === "audio" ? "Audio recording requires microphone or desktop audio" : MAC_CAPTURE_ERRORS.screenNeedsAudio);
+    }
+    return config.backend;
   }
   if (config.backend === "audio" || config.backend === "gpu-screen-recorder") {
     if (!capabilities.commands.ffmpeg || !capabilities.commands.ffprobe ||
@@ -303,7 +304,7 @@ export const diagnoseRecordingBackend = async (
         "org.freedesktop.portal.ScreenCast", "version"], { timeoutMs: 5_000 })
         .then(({ stdout }) => stdout.trim()).catch(() => undefined);
     }
-    if (selectedBackend === "gpu-screen-recorder") {
+    if (selectedBackend === "gpu-screen-recorder" && platform !== "darwin") {
       const recorder = await resolveGpuRecorder();
       if (recorder) {
         try {

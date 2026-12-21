@@ -65,6 +65,14 @@ describe("portable recording backend selection", () => {
     expect(resolveConfiguredBackend(config, detected)).toBe("gpu-screen-recorder");
     expect(() => resolveConfiguredBackend(config, { ...detected, gpuRecorder: false })).toThrow("GPU Screen Recorder");
   });
+  test("records the screen on macOS with the helper, and only next to some audio", () => {
+    const config = structuredClone(DEFAULT_CONFIG);
+    config.backend = "gpu-screen-recorder";
+    const mac = capabilities({ gpuRecorder: false, commands: { ffmpeg: true, ffprobe: true, macHelper: true } });
+    expect(resolveConfiguredBackend(config, mac, "darwin")).toBe("gpu-screen-recorder");
+    config.capture.audioSource = "none";
+    expect(() => resolveConfiguredBackend(config, mac, "darwin")).toThrow("No macOS, a gravação de tela precisa");
+  });
   test("keeps Plasma Wayland inert until OBS is explicitly enabled", () => {
     expect(() => resolveConfiguredBackend(DEFAULT_CONFIG, capabilities())).toThrow(
       "obs.enabled=true"
