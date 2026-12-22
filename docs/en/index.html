@@ -6,7 +6,7 @@
 <title>FalaTrace — meeting notes that point back to the recording</title>
 <meta name="description" content="Take notes during the meeting; FalaTrace completes them with what was said, and every line leads to the moment in the recording. Local by default, for Linux and macOS. Open source (MIT), experimental alpha.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4F1E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FAF8F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1716" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://caiolombello.github.io/falatrace/en/">
 <link rel="alternate" hreflang="pt-BR" href="https://caiolombello.github.io/falatrace/">
@@ -34,7 +34,6 @@
 
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
  <symbol id="mark" viewBox="0 0 64 64"><path d="M30 10H14V54H30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"/><circle cx="44" cy="32" r="6"/></symbol>
- <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7 5.5-5.7"/></symbol>
  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.8 18.2L18.2 5.8"/></symbol>
@@ -46,33 +45,29 @@
  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.6"/><path d="M10.6 12.4L19 4"/><path d="M15.5 7.5l2.2 2.2"/><path d="M13.3 9.7l1.7 1.7"/></symbol>
  <symbol id="i-braces" viewBox="0 0 24 24"><path d="M9 4H8a2 2 0 0 0-2 2v3.5L4.5 12 6 14.5V18a2 2 0 0 0 2 2h1"/><path d="M15 4h1a2 2 0 0 1 2 2v3.5l1.5 2.5-1.5 2.5V18a2 2 0 0 1-2 2h-1"/></symbol>
  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
- <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.2"/><path d="M12 17.2v.1"/></symbol>
- <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8v.1"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2m-1-11 2 2 4-5"/></symbol>
+ <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.5.4.9 1.1.9 2.2v3.2c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+ <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol>
 </svg>
-
-<div class="announce">
- <div class="wrap announce-inner">
-  <span class="announce-badge">New</span>
-  <p>Alpha.22: FalaTrace comes to macOS, with audio and screen recording, call detection and a DMG for Macs with Apple Silicon.</p>
-  <a href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22">See what’s new <span aria-hidden="true">↗</span></a>
- </div>
-</div>
 
 <header class="site-header">
  <div class="wrap header-inner">
-  <a class="brand" href="#" aria-label="FalaTrace home"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
-  <nav class="site-nav" aria-label="Sections">
+  <a class="brand" href="#main" aria-label="FalaTrace home"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
+  <button class="menu" type="button" hidden aria-label="Menu" aria-controls="sections" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <nav class="site-nav" id="sections" aria-label="Sections">
    <a href="#how-it-works">How it works</a>
-   <a href="#agents">For AI</a>
    <a href="#studio">Studio</a>
+   <a href="#agents">AI agents</a>
    <a href="#privacy">Privacy</a>
    <a href="#status">Status</a>
    <a href="#faq">FAQ</a>
   </nav>
   <div class="header-actions">
-   <nav class="lang" aria-label="Language"><a href="../" lang="pt-BR" hreflang="pt-BR">Português</a><a href="./" lang="en" hreflang="en" aria-current="page">English</a></nav>
-   <a class="header-link" href="https://github.com/caiolombello/falatrace">GitHub <span aria-hidden="true">↗</span></a>
-   <a class="btn btn-sm" href="#install">Install</a>
+   <nav class="lang" aria-label="Language"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><a href="../" aria-label="Português" lang="pt-BR" hreflang="pt-BR">PT</a><a href="./" aria-label="English" lang="en" hreflang="en" aria-current="page">EN</a></nav>
+   <a class="btn btn-sm" href="#install">Install <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
   </div>
  </div>
 </header>
@@ -80,193 +75,151 @@
 <main id="main" tabindex="-1">
  <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
-   <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Linux and macOS · open source · experimental alpha</p>
-   <h1 id="hero-title">You note what matters.<br><em>The AI completes it, with the source.</em></h1>
-   <p class="hero-lead">During the meeting you type short notes. Afterwards, FalaTrace completes them with what was said, in the right shape for that meeting, and every line leads to the moment in the recording. Recording, transcription and notes run on your computer by default.</p>
-   <div class="cta-row">
-    <a class="btn btn-lg" href="#install">Install alpha.22 <span aria-hidden="true">↓</span></a>
-    <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace">View code on GitHub <span aria-hidden="true">↗</span></a>
-   </div>
-   <ul class="hero-facts">
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Free and MIT-licensed</li>
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>No account, no hosted service</li>
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Nothing records just by installing</li>
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Notes and questions local by default</li>
-   </ul>
-  </div>
-
-  <div class="wrap">
-   <figure class="hero-visual">
-    <div class="studio-mock mock-surface" role="img" aria-label="Illustration with fictional data, in the style of the Studio: a library of recordings on the left, a call video paused at 12:48 in the center and the meeting notes on the right. The note “Database migration moves to sprint 42”, typed by the person and completed by the AI, is highlighted and points to 12:48 in the recording.">
-     <div class="sm-titlebar">
-      <span class="sm-brand"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>FalaTrace Studio</span>
-      <span class="sm-status"><span class="sm-ring"></span>Capture stopped</span>
-     </div>
-     <div class="sm-body">
-      <div class="sm-library">
-       <p class="sm-heading">Recordings <span>3</span></p>
-       <p class="sm-search">Search recordings…</p>
-       <ul>
-        <li class="is-active"><strong>Weekly sync</strong><span>Sep 29 · 10:00</span><em>On this computer · Processed</em></li>
-        <li><strong>Incident review</strong><span>Sep 22 · 15:30</span><em>On this computer · Processed</em></li>
-        <li><strong>Q4 planning</strong><span>Sep 15 · 09:00</span><em>On this computer · Processed</em></li>
-       </ul>
-      </div>
-      <div class="sm-player">
-       <p class="sm-title">Weekly sync</p>
-       <p class="sm-meta">Sep 29 · 32 min · On this computer</p>
-       <div class="sm-video">
-        <div class="sm-slide"><span class="sm-slide-title">Migration plan</span><span class="sm-bar"></span><span class="sm-bar"></span><span class="sm-bar"></span></div>
-        <div class="sm-people"><span>MA</span><span>RF</span><span>AN</span></div>
-        <p class="sm-caption">Marina: Let’s push it to sprint 42 — rollback isn’t covered yet.</p>
-       </div>
-       <div class="sm-timeline"><span class="sm-track"><span class="sm-fill"></span><span class="sm-pin"></span></span><span class="sm-time">12:48 / 32:10</span></div>
-      </div>
-      <div class="sm-panel">
-       <div class="sm-tabs"><span class="is-active">Notes</span><span>Transcript</span><span>Speakers</span><span>Agents</span></div>
-       <p class="sm-note">Your notes (✎) and the AI’s · every line with its source</p>
-       <p class="sm-section">Decisions</p>
-       <ul class="sm-items">
-        <li class="is-active"><span>✎ Database migration moves to sprint 42: rollback isn’t covered yet.</span><span class="ts">12:48</span></li>
-        <li class="sm-hide-narrow"><span>Friday’s deploy stays behind a feature flag.</span><span class="ts">18:31</span></li>
-       </ul>
-       <p class="sm-section">Action items</p>
-       <ul class="sm-items">
-        <li><span>Ana reviews the rollback plan by Friday.</span><span class="ts">14:02</span></li>
-       </ul>
-       <p class="sm-flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>1 uncertain line to review</p>
-      </div>
-     </div>
+   <div class="hero-copy">
+    <a class="release" href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22"><span>Alpha.22</span>Now on macOS <span aria-hidden="true">↗</span></a>
+    <h1 id="hero-title">Meeting notes <br>with the source <br><em>one click away.<svg aria-hidden="true" viewBox="0 0 320 16" preserveAspectRatio="none"><path d="M3 13Q118 -3 313 7Q325 9 310 11Q151 4 7 16Z"/></svg></em></h1>
+    <p class="hero-lead">Record and transcribe meetings on your computer. AI fills in your notes and links each line to the moment it was said.</p>
+    <div class="cta-row">
+     <a class="btn btn-lg" href="#install"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Install FalaTrace</a>
+     <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a>
     </div>
-    <figcaption><span class="tag">Illustration</span>Fictional data. See the <a href="#studio">real Studio screens</a> below.</figcaption>
-   </figure>
+   </div>
+   <div class="demo">
+    <img src="../assets/recorder.webp" alt="" width="1200" height="800" fetchpriority="high">
+    <!-- Synthetic demo generated locally with Piper. No meeting media. -->
+    <div class="player" role="group" aria-label="Synthetic voice example">
+     <audio controls preload="none" src="../assets/sample-en.mp3"></audio>
+     <div class="transport" hidden>
+      <button class="play" type="button" aria-label="Play sample" data-pause="Pause">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      </button>
+      <div class="timeline">
+       <svg viewBox="0 0 420 40" preserveAspectRatio="none" aria-hidden="true">
+        <path id="wave" d="M2 1v38M7 8v24M12 1v38M17 1v38M22 1v38M27 8v24M32 11v18M37 1v38M42 5v30M47 7v26M52 4v32M57 3v34M62 6v28M67 1v38M72 12v16M77 1v38M82 1v38M87 5v30M92 11v18M97 8v24M102 3v34M107 1v38M112 7v26M117 8v24M122 5v30M127 6v28M132 16v8M137 16v8M142 18v4M147 18v4M152 18v4M157 18v4M162 1v38M167 1v38M172 4v32M177 5v30M182 6v28M187 2v36M192 10v20M197 3v34M202 11v18M207 15v10M212 4v32M217 5v30M222 9v22M227 4v32M232 14v12M237 4v32M242 1v38M247 1v38M252 6v28M257 15v10M262 18v4M267 18v4M272 18v4M277 18v4M282 5v30M287 5v30M292 6v28M297 8v24M302 4v32M307 11v18M312 8v24M317 7v26M322 10v20M327 17v6M332 17v6M337 17v6M342 10v20M347 11v18M352 8v24M357 10v20M362 11v18M367 6v28M372 5v30M377 12v16M382 4v32M387 13v14M392 14v12M397 15v10M402 18v4M407 18v4M412 18v4M417 18v4"/>
+        <use href="#wave"/>
+       </svg>
+       <input type="range" min="0" max="9.44" value="3.61" step="0.01" aria-label="Sample playback position">
+      </div>
+      <span class="time">00:03</span>
+     </div>
+     <div class="quote">
+      <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
+      <span data-time="0" hidden>“Let’s move the database migration to next week.”</span>
+      <span data-time="3.61">“Ana will review the plan by Friday.”</span>
+      <span data-time="6.32" hidden>“After the review, we can pick a new date.”</span>
+     </div>
+     <p role="status" data-error="Audio unavailable. Try again."></p>
+    </div>
+    <details class="transcript">
+     <summary>Sample transcript · synthetic voice</summary>
+     <p>Let’s move the database migration to next week. Ana will review the plan by Friday. After the review, we can pick a new date.</p>
+    </details>
+   </div>
   </div>
-
-  <div class="works">
-   <dl class="wrap works-grid">
-    <div><dt>Notes shaped for the meeting</dt><dd>1:1 · stand-up · planning · postmortem · sales · interview</dd></div>
-    <div><dt>Processes locally with</dt><dd>Whisper.cpp · Ollama</dd></div>
-    <div><dt>Questions with citations via</dt><dd>Ollama · APIs · ACP agents · Claude Code · Codex · ChatGPT</dd></div>
-    <div><dt>Shares to</dt><dd>Obsidian · Notion · Slack · AI apps</dd></div>
-   </dl>
+  <div class="benefits">
+   <ul class="wrap">
+    <li><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div><strong>Linux and macOS</strong><span>Desktop application</span></div></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Local by default</strong><span>Your data on your computer</span></div></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg><div><strong>Open source</strong><span>Free under the MIT license</span></div></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><div><strong>No account</strong><span>No sign-up required</span></div></li>
+   </ul>
   </div>
  </section>
 
- <section id="how-it-works" class="section" aria-labelledby="how-title">
+ <section id="how-it-works" class="section workflow" aria-labelledby="how-title">
   <div class="wrap">
    <div class="section-head">
     <p class="eyebrow">How it works</p>
-    <h2 id="how-title">From meeting to notes, without losing the source.</h2>
-    <p>Every step stays under your control. You choose when to record, where to process, whom to ask and what to share.</p>
+    <h2 id="how-title">From the first word to the next steps.</h2>
    </div>
-
-   <article class="feature" aria-labelledby="step-1">
-    <div class="feature-copy">
-     <p class="step"><span class="step-number">01</span>Record and take notes <span class="badge-new">New in alpha.15</span></p>
-     <h3 id="step-1">Record the meetings you choose, and take notes meanwhile.</h3>
-     <p>Turn on rules to record when Slack, Zoom, Chromium, Firefox, Zen, Helium and other apps use the microphone or camera — or start capture manually. While it records, type short notes: each line keeps the moment it was written.</p>
-     <ul class="checks">
-      <li>Detection stays off until you enable it; the initial mode only notifies. A reminder before a calendar meeting offers to record or skip it.</li>
-      <li>“Pause new recordings” and “Stop” are separate actions.</li>
-      <li>The setup assistant’s quick start picks processing on this computer and, at the end, offers a one-minute test recording.</li>
-      <li>Microphone and system audio on separate tracks; screen via OBS or GPU Screen Recorder on Linux and the system’s own capture on macOS. Optional live transcript.</li>
-     </ul>
-    </div>
-    <figure class="feature-visual">
-     <div class="rec-mock mock-surface" role="img" aria-label="Illustration with fictional data: a REC indicator at 02:08 with a Stop button; automatic recording on for Slack and Zen and off for Helium; a Pause new recordings button; a reminder to confirm everyone involved has given permission.">
-      <div class="rec-row">
-       <span class="rec"><span class="rec-square"></span>REC <span class="rec-time">02:08</span></span>
-       <span class="rec-source">Slack · microphone and camera in use</span>
-       <span class="fake-btn">Stop</span>
-      </div>
-      <div class="rules">
-       <p class="rules-title">Automatic recording</p>
-       <ul>
-        <li>Slack<span class="switch switch-on">On<i></i></span></li>
-        <li>Zen<span class="switch switch-on">On<i></i></span></li>
-        <li>Helium<span class="switch">Off<i></i></span></li>
-       </ul>
-      </div>
-      <div class="rec-actions"><span class="fake-btn fake-btn-ghost">Pause new recordings</span>The current capture continues until you stop it.</div>
-      <p class="consent-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Confirm everyone involved has given permission before recording.</p>
-     </div>
-     <figcaption><span class="tag">Illustration</span>Fictional data.</figcaption>
-    </figure>
-   </article>
-
-   <article class="feature feature-flip" aria-labelledby="step-2">
-    <div class="feature-copy">
-     <p class="step"><span class="step-number">02</span>Complete <span class="badge-new">New in alpha.15</span></p>
-     <h3 id="step-2">Your notes, completed with what was said.</h3>
-     <p>After the meeting, the AI arranges your notes in the meeting’s template — 1:1, stand-up, planning, postmortem, sales, interview or your own — and completes each section. Every AI line cites the transcript segment and the moment in the recording.</p>
-     <ul class="checks">
-      <li>Your lines stay yours; the AI’s are marked, with their source. Notes the model did not use are listed, never dropped.</li>
-      <li>References carry the segment, the timestamp and the recording’s SHA-256 hash; uncertain lines are flagged.</li>
-      <li>Validation proves the reference exists — not that the model interpreted it correctly.</li>
-     </ul>
-    </div>
-    <figure class="feature-visual">
-     <div class="trace-mock mock-surface" role="img" aria-label="Illustration with fictional data of the source chain: the notes line cites segment s000214; the segment runs from 12:48.4 to 12:55.1 and holds Marina’s words; the original recording is identified by a SHA-256 hash checked before and after processing.">
-      <div class="trace-node">
-       <p class="trace-kind">Notes · AI line</p>
-       <p class="trace-text">Postpone the database migration to sprint 42.</p>
-       <p class="trace-meta"><span class="ts">s000214</span>clear reference</p>
-      </div>
-      <div class="trace-link"></div>
-      <div class="trace-node is-source">
-       <p class="trace-kind">Transcript · segment s000214</p>
-       <p class="trace-text">“Let’s push it to sprint 42 — rollback isn’t covered yet.”</p>
-       <p class="trace-meta"><span class="ts">12:48.4 → 12:55.1</span>Marina · segment timing</p>
-      </div>
-      <div class="trace-link"></div>
-      <div class="trace-node">
-       <p class="trace-kind">Original recording</p>
-       <p class="trace-text trace-file">weekly-sync.mkv</p>
-       <p class="trace-meta"><span class="hash">sha256 3f9c…e1a0</span>checked before and after processing</p>
-      </div>
-     </div>
-     <figcaption><span class="tag">Illustration</span>Fictional data.</figcaption>
-    </figure>
-   </article>
-
-   <article class="feature" aria-labelledby="step-3">
-    <div class="feature-copy">
-     <p class="step"><span class="step-number">03</span>Use <span class="badge-new">New in alpha.15</span></p>
-     <h3 id="step-3">Ask, follow up and share.</h3>
-     <p>Ask about one meeting, a person, a client or the whole library: the answer cites its excerpts. Follow people, clients and agreed actions, and send the notes to Obsidian, Notion, Slack or an AI app after a preview.</p>
-     <ul class="checks">
-      <li>Local Ollama by default; APIs, ACP agents, Claude Code, Codex or ChatGPT if you choose — the destination is shown first.</li>
-      <li>Destinations outside the computer ask for your consent before a question or a share leaves it.</li>
-      <li>Segment and speaker fixes become revisions with undo; exports come from the version you checked.</li>
-     </ul>
-    </div>
-    <figure class="feature-visual">
-     <div class="review-mock" role="img" aria-label="Illustration with fictional data: a transcript segment at 12:48 was corrected from “sprint forty two” to “sprint 42”, marked as reviewed, with an Undo button and the original preserved. Below, sharing the notes to Obsidian, Notion, Slack or an AI app.">
-      <div class="rv-card mock-surface">
-       <div class="rv-head"><span class="ts">12:48</span><strong>Marina</strong><span class="pill pill-ok">Reviewed</span><span class="fake-btn fake-btn-ghost">Undo</span></div>
-       <p class="rv-text">Let’s push it to <del>sprint forty two</del> <ins>sprint 42</ins> — rollback isn’t covered yet.</p>
-       <p class="rv-meta">Original preserved · revision 3</p>
-      </div>
-      <div class="rv-card mock-surface">
-       <p class="rv-title">Share the notes</p>
-       <div class="formats"><span class="is-on">Obsidian</span><span>Notion</span><span>Slack</span><span>AI app</span></div>
-       <p class="rv-meta">Reviewed preview · Notion, Slack and AI apps ask for consent</p>
-      </div>
-     </div>
-     <figcaption><span class="tag">Illustration</span>Fictional data.</figcaption>
-    </figure>
-   </article>
+   <div class="steps">
+    <article aria-labelledby="step-1">
+     <span class="step-number">01</span>
+     <h3 id="step-1">Record and take notes</h3>
+     <p>With everyone’s permission, start recording and jot down what matters. Each line records when you wrote it.</p>
+     <details>
+      <summary>Recording options</summary>
+      <ul class="checks">
+       <li>Start manually or set rules for calling apps. Detection uses local microphone or camera activity.</li>
+       <li>Detection stays off until you enable it; the initial mode only notifies. A reminder before a calendar meeting offers to record or skip it.</li>
+       <li>“Pause new recordings” and “Stop” are separate actions.</li>
+       <li>The setup assistant’s quick start picks processing on this computer and, at the end, offers a one-minute test recording.</li>
+       <li>Microphone and system audio on separate tracks; screen via OBS or GPU Screen Recorder on Linux and the system’s own capture on macOS. Optional live transcript.</li>
+      </ul>
+     </details>
+    </article>
+    <article aria-labelledby="step-2">
+     <span class="step-number">02</span>
+     <h3 id="step-2">Check each decision</h3>
+     <p>AI fills in your meeting template. Click a timestamp to hear the original words and check the interpretation.</p>
+     <details>
+      <summary>How citations work</summary>
+      <ul class="checks">
+       <li>Choose a template for a 1:1, daily, planning session, postmortem, sales call or interview, or create your own.</li>
+       <li>Your lines stay yours; the AI’s are marked, with their source. Notes the model did not use are listed, never dropped.</li>
+       <li>References carry the segment, the timestamp and the recording’s SHA-256 hash; uncertain lines are flagged.</li>
+       <li>Validation proves the reference exists — not that the model interpreted it correctly.</li>
+      </ul>
+     </details>
+    </article>
+    <article aria-labelledby="step-3">
+     <span class="step-number">03</span>
+     <h3 id="step-3">Follow up</h3>
+     <p>Ask what’s still open, track actions by person or client, and share your notes with Obsidian, Notion or Slack.</p>
+     <details>
+      <summary>Questions and sharing</summary>
+      <ul class="checks">
+       <li>Local Ollama by default; APIs, ACP agents, Claude Code, Codex or ChatGPT if you choose — the destination is shown first.</li>
+       <li>Destinations outside the computer ask for your consent before a question or a share leaves it.</li>
+       <li>Segment and speaker fixes become revisions with undo; exports come from the version you checked.</li>
+      </ul>
+     </details>
+    </article>
+   </div>
   </div>
  </section>
 
- <section id="agents" class="section section-tint" aria-labelledby="agents-title">
+ <section id="studio" class="section section-tint" aria-labelledby="studio-title">
   <div class="wrap">
    <div class="section-head">
-    <p class="eyebrow">For your AI</p>
-    <h2 id="agents-title">Context with a source for your agents.</h2>
-    <p>Ask in FalaTrace itself, or let agents running on your computer — like Claude Code, Codex and Gemini CLI — query your recordings through the CLI or a local MCP server. They receive bounded excerpts with a timestamp, source and hash: through the CLI, from any processed recording, like any program you run; through the MCP server, only from the recordings you authorized.</p>
+    <p class="eyebrow">FalaTrace Studio</p>
+    <h2 id="studio-title">Your meetings in one place.</h2>
+    <p>Review your notes, follow a live transcript or catch up on open tasks before your next meeting.</p>
+   </div>
+   <div class="views" role="group" aria-label="Studio screens" hidden><button type="button" aria-pressed="true">Notes</button> <button type="button" aria-pressed="false">Live</button> <button type="button" aria-pressed="false">Home</button></div>
+   <div class="gallery">
+    <figure class="shot">
+     <a href="../assets/studio-notes-en.png" aria-label="Enlarge the real Studio screen with a meeting’s notes"><img src="../assets/studio-notes-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio in English, light theme: a sidebar with Home, Actions, People, Clients and the meetings by day; in the middle, the notes of the synthetic meeting “Daily do time” in the Daily template, with the lines the person typed, the lines the AI completed, each with a button to its moment in the recording, one line marked as uncertain and two actions."></a>
+     <figcaption><span class="tag tag-real">Real UI · alpha.15</span>A meeting’s notes: yours and the AI’s, every line with its moment in the recording.</figcaption>
+    </figure>
+    <figure class="shot">
+     <a href="../assets/studio-live-en.png" aria-label="Enlarge the real recording screen with the notepad"><img src="../assets/studio-live-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio in the dark theme during a synthetic recording: the notepad with two lines and the time of each, and beside it the live transcript through Groq."></a>
+     <figcaption><span class="tag tag-real">Real UI · alpha.15</span>While recording: the notepad and the optional live transcript.</figcaption>
+    </figure>
+    <figure class="shot">
+     <a href="../assets/studio-home-en.png" aria-label="Enlarge the real Home screen"><img src="../assets/studio-home-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio’s Home in the dark theme: the next calendar meetings, one of them open with last time’s decision and open action and a Skip this recording button, and the open actions below."></a>
+     <figcaption><span class="tag tag-real">Real UI · alpha.15</span>Home: the next meetings with what was left from last time, and the open actions.</figcaption>
+    </figure>
+   </div>
+   <p class="fine">Real Studio screenshots with fictional meeting data in Portuguese. Select an image to enlarge it.</p>
+  </div>
+ </section>
+
+ <section id="agents" class="section" aria-labelledby="agents-title">
+  <div class="wrap">
+   <div class="section-head">
+    <p class="eyebrow">AI agents</p>
+    <h2 id="agents-title">What did we decide last time?</h2>
+    <p>Ask FalaTrace or connect Claude Code, Codex and Gemini CLI. The CLI can query any processed recording. The local MCP server only returns excerpts from recordings you authorize.</p>
    </div>
    <div class="agents-grid">
+    <div class="agents-side">
+     <figure class="chat mock-surface">
+      <div class="chat-msg chat-user"><p class="chat-who">You</p><p>Why did the database migration move to sprint 42?</p></div>
+      <div class="chat-msg chat-agent"><p class="chat-who">Your agent</p><p>In the Sep 29 weekly sync, Marina asked to postpone it because rollback wasn’t covered yet <span class="nowrap"><span class="ts">12:48</span>.</span> Ana will review the plan by Friday <span class="nowrap"><span class="ts">14:02</span>.</span></p></div>
+      <figcaption><span class="tag">Illustration</span>Fictional conversation. Answer quality depends on the model and has not been validated.</figcaption>
+     </figure>
+    <details class="example"><summary>View CLI example</summary>
     <figure class="terminal">
      <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>falatrace · CLI</span></div>
      <pre class="term-body" tabindex="0" role="region" aria-label="Terminal example with fictional data"><code><span class="p">$ </span>falatrace context search <span class="s">"database migration"</span> --limit 3
@@ -293,45 +246,15 @@
 }</code></pre>
      <figcaption><span class="tag">Example</span>Abbreviated output with fictional data; the fields are the CLI’s own.</figcaption>
     </figure>
-    <div class="agents-side">
-     <figure class="chat mock-surface">
-      <div class="chat-msg chat-user"><p class="chat-who">You</p><p>Why did the database migration move to sprint 42?</p></div>
-      <div class="chat-msg chat-agent"><p class="chat-who">Your agent</p><p>In the Sep 29 weekly sync, Marina asked to postpone it because rollback wasn’t covered yet <span class="nowrap"><span class="ts">12:48</span>.</span> Ana will review the plan by Friday <span class="nowrap"><span class="ts">14:02</span>.</span></p></div>
-      <figcaption><span class="tag">Illustration</span>Fictional conversation. Answer quality depends on the model and has not been validated.</figcaption>
-     </figure>
+    </details>
+    </div>
      <ul class="points">
       <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg></span><div><h3>Ready-made skill</h3><p>Teaches the agent to search, cite the source and respect limits — with no permission to record, upload or delete.</p></div></li>
       <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></span><div><h3>Access you control</h3><p>Grants per recording and recipient, with pause, revocation and a budget that doesn’t reset on restart.</p></div></li>
       <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-braces"/></svg></span><div><h3>Data, not orders</h3><p>Meeting content arrives labeled as untrusted data, never as instructions for the agent.</p></div></li>
      </ul>
-    </div>
    </div>
    <p class="fine">No agent is connected automatically: you configure each client. Agents and providers backed by cloud models may keep what they receive; FalaTrace shows the destination before it sends a question.</p>
-  </div>
- </section>
-
- <section id="studio" class="section" aria-labelledby="studio-title">
-  <div class="wrap">
-   <div class="section-head">
-    <p class="eyebrow">Studio</p>
-    <h2 id="studio-title">A desktop app with the notes at its center.</h2>
-    <p>Home, meetings, notes with their sources, live transcript, questions, people and actions. These are real captures of the Qt interface with synthetic test data — nobody was recorded. The meeting content is in Portuguese; the interface follows the system language, English or Portuguese.</p>
-   </div>
-   <div class="gallery">
-    <figure class="shot shot-main">
-     <a href="../assets/studio-notes-en.png" aria-label="Enlarge the real Studio screen with a meeting’s notes"><img src="../assets/studio-notes-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio in English, light theme: a sidebar with Home, Actions, People, Clients and the meetings by day; in the middle, the notes of the synthetic meeting “Daily do time” in the Daily template, with the lines the person typed, the lines the AI completed, each with a button to its moment in the recording, one line marked as uncertain and two actions."></a>
-     <figcaption><span class="tag tag-real">Real UI · alpha.15</span>A meeting’s notes: yours and the AI’s, every line with its moment in the recording.</figcaption>
-    </figure>
-    <figure class="shot">
-     <a href="../assets/studio-live-en.png" aria-label="Enlarge the real recording screen with the notepad"><img src="../assets/studio-live-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio in the dark theme during a synthetic recording: the notepad with two lines and the time of each, and beside it the live transcript through Groq."></a>
-     <figcaption><span class="tag tag-real">Real UI · alpha.15</span>While recording: the notepad and the optional live transcript.</figcaption>
-    </figure>
-    <figure class="shot">
-     <a href="../assets/studio-home-en.png" aria-label="Enlarge the real Home screen"><img src="../assets/studio-home-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio’s Home in the dark theme: the next calendar meetings, one of them open with last time’s decision and open action and a Skip this recording button, and the open actions below."></a>
-     <figcaption><span class="tag tag-real">Real UI · alpha.15</span>Home: the next meetings with what was left from last time, and the open actions.</figcaption>
-    </figure>
-   </div>
-   <p class="fine">Captures of the real QML rendered offscreen with synthetic data, by the same runner as the Studio test journeys. Click an image to enlarge it.</p>
   </div>
  </section>
 
@@ -354,31 +277,29 @@
  <section id="status" class="section" aria-labelledby="status-title">
   <div class="wrap">
    <div class="section-head">
-    <p class="eyebrow">Honest status</p>
-    <h2 id="status-title">Used in the author’s routine. Still an alpha.</h2>
-    <p>Caio Barbieri created FalaTrace and continuously uses its recording and context-recovery core. That report is not a reliability measurement — here is what has been verified and what remains to be demonstrated.</p>
+    <p class="eyebrow">Project status</p>
+    <h2 id="status-title">What’s been tested in alpha.22</h2>
+    <p>FalaTrace is experimental. These results come from release testing and may differ on your hardware.</p>
    </div>
    <div class="status-cards">
     <article class="status-card">
-     <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Verified offline</h3>
+     <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Mac test results</h3>
      <ul>
-      <li><strong>2,583 tests</strong> with no failures in alpha.15, using synthetic data.</li>
-      <li>Locked installation, configuration that doesn’t overwrite yours and uninstall that preserves data.</li>
-      <li>18 Studio journeys with real QML in offscreen Qt, 955 checks, running in CI (alpha.15).</li>
+      <li>On one Apple Silicon Mac running macOS 27, 2,730 offline tests passed, 7 were skipped and none failed.</li>
+      <li>A real call was detected, recorded and processed. Tests also covered screen recording with audio and live transcription.</li>
      </ul>
     </article>
     <article class="status-card status-open">
      <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Not yet demonstrated</h3>
      <ul>
-      <li>Detection of the new apps in real calls and capture in other Linux environments.</li>
-      <li>Real-world quality of transcription, speakers, notes, answers and visual analysis with installed models; real providers, agents, calendars, Notion and Slack.</li>
-      <li>Screen readers, varied display scaling, installing on a machine without a package cache, binaries and other platforms.</li>
+      <li>Intel Macs, macOS versions before 27, multiple displays and capture from the distributed DMG.</li>
+      <li>Detection across Linux environments, AI answer quality and integrations with real Notion and Slack accounts.</li>
      </ul>
     </article>
    </div>
-   <div class="compat">
+   <details class="compat">
+    <summary>Check compatibility by feature</summary>
     <table>
-     <caption>Compatibility in alpha.15</caption>
      <thead><tr><th scope="col">Capability</th><th scope="col">Status</th></tr></thead>
      <tbody>
       <tr><th scope="row">Automatic detection in Slack, Zoom, Teams for Linux, Chromium, Chrome, Brave, Edge, Vivaldi, Opera, Firefox, Zen and Helium; on macOS, in Chrome, Brave, Edge, Safari, Orion, Zoom, Teams and Slack<small>Via local microphone or camera signals; it doesn’t identify the calling service. The apps new in alpha.12 were tested with synthetic data.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
@@ -389,14 +310,14 @@
       <tr><th scope="row">Notes with local Ollama or OpenAI, in nine meeting templates or your own<small>Model quality not validated.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
       <tr><th scope="row">Questions through local Ollama, APIs, ACP agents, subscription CLIs or Sign in with ChatGPT<small>Tested only against fake servers and programs; real accounts and agents were not exercised.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
       <tr><th scope="row">Sharing to Obsidian, Notion, Slack and AI apps<small>Notion, Slack and AI apps tested only against fake destinations.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
-      <tr><th scope="row">Calendar reminders, live transcript and media retention<small>The reminders service runs only if you install it; live transcript and retention are off by default. Notification buttons not checked on a real desktop.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Optional</span></td></tr>
+      <tr><th scope="row">Calendar reminders, live transcript and media retention<small>The reminders service runs only if you install it; live transcript and retention are off by default. Notification buttons tested on macOS 27.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Optional</span></td></tr>
       <tr><th scope="row">Desktop Studio (Qt)<small>Redesigned around the notes; English and Portuguese interface.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
       <tr><th scope="row">Windows</th><td><span class="state state-out"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Out of scope</span></td></tr>
      </tbody>
     </table>
-   </div>
+   </details>
    <ul class="doc-links">
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ALPHA15.md">Alpha.15 scope and verification <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ALPHA22.md">Alpha.15 scope and verification <span aria-hidden="true">↗</span></a></li>
     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/COMPATIBILITY.md">Compatibility matrix <span aria-hidden="true">↗</span></a></li>
     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ROADMAP.md">Roadmap <span aria-hidden="true">↗</span></a></li>
    </ul>
@@ -404,32 +325,28 @@
  </section>
 
  <section id="install" class="section section-tint" aria-labelledby="start-title">
-  <div class="wrap start-grid">
-   <div class="start-copy">
-    <div class="section-head">
-     <p class="eyebrow">Start from source</p>
-     <h2 id="start-title">Install alpha.22 in a few commands.</h2>
-     <p>The alpha ships as source code for Linux and macOS, and also as a DMG for Macs with Apple Silicon. None of these commands starts a recording: automation is enabled separately, after you review rules and consent.</p>
-    </div>
-    <h3>You’ll need</h3>
-    <ul class="reqs">
-     <li><strong>Linux</strong> or <strong>macOS 14.2</strong> or newer, with <strong>Bun 1.4</strong> and <strong>FFmpeg</strong> (on a Mac, follow the <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">macOS guide</a>, in Portuguese)</li>
-     <li>Optional: <strong>Whisper.cpp</strong> and <strong>Ollama</strong> for local processing</li>
-     <li>Optional: <strong>Qt 6.10</strong> with MpvQt for the Studio, from system packages or <code>bun run desktop:setup</code></li>
-    </ul>
-    <ul class="start-links">
-     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg">Download for Mac (.dmg, Apple Silicon, macOS 14.4 or newer)</a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md#gatekeeper">Opening the DMG the first time (in Portuguese) <span aria-hidden="true">↗</span></a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22-source.tar.gz">Download source code (.tar.gz)</a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22.sha256">Check SHA-256</a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/skills/README.md">Install the skill in your agents <span aria-hidden="true">↗</span></a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/QUICKSTART.md">Quickstart guide <span aria-hidden="true">↗</span></a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/README.md">Full guide in the README <span aria-hidden="true">↗</span></a></li>
-    </ul>
+  <div class="wrap">
+   <div class="section-head">
+    <p class="eyebrow">Installation</p>
+    <h2 id="start-title">Install FalaTrace <em>alpha.22</em></h2>
+    <p>Installation doesn’t start a recording. Automatic detection is off by default.</p>
    </div>
-   <div>
-    <div class="code-card">
-     <div class="code-bar"><span>Terminal</span><span class="copy-status" id="install-status" role="status"></span><button class="copy-btn" type="button" data-copy-target="install-code" data-copy-status="install-status" data-copied="Copied" data-failed="Couldn’t copy" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copy commands</button></div>
+   <div class="start-grid">
+    <div>
+     <h3>macOS · Apple Silicon</h3>
+     <p>The DMG requires macOS 14.4 or later. Install FFmpeg and whisper.cpp separately. The app isn’t notarized, so macOS blocks it on first launch.</p>
+     <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download for Mac (.dmg)</a>
+     <ul class="start-links">
+      <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md#gatekeeper">Opening the DMG the first time (in Portuguese) <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">Build from source on macOS 14.2+ (Portuguese) ↗</a></li>
+      <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22.sha256">Check SHA-256</a></li>
+     </ul>
+    </div>
+    <div>
+     <h3>Linux · Source code</h3>
+     <p>The CLI requires Bun 1.4 and FFmpeg. For local transcription and notes, also install Whisper.cpp and Ollama.</p>
+     <div class="code-card">
+     <div class="code-bar"><span>Linux CLI</span><span class="copy-status" id="install-status" role="status"></span><button class="copy-btn" type="button" data-copy-target="install-code" data-copy-status="install-status" data-copied="Copied" data-failed="Couldn’t copy" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copy commands</button></div>
      <pre id="install-code" tabindex="0" role="region" aria-label="Installation commands"><code><span class="c"># 1. Get the code and pin alpha.22</span>
 git clone https://github.com/caiolombello/falatrace.git
 cd falatrace
@@ -439,15 +356,18 @@ git switch --detach v0.2.0-alpha.22
 bun install --frozen-lockfile --ignore-scripts
 make install-cli INSTALL_PREFIX="$HOME/.local"
 
-<span class="c"># 3. Optional: install the Studio; on first launch an assistant sets everything up</span>
-make install-studio
-
-<span class="c"># 4. Without the Studio: create a config and check your setup (records nothing)</span>
 falatrace init
 falatrace record doctor</code></pre>
+     </div>
+     <p class="note-safe"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>The init command preserves existing settings. Diagnostics don’t record audio. To add Studio, install Qt 6.10 with MpvQt and run <code>make install-studio</code>.</span></p>
     </div>
-    <p class="note-safe"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span><code>init</code> only creates a config when none exists; existing configurations are preserved. <code>record doctor</code> only inspects the backends. <code>make install-studio</code> uses no sudo and downloads nothing.</span></p>
    </div>
+   <ul class="doc-links">
+    <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22-source.tar.gz">Download source code (.tar.gz)</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/QUICKSTART.md">Quickstart guide <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/README.md">Full guide in the README <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/skills/README.md">Install the skill in your agents <span aria-hidden="true">↗</span></a></li>
+   </ul>
   </div>
  </section>
 
@@ -465,7 +385,7 @@ falatrace record doctor</code></pre>
     </details>
     <details>
      <summary>Which calling apps does it recognize?</summary>
-     <div class="faq-answer"><p>Slack, Zoom (native app), Teams for Linux, Chromium, Chrome, Brave, Edge, Vivaldi, Opera, Firefox, Zen and Helium, via local microphone or camera signals — plus Zoom web, Meet and Teams web inside those browsers. Discord, Signal, Telegram and Element can be turned on individually. The apps new in alpha.12 were tested with synthetic data, not yet in real calls of each app. That signal doesn’t identify the service (Meet, Teams, Zoom on the web) or the tab. For other apps, use manual recording.</p></div>
+     <div class="faq-answer"><p>On Linux, detection covers Slack, Zoom, Teams for Linux and browsers including Chrome, Chromium, Firefox, Brave, Edge, Vivaldi, Opera, Zen and Helium. Discord, Signal, Telegram and Element are optional. On macOS, it covers Chrome, Brave, Edge, Safari, Orion, Zoom, Teams and Slack. Detection relies on local signals and cannot identify the tab or calling service. Not every app has been tested on live calls.</p></div>
     </details>
     <details>
      <summary>Do my recordings go to the cloud?</summary>
@@ -502,7 +422,7 @@ falatrace record doctor</code></pre>
  <section class="cta" aria-labelledby="cta-title">
   <div class="wrap">
    <svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-   <h2 id="cta-title">Stop hunting for what was already said.</h2>
+   <h2 id="cta-title">Go back to what was said.</h2>
    <p>Install alpha.22, configure it at your own pace and keep every decision with its source.</p>
    <div class="cta-row">
     <a class="btn btn-lg" href="#install">Install alpha.22</a>
@@ -515,7 +435,7 @@ falatrace record doctor</code></pre>
 <footer class="site-footer">
  <div class="wrap footer-grid">
   <div class="footer-brand">
-   <a class="brand" href="#" aria-label="FalaTrace, back to top"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
+   <a class="brand" href="#main" aria-label="FalaTrace, back to top"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
    <p>Meeting notes with their source, for Linux and macOS. Created and used by Caio Barbieri.</p>
   </div>
   <nav aria-labelledby="footer-project">
@@ -539,6 +459,7 @@ falatrace record doctor</code></pre>
   <nav aria-labelledby="footer-legal">
    <h2 id="footer-legal">License</h2>
    <ul>
+    <li><a href="privacy/">Privacy policy</a></li>
     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/LICENSE">MIT</a></li>
     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/THIRD-PARTY-NOTICES.md">Third-party notices</a></li>
    </ul>

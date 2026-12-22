@@ -25,6 +25,8 @@ worker.env
 # Only explicitly curated public design and synthetic UI assets are versioned.
 !docs/assets/*.png
 !docs/assets/*.jpg
+!docs/assets/sample-pt.mp3
+!docs/assets/sample-en.mp3
 __pycache__/
 
 # Raycast extension icon (generated from docs/assets/falatrace-avatar.svg).

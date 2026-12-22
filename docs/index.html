@@ -6,7 +6,7 @@
 <title>FalaTrace — notas de reunião que apontam para a gravação</title>
 <meta name="description" content="Anote durante a reunião; o FalaTrace completa as notas com o que foi dito e cada linha leva ao momento da gravação. Local por padrão, para Linux e macOS. Código aberto (MIT), alpha experimental.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4F1E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FAF8F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1716" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://caiolombello.github.io/falatrace/">
 <link rel="alternate" hreflang="pt-BR" href="https://caiolombello.github.io/falatrace/">
@@ -34,7 +34,6 @@
 
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
  <symbol id="mark" viewBox="0 0 64 64"><path d="M30 10H14V54H30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"/><circle cx="44" cy="32" r="6"/></symbol>
- <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7 5.5-5.7"/></symbol>
  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.8 18.2L18.2 5.8"/></symbol>
@@ -46,33 +45,29 @@
  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.6"/><path d="M10.6 12.4L19 4"/><path d="M15.5 7.5l2.2 2.2"/><path d="M13.3 9.7l1.7 1.7"/></symbol>
  <symbol id="i-braces" viewBox="0 0 24 24"><path d="M9 4H8a2 2 0 0 0-2 2v3.5L4.5 12 6 14.5V18a2 2 0 0 0 2 2h1"/><path d="M15 4h1a2 2 0 0 1 2 2v3.5l1.5 2.5-1.5 2.5V18a2 2 0 0 1-2 2h-1"/></symbol>
  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
- <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.2"/><path d="M12 17.2v.1"/></symbol>
- <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8v.1"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2m-1-11 2 2 4-5"/></symbol>
+ <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.5.4.9 1.1.9 2.2v3.2c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+ <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol>
 </svg>
-
-<div class="announce">
- <div class="wrap announce-inner">
-  <span class="announce-badge">Novo</span>
-  <p>Alpha.22: o FalaTrace chega ao macOS, com gravação de áudio e tela, detecção de chamadas e um DMG para Macs com Apple Silicon.</p>
-  <a href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22">Ver novidades <span aria-hidden="true">↗</span></a>
- </div>
-</div>
 
 <header class="site-header">
  <div class="wrap header-inner">
-  <a class="brand" href="#" aria-label="FalaTrace, início"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
-  <nav class="site-nav" aria-label="Seções">
+  <a class="brand" href="#main" aria-label="FalaTrace, início"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
+  <button class="menu" type="button" hidden aria-label="Menu" aria-controls="sections" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <nav class="site-nav" id="sections" aria-label="Seções">
    <a href="#como-funciona">Como funciona</a>
-   <a href="#agentes">Para IAs</a>
    <a href="#studio">Studio</a>
+   <a href="#agentes">Para IAs</a>
    <a href="#privacidade">Privacidade</a>
    <a href="#status">Status</a>
    <a href="#faq">FAQ</a>
   </nav>
   <div class="header-actions">
-   <nav class="lang" aria-label="Idioma"><a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a><a href="en/" lang="en" hreflang="en">English</a></nav>
-   <a class="header-link" href="https://github.com/caiolombello/falatrace">GitHub <span aria-hidden="true">↗</span></a>
-   <a class="btn btn-sm" href="#comecar">Instalar</a>
+   <nav class="lang" aria-label="Idioma"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><a href="./" aria-label="Português" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a><a href="en/" aria-label="English" lang="en" hreflang="en">EN</a></nav>
+   <a class="btn btn-sm" href="#comecar">Instalar <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
   </div>
  </div>
 </header>
@@ -80,193 +75,151 @@
 <main id="main" tabindex="-1">
  <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
-   <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Linux e macOS · código aberto · alpha experimental</p>
-   <h1 id="hero-title">Você anota o essencial.<br><em>A IA completa, com a fonte.</em></h1>
-   <p class="hero-lead">Durante a reunião, você digita notas curtas. Depois, o FalaTrace completa com o que foi dito, no formato certo para aquela reunião, e cada linha leva ao momento da gravação. Gravação, transcrição e notas rodam no seu computador por padrão.</p>
-   <div class="cta-row">
-    <a class="btn btn-lg" href="#comecar">Instalar a alpha.22 <span aria-hidden="true">↓</span></a>
-    <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace">Ver código no GitHub <span aria-hidden="true">↗</span></a>
-   </div>
-   <ul class="hero-facts">
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Gratuito e MIT</li>
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Sem conta nem serviço hospedado</li>
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Nada é gravado só por instalar</li>
-    <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Notas e perguntas locais por padrão</li>
-   </ul>
-  </div>
-
-  <div class="wrap">
-   <figure class="hero-visual">
-    <div class="studio-mock mock-surface" role="img" aria-label="Ilustração com dados fictícios, no estilo do Studio: biblioteca de gravações à esquerda, vídeo de uma chamada pausado em 12:48 ao centro e as notas da reunião à direita. A nota “Migração do banco fica para a sprint 42”, digitada pela pessoa e completada pela IA, está destacada e aponta para o trecho 12:48 da gravação.">
-     <div class="sm-titlebar">
-      <span class="sm-brand"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>FalaTrace Studio</span>
-      <span class="sm-status"><span class="sm-ring"></span>Captura parada</span>
-     </div>
-     <div class="sm-body">
-      <div class="sm-library">
-       <p class="sm-heading">Gravações <span>3</span></p>
-       <p class="sm-search">Buscar gravação…</p>
-       <ul>
-        <li class="is-active"><strong>Sincronização semanal</strong><span>29 set · 10:00</span><em>Neste computador · Processada</em></li>
-        <li><strong>Revisão de incidentes</strong><span>22 set · 15:30</span><em>Neste computador · Processada</em></li>
-        <li><strong>Planejamento do 4º trimestre</strong><span>15 set · 09:00</span><em>Neste computador · Processada</em></li>
-       </ul>
-      </div>
-      <div class="sm-player">
-       <p class="sm-title">Sincronização semanal</p>
-       <p class="sm-meta">29 set · 32 min · Neste computador</p>
-       <div class="sm-video">
-        <div class="sm-slide"><span class="sm-slide-title">Plano de migração</span><span class="sm-bar"></span><span class="sm-bar"></span><span class="sm-bar"></span></div>
-        <div class="sm-people"><span>MA</span><span>RF</span><span>AN</span></div>
-        <p class="sm-caption">Marina: Prefiro adiar para a sprint 42 — o rollback ainda não está coberto.</p>
-       </div>
-       <div class="sm-timeline"><span class="sm-track"><span class="sm-fill"></span><span class="sm-pin"></span></span><span class="sm-time">12:48 / 32:10</span></div>
-      </div>
-      <div class="sm-panel">
-       <div class="sm-tabs"><span class="is-active">Notas</span><span>Transcrição</span><span>Falantes</span><span>Agentes</span></div>
-       <p class="sm-note">Suas notas (✎) e as da IA · cada linha com a fonte</p>
-       <p class="sm-section">Decisões</p>
-       <ul class="sm-items">
-        <li class="is-active"><span>✎ Migração do banco fica para a sprint 42: o rollback ainda não está coberto.</span><span class="ts">12:48</span></li>
-        <li class="sm-hide-narrow"><span>O deploy de sexta fica atrás de uma feature flag.</span><span class="ts">18:31</span></li>
-       </ul>
-       <p class="sm-section">Ações</p>
-       <ul class="sm-items">
-        <li><span>Ana revisa o plano de rollback até sexta.</span><span class="ts">14:02</span></li>
-       </ul>
-       <p class="sm-flag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>1 linha incerta para revisar</p>
-      </div>
-     </div>
+   <div class="hero-copy">
+    <a class="release" href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22"><span>Alpha.22</span>Agora no macOS <span aria-hidden="true">↗</span></a>
+    <h1 id="hero-title">Notas de reunião <br>com a fonte <br><em>a um clique.<svg aria-hidden="true" viewBox="0 0 320 16" preserveAspectRatio="none"><path d="M3 13Q118 -3 313 7Q325 9 310 11Q151 4 7 16Z"/></svg></em></h1>
+    <p class="hero-lead">Grave e transcreva reuniões no seu computador. A IA completa suas notas e você pode ouvir o trecho original de cada uma.</p>
+    <div class="cta-row">
+     <a class="btn btn-lg" href="#comecar"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Instalar FalaTrace</a>
+     <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Ver no GitHub</a>
     </div>
-    <figcaption><span class="tag">Ilustração</span>Dados fictícios. Veja as <a href="#studio">telas reais do Studio</a> mais abaixo.</figcaption>
-   </figure>
+   </div>
+   <div class="demo">
+    <img src="assets/recorder.webp" alt="" width="1200" height="800" fetchpriority="high">
+    <!-- Synthetic demo generated locally with Piper. No meeting media. -->
+    <div class="player" role="group" aria-label="Exemplo com voz sintética">
+     <audio controls preload="none" src="assets/sample-pt.mp3"></audio>
+     <div class="transport" hidden>
+      <button class="play" type="button" aria-label="Ouvir exemplo" data-pause="Pausar">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      </button>
+      <div class="timeline">
+       <svg viewBox="0 0 420 40" preserveAspectRatio="none" aria-hidden="true">
+        <path id="wave" d="M2 18v4M7 18v4M12 5v30M17 1v38M22 3v34M27 1v38M32 1v38M37 2v36M42 2v36M47 4v32M52 2v36M57 1v38M62 1v38M67 11v18M72 2v36M77 9v22M82 3v34M87 8v24M92 1v38M97 7v26M102 3v34M107 7v26M112 9v22M117 14v12M122 18v4M127 18v4M132 18v4M137 18v4M142 18v4M147 18v4M152 18v4M157 14v12M162 1v38M167 1v38M172 1v38M177 1v38M182 2v36M187 1v38M192 3v34M197 15v10M202 2v36M207 1v38M212 8v24M217 5v30M222 8v24M227 8v24M232 10v20M237 14v12M242 13v14M247 17v6M252 18v4M257 18v4M262 18v4M267 18v4M272 18v4M277 18v4M282 18v4M287 15v10M292 12v16M297 2v36M302 1v38M307 3v34M312 5v30M317 2v36M322 5v30M327 16v8M332 5v30M337 2v36M342 7v26M347 1v38M352 9v22M357 2v36M362 1v38M367 7v26M372 8v24M377 11v18M382 14v12M387 14v12M392 18v4M397 18v4M402 18v4M407 18v4M412 18v4M417 18v4"/>
+        <use href="#wave"/>
+       </svg>
+       <input type="range" min="0" max="9.58" value="3.38" step="0.01" aria-label="Posição no áudio de exemplo">
+      </div>
+      <span class="time">00:03</span>
+     </div>
+     <div class="quote">
+      <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
+      <span data-time="0" hidden>“Vamos adiar a migração do banco para a próxima semana.”</span>
+      <span data-time="3.38">“A Ana vai revisar o plano até sexta.”</span>
+      <span data-time="6.32" hidden>“Depois da revisão, a gente marca uma nova data.”</span>
+     </div>
+     <p role="status" data-error="Áudio indisponível. Tente novamente."></p>
+    </div>
+    <details class="transcript">
+     <summary>Transcrição do exemplo · voz sintética</summary>
+     <p>Vamos adiar a migração do banco para a próxima semana. A Ana vai revisar o plano até sexta. Depois da revisão, a gente marca uma nova data.</p>
+    </details>
+   </div>
   </div>
-
-  <div class="works">
-   <dl class="wrap works-grid">
-    <div><dt>Notas no formato da reunião</dt><dd>1:1 · daily · planejamento · postmortem · vendas · entrevista</dd></div>
-    <div><dt>Processa localmente com</dt><dd>Whisper.cpp · Ollama</dd></div>
-    <div><dt>Perguntas com citações via</dt><dd>Ollama · APIs · agentes ACP · Claude Code · Codex · ChatGPT</dd></div>
-    <div><dt>Compartilha no</dt><dd>Obsidian · Notion · Slack · apps de IA</dd></div>
-   </dl>
+  <div class="benefits">
+   <ul class="wrap">
+    <li><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div><strong>Linux e macOS</strong><span>Aplicativo para desktop</span></div></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Local por padrão</strong><span>Seus dados no seu computador</span></div></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg><div><strong>Código aberto</strong><span>Gratuito com licença MIT</span></div></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><div><strong>Sem conta</strong><span>Instale e use sem cadastro</span></div></li>
+   </ul>
   </div>
  </section>
 
- <section id="como-funciona" class="section" aria-labelledby="how-title">
+ <section id="como-funciona" class="section workflow" aria-labelledby="how-title">
   <div class="wrap">
    <div class="section-head">
     <p class="eyebrow">Como funciona</p>
-    <h2 id="how-title">Da reunião às notas, sem perder a origem.</h2>
-    <p>Cada etapa fica sob seu controle. Você escolhe quando gravar, onde processar, a quem perguntar e o que compartilhar.</p>
+    <h2 id="how-title">Da primeira fala aos próximos passos.</h2>
    </div>
-
-   <article class="feature" aria-labelledby="step-1">
-    <div class="feature-copy">
-     <p class="step"><span class="step-number">01</span>Gravar e anotar <span class="badge-new">Novo na alpha.15</span></p>
-     <h3 id="step-1">Grave as reuniões que você escolher e anote enquanto isso.</h3>
-     <p>Ative regras para gravar quando Slack, Zoom, Chromium, Firefox, Zen, Helium e outros apps usarem microfone ou câmera — ou inicie a captura manualmente. Enquanto grava, digite notas curtas: cada linha guarda o momento em que foi escrita.</p>
-     <ul class="checks">
-      <li>A detecção fica desligada até você ativar; o modo inicial só notifica. Um lembrete antes da reunião da agenda oferece gravar ou pular.</li>
-      <li>“Pausar novas gravações” e “Parar” são ações separadas.</li>
-      <li>O início rápido do assistente escolhe o processamento neste computador e, no fim, oferece uma gravação de teste de um minuto.</li>
-      <li>Microfone e áudio do sistema em faixas separadas; tela via OBS ou GPU Screen Recorder no Linux e pela captura do próprio sistema no macOS. Transcrição ao vivo opcional.</li>
-     </ul>
-    </div>
-    <figure class="feature-visual">
-     <div class="rec-mock mock-surface" role="img" aria-label="Ilustração com dados fictícios: indicador REC com 02:08 de gravação e botão Parar; gravação automática ativa para Slack e Zen e desligada para Helium; botão Pausar novas gravações; aviso para confirmar a permissão das pessoas envolvidas.">
-      <div class="rec-row">
-       <span class="rec"><span class="rec-square"></span>REC <span class="rec-time">02:08</span></span>
-       <span class="rec-source">Slack · microfone e câmera em uso</span>
-       <span class="fake-btn">Parar</span>
-      </div>
-      <div class="rules">
-       <p class="rules-title">Gravação automática</p>
-       <ul>
-        <li>Slack<span class="switch switch-on">Ativa<i></i></span></li>
-        <li>Zen<span class="switch switch-on">Ativa<i></i></span></li>
-        <li>Helium<span class="switch">Desligada<i></i></span></li>
-       </ul>
-      </div>
-      <div class="rec-actions"><span class="fake-btn fake-btn-ghost">Pausar novas gravações</span>A captura atual continua até você parar.</div>
-      <p class="consent-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Confirme a permissão das pessoas envolvidas antes de gravar.</p>
-     </div>
-     <figcaption><span class="tag">Ilustração</span>Dados fictícios.</figcaption>
-    </figure>
-   </article>
-
-   <article class="feature feature-flip" aria-labelledby="step-2">
-    <div class="feature-copy">
-     <p class="step"><span class="step-number">02</span>Completar <span class="badge-new">Novo na alpha.15</span></p>
-     <h3 id="step-2">Suas notas, completadas com o que foi dito.</h3>
-     <p>Depois da reunião, a IA organiza suas notas no modelo da reunião — 1:1, daily, planejamento, postmortem, vendas, entrevista ou um seu — e completa cada seção. Cada linha da IA cita o trecho da transcrição e o momento da gravação.</p>
-     <ul class="checks">
-      <li>Suas linhas continuam suas; as da IA aparecem marcadas, com a fonte. Notas que o modelo não usou ficam listadas, nunca descartadas.</li>
-      <li>Referência ao segmento, ao horário e ao hash SHA-256 da gravação; linhas incertas aparecem sinalizadas.</li>
-      <li>A validação garante que a referência existe — não que o modelo tenha interpretado certo.</li>
-     </ul>
-    </div>
-    <figure class="feature-visual">
-     <div class="trace-mock mock-surface" role="img" aria-label="Ilustração com dados fictícios da cadeia de origem: a linha das notas cita o segmento s000214; o segmento vai de 12:48,4 a 12:55,1 e traz a fala da Marina; a gravação original é identificada por um hash SHA-256 conferido antes e depois do processamento.">
-      <div class="trace-node">
-       <p class="trace-kind">Notas · linha da IA</p>
-       <p class="trace-text">Adiar a migração do banco para a sprint 42.</p>
-       <p class="trace-meta"><span class="ts">s000214</span>referência clara</p>
-      </div>
-      <div class="trace-link"></div>
-      <div class="trace-node is-source">
-       <p class="trace-kind">Transcrição · segmento s000214</p>
-       <p class="trace-text">“Prefiro adiar para a sprint 42 — o rollback ainda não está coberto.”</p>
-       <p class="trace-meta"><span class="ts">12:48.4 → 12:55.1</span>Marina · horário do segmento</p>
-      </div>
-      <div class="trace-link"></div>
-      <div class="trace-node">
-       <p class="trace-kind">Gravação original</p>
-       <p class="trace-text trace-file">sincronizacao-semanal.mkv</p>
-       <p class="trace-meta"><span class="hash">sha256 3f9c…e1a0</span>conferido antes e depois do processamento</p>
-      </div>
-     </div>
-     <figcaption><span class="tag">Ilustração</span>Dados fictícios.</figcaption>
-    </figure>
-   </article>
-
-   <article class="feature" aria-labelledby="step-3">
-    <div class="feature-copy">
-     <p class="step"><span class="step-number">03</span>Usar <span class="badge-new">Novo na alpha.15</span></p>
-     <h3 id="step-3">Pergunte, acompanhe e compartilhe.</h3>
-     <p>Pergunte sobre uma reunião, uma pessoa, um cliente ou a biblioteca inteira: a resposta cita os trechos. Acompanhe pessoas, clientes e ações combinadas, e envie as notas ao Obsidian, ao Notion, ao Slack ou a um app de IA depois de uma prévia.</p>
-     <ul class="checks">
-      <li>Ollama local por padrão; APIs, agentes ACP, Claude Code, Codex ou ChatGPT se você escolher — o destino aparece antes.</li>
-      <li>Destinos fora do computador pedem seu consentimento antes que uma pergunta ou um envio saia dele.</li>
-      <li>Correções de trechos e falantes viram revisões com desfazer; a exportação sai da versão que você conferiu.</li>
-     </ul>
-    </div>
-    <figure class="feature-visual">
-     <div class="review-mock" role="img" aria-label="Ilustração com dados fictícios: um trecho da transcrição em 12:48 foi corrigido de “sprint quarenta e dois” para “sprint 42”, marcado como revisado, com botão Desfazer e original preservado. Abaixo, o envio das notas com os destinos Obsidian, Notion, Slack e app de IA.">
-      <div class="rv-card mock-surface">
-       <div class="rv-head"><span class="ts">12:48</span><strong>Marina</strong><span class="pill pill-ok">Revisado</span><span class="fake-btn fake-btn-ghost">Desfazer</span></div>
-       <p class="rv-text">Prefiro adiar para a <del>sprint quarenta e dois</del> <ins>sprint 42</ins> — o rollback ainda não está coberto.</p>
-       <p class="rv-meta">Original preservado · revisão 3</p>
-      </div>
-      <div class="rv-card mock-surface">
-       <p class="rv-title">Compartilhar as notas</p>
-       <div class="formats"><span class="is-on">Obsidian</span><span>Notion</span><span>Slack</span><span>App de IA</span></div>
-       <p class="rv-meta">Prévia conferida · Notion, Slack e apps de IA pedem consentimento</p>
-      </div>
-     </div>
-     <figcaption><span class="tag">Ilustração</span>Dados fictícios.</figcaption>
-    </figure>
-   </article>
+   <div class="steps">
+    <article aria-labelledby="step-1">
+     <span class="step-number">01</span>
+     <h3 id="step-1">Grave e anote</h3>
+     <p>Com a permissão dos participantes, inicie a gravação e anote o que importa. Cada linha guarda o horário em que você escreveu.</p>
+     <details>
+      <summary>Opções de captura</summary>
+      <ul class="checks">
+       <li>Inicie manualmente ou configure regras para os apps de chamada. A detecção usa sinais locais do microfone ou da câmera.</li>
+       <li>A detecção fica desligada até você ativar; o modo inicial só notifica. Um lembrete antes da reunião da agenda oferece gravar ou pular.</li>
+       <li>“Pausar novas gravações” e “Parar” são ações separadas.</li>
+       <li>O início rápido do assistente escolhe o processamento neste computador e, no fim, oferece uma gravação de teste de um minuto.</li>
+       <li>Microfone e áudio do sistema em faixas separadas; tela via OBS ou GPU Screen Recorder no Linux e pela captura do próprio sistema no macOS. Transcrição ao vivo opcional.</li>
+      </ul>
+     </details>
+    </article>
+    <article aria-labelledby="step-2">
+     <span class="step-number">02</span>
+     <h3 id="step-2">Confira cada decisão</h3>
+     <p>A IA organiza as notas no formato da reunião. Clique no horário para ouvir a fala original e conferir o que a IA entendeu.</p>
+     <details>
+      <summary>Como funcionam as fontes</summary>
+      <ul class="checks">
+       <li>Escolha um modelo como 1:1, daily, planejamento, postmortem, vendas ou entrevista, ou crie o seu.</li>
+       <li>Suas linhas continuam suas; as da IA aparecem marcadas, com a fonte. Notas que o modelo não usou ficam listadas, nunca descartadas.</li>
+       <li>Referência ao segmento, ao horário e ao hash SHA-256 da gravação; linhas incertas aparecem sinalizadas.</li>
+       <li>A validação garante que a referência existe — não que o modelo tenha interpretado certo.</li>
+      </ul>
+     </details>
+    </article>
+    <article aria-labelledby="step-3">
+     <span class="step-number">03</span>
+     <h3 id="step-3">Retome os combinados</h3>
+     <p>Pergunte o que ficou pendente, acompanhe as ações por pessoa ou cliente e envie as notas para Obsidian, Notion ou Slack.</p>
+     <details>
+      <summary>Perguntas e compartilhamento</summary>
+      <ul class="checks">
+       <li>Ollama local por padrão; APIs, agentes ACP, Claude Code, Codex ou ChatGPT se você escolher — o destino aparece antes.</li>
+       <li>Destinos fora do computador pedem seu consentimento antes que uma pergunta ou um envio saia dele.</li>
+       <li>Correções de trechos e falantes viram revisões com desfazer; a exportação sai da versão que você conferiu.</li>
+      </ul>
+     </details>
+    </article>
+   </div>
   </div>
  </section>
 
- <section id="agentes" class="section section-tint" aria-labelledby="agents-title">
+ <section id="studio" class="section section-tint" aria-labelledby="studio-title">
   <div class="wrap">
    <div class="section-head">
-    <p class="eyebrow">Para suas IAs</p>
-    <h2 id="agents-title">Contexto com fonte para os seus agentes.</h2>
-    <p>Pergunte no próprio FalaTrace, ou deixe agentes que rodam no seu computador — como Claude Code, Codex e Gemini CLI — consultarem suas gravações pela CLI ou por um servidor MCP local. Eles recebem trechos limitados, com horário, origem e hash: pela CLI, de qualquer gravação processada, como qualquer programa que você roda; pelo servidor MCP, só das gravações que você autorizou.</p>
+    <p class="eyebrow">FalaTrace Studio</p>
+    <h2 id="studio-title">Suas reuniões em um só lugar.</h2>
+    <p>Reveja as notas, acompanhe a transcrição ao vivo ou consulte as pendências antes da próxima reunião.</p>
+   </div>
+   <div class="views" role="group" aria-label="Telas do Studio" hidden><button type="button" aria-pressed="true">Notas</button> <button type="button" aria-pressed="false">Ao vivo</button> <button type="button" aria-pressed="false">Início</button></div>
+   <div class="gallery">
+    <figure class="shot">
+     <a href="assets/studio-notes.png" aria-label="Ampliar a tela real do Studio com as notas de uma reunião"><img src="assets/studio-notes.png" width="1320" height="820" loading="lazy" decoding="async" alt="Studio em português, tema claro: barra lateral com Início, Ações, Pessoas, Clientes e as reuniões por dia; ao centro, as notas da reunião sintética “Daily do time” no modelo Daily, com as linhas digitadas pela pessoa, as linhas completadas pela IA, cada uma com um botão para o momento da gravação, uma linha marcada como incerta e duas ações."></a>
+     <figcaption><span class="tag tag-real">UI real · alpha.15</span>Notas da reunião: as suas e as da IA, cada linha com o momento da gravação.</figcaption>
+    </figure>
+    <figure class="shot">
+     <a href="assets/studio-live.png" aria-label="Ampliar a tela real de gravação com o bloco de notas"><img src="assets/studio-live.png" width="1320" height="820" loading="lazy" decoding="async" alt="Studio no tema escuro durante uma gravação sintética: o bloco de notas com duas linhas e o horário de cada uma, e ao lado a transcrição ao vivo pela Groq."></a>
+     <figcaption><span class="tag tag-real">UI real · alpha.15</span>Durante a gravação: bloco de notas e transcrição ao vivo opcional.</figcaption>
+    </figure>
+    <figure class="shot">
+     <a href="assets/studio-home.png" aria-label="Ampliar a tela real do Início"><img src="assets/studio-home.png" width="1320" height="820" loading="lazy" decoding="async" alt="Início do Studio no tema escuro: as próximas reuniões da agenda, uma delas aberta com a decisão e a ação em aberto da última vez e o botão Pular esta gravação, e abaixo as ações em aberto."></a>
+     <figcaption><span class="tag tag-real">UI real · alpha.15</span>Início: próximas reuniões com o que ficou da última vez, e ações em aberto.</figcaption>
+    </figure>
+   </div>
+   <p class="fine">Capturas reais do Studio com dados fictícios. Selecione a imagem para ampliar.</p>
+  </div>
+ </section>
+
+ <section id="agentes" class="section" aria-labelledby="agents-title">
+  <div class="wrap">
+   <div class="section-head">
+    <p class="eyebrow">Para IAs</p>
+    <h2 id="agents-title">O que ficou decidido na última reunião?</h2>
+    <p>Use o FalaTrace ou conecte Claude Code, Codex e Gemini CLI. A CLI pode consultar qualquer gravação processada. O servidor MCP local só entrega trechos das gravações que você autorizar.</p>
    </div>
    <div class="agents-grid">
+    <div class="agents-side">
+     <figure class="chat mock-surface">
+      <div class="chat-msg chat-user"><p class="chat-who">Você</p><p>Por que a migração do banco ficou para a sprint 42?</p></div>
+      <div class="chat-msg chat-agent"><p class="chat-who">Seu agente</p><p>Na sincronização semanal de 29/09, a Marina pediu para adiar porque o rollback ainda não estava coberto <span class="nowrap"><span class="ts">12:48</span>.</span> A Ana ficou de revisar o plano até sexta <span class="nowrap"><span class="ts">14:02</span>.</span></p></div>
+      <figcaption><span class="tag">Ilustração</span>Conversa fictícia. A qualidade das respostas depende do modelo e não foi validada.</figcaption>
+     </figure>
+    <details class="example"><summary>Ver exemplo da CLI</summary>
     <figure class="terminal">
      <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>falatrace · CLI</span></div>
      <pre class="term-body" tabindex="0" role="region" aria-label="Exemplo de terminal com dados fictícios"><code><span class="p">$ </span>falatrace context search <span class="s">"migração do banco"</span> --limit 3
@@ -293,45 +246,15 @@
 }</code></pre>
      <figcaption><span class="tag">Exemplo</span>Saída abreviada com dados fictícios; os campos são os da CLI.</figcaption>
     </figure>
-    <div class="agents-side">
-     <figure class="chat mock-surface">
-      <div class="chat-msg chat-user"><p class="chat-who">Você</p><p>Por que a migração do banco ficou para a sprint 42?</p></div>
-      <div class="chat-msg chat-agent"><p class="chat-who">Seu agente</p><p>Na sincronização semanal de 29/09, a Marina pediu para adiar porque o rollback ainda não estava coberto <span class="nowrap"><span class="ts">12:48</span>.</span> A Ana ficou de revisar o plano até sexta <span class="nowrap"><span class="ts">14:02</span>.</span></p></div>
-      <figcaption><span class="tag">Ilustração</span>Conversa fictícia. A qualidade das respostas depende do modelo e não foi validada.</figcaption>
-     </figure>
+    </details>
+    </div>
      <ul class="points">
       <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg></span><div><h3>Skill pronta</h3><p>Ensina o agente a buscar, citar a origem e respeitar limites — sem permissão para gravar, enviar ou apagar.</p></div></li>
       <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></span><div><h3>Acesso que você controla</h3><p>Autorização por gravação e destinatário, com pausa, revogação e um saldo que não renova ao reiniciar.</p></div></li>
       <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-braces"/></svg></span><div><h3>Dados, não ordens</h3><p>O conteúdo das reuniões chega marcado como dado não confiável, nunca como instrução para o agente.</p></div></li>
      </ul>
-    </div>
    </div>
    <p class="fine">Nenhum agente é conectado automaticamente: você configura cada cliente. Agentes e provedores com modelo na nuvem podem guardar o que receberem; o FalaTrace mostra o destino antes de enviar uma pergunta.</p>
-  </div>
- </section>
-
- <section id="studio" class="section" aria-labelledby="studio-title">
-  <div class="wrap">
-   <div class="section-head">
-    <p class="eyebrow">Studio</p>
-    <h2 id="studio-title">Um app desktop com as notas no centro.</h2>
-    <p>Início, reuniões, notas com a fonte, transcrição ao vivo, perguntas, pessoas e ações. Estas são capturas reais da interface Qt, com dados sintéticos de teste — nenhuma pessoa foi gravada.</p>
-   </div>
-   <div class="gallery">
-    <figure class="shot shot-main">
-     <a href="assets/studio-notes.png" aria-label="Ampliar a tela real do Studio com as notas de uma reunião"><img src="assets/studio-notes.png" width="1320" height="820" loading="lazy" decoding="async" alt="Studio em português, tema claro: barra lateral com Início, Ações, Pessoas, Clientes e as reuniões por dia; ao centro, as notas da reunião sintética “Daily do time” no modelo Daily, com as linhas digitadas pela pessoa, as linhas completadas pela IA, cada uma com um botão para o momento da gravação, uma linha marcada como incerta e duas ações."></a>
-     <figcaption><span class="tag tag-real">UI real · alpha.15</span>Notas da reunião: as suas e as da IA, cada linha com o momento da gravação.</figcaption>
-    </figure>
-    <figure class="shot">
-     <a href="assets/studio-live.png" aria-label="Ampliar a tela real de gravação com o bloco de notas"><img src="assets/studio-live.png" width="1320" height="820" loading="lazy" decoding="async" alt="Studio no tema escuro durante uma gravação sintética: o bloco de notas com duas linhas e o horário de cada uma, e ao lado a transcrição ao vivo pela Groq."></a>
-     <figcaption><span class="tag tag-real">UI real · alpha.15</span>Durante a gravação: bloco de notas e transcrição ao vivo opcional.</figcaption>
-    </figure>
-    <figure class="shot">
-     <a href="assets/studio-home.png" aria-label="Ampliar a tela real do Início"><img src="assets/studio-home.png" width="1320" height="820" loading="lazy" decoding="async" alt="Início do Studio no tema escuro: as próximas reuniões da agenda, uma delas aberta com a decisão e a ação em aberto da última vez e o botão Pular esta gravação, e abaixo as ações em aberto."></a>
-     <figcaption><span class="tag tag-real">UI real · alpha.15</span>Início: próximas reuniões com o que ficou da última vez, e ações em aberto.</figcaption>
-    </figure>
-   </div>
-   <p class="fine">Capturas do QML real renderizado fora da tela com dados sintéticos, pelo mesmo executor das jornadas de teste do Studio. Clique em uma imagem para ampliar.</p>
   </div>
  </section>
 
@@ -354,31 +277,29 @@
  <section id="status" class="section" aria-labelledby="status-title">
   <div class="wrap">
    <div class="section-head">
-    <p class="eyebrow">Status honesto</p>
-    <h2 id="status-title">Usado na rotina do autor. Ainda uma alpha.</h2>
-    <p>Caio Barbieri criou o FalaTrace e usa continuamente o núcleo de gravação e recuperação de contexto. Esse relato não é uma medição de confiabilidade — veja o que já foi verificado e o que ainda falta demonstrar.</p>
+    <p class="eyebrow">Status do projeto</p>
+    <h2 id="status-title">O que já foi testado na alpha.22</h2>
+    <p>O FalaTrace é experimental. Os resultados abaixo vêm dos testes da versão e podem variar no seu equipamento.</p>
    </div>
    <div class="status-cards">
     <article class="status-card">
-     <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Verificado offline</h3>
+     <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Resultados no Mac</h3>
      <ul>
-      <li><strong>2.583 testes</strong> sem falhas na alpha.15, com dados sintéticos.</li>
-      <li>Instalação com lockfile, configuração que não sobrescreve a sua e desinstalação que preserva dados.</li>
-      <li>18 jornadas do Studio com QML real em Qt offscreen, 955 verificações, rodando no CI (alpha.15).</li>
+      <li>Em um Mac com Apple Silicon e macOS 27, 2.730 testes offline passaram, 7 foram pulados e nenhum falhou.</li>
+      <li>Uma chamada real foi detectada, gravada e processada. Os testes também cobriram captura de tela com áudio e transcrição ao vivo.</li>
      </ul>
     </article>
     <article class="status-card status-open">
      <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Ainda não demonstrado</h3>
      <ul>
-      <li>Detecção dos apps novos em chamadas reais e captura em outros ambientes Linux.</li>
-      <li>Qualidade real de transcrição, falantes, notas, respostas e análise visual com modelos instalados; provedores, agentes, agendas, Notion e Slack reais.</li>
-      <li>Leitores de tela, escalas de tela variadas, instalação em máquina sem cache de pacotes, binários e outras plataformas.</li>
+      <li>Macs Intel, versões anteriores ao macOS 27, múltiplos monitores e captura pelo app do DMG distribuído.</li>
+      <li>Detecção em todos os ambientes Linux, qualidade das respostas de IA e integrações com contas reais do Notion e Slack.</li>
      </ul>
     </article>
    </div>
-   <div class="compat">
+   <details class="compat">
+    <summary>Ver compatibilidade por recurso</summary>
     <table>
-     <caption>Compatibilidade na alpha.15</caption>
      <thead><tr><th scope="col">Recurso</th><th scope="col">Situação</th></tr></thead>
      <tbody>
       <tr><th scope="row">Detecção automática no Slack, Zoom, Teams for Linux, Chromium, Chrome, Brave, Edge, Vivaldi, Opera, Firefox, Zen e Helium; no macOS, em Chrome, Brave, Edge, Safari, Orion, Zoom, Teams e Slack<small>Por sinais locais de microfone ou câmera; não identifica o serviço da chamada. Os apps novos da alpha.12 foram testados com dados sintéticos.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
@@ -389,14 +310,14 @@
       <tr><th scope="row">Notas com Ollama local ou OpenAI, em nove modelos de reunião ou nos seus<small>Qualidade dos modelos não validada.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
       <tr><th scope="row">Perguntas com Ollama local, APIs, agentes ACP, CLIs de assinatura ou login com o ChatGPT<small>Testadas só com servidores e programas falsos; contas e agentes reais não foram exercitados.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
       <tr><th scope="row">Compartilhar no Obsidian, Notion, Slack e apps de IA<small>Notion, Slack e apps de IA testados só com destinos falsos.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
-      <tr><th scope="row">Lembretes da agenda, transcrição ao vivo e retenção de mídia<small>O serviço de lembretes só roda se você instalar; transcrição ao vivo e retenção vêm desligadas. Botões de notificação não conferidos num desktop real.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Opcional</span></td></tr>
+      <tr><th scope="row">Lembretes da agenda, transcrição ao vivo e retenção de mídia<small>O serviço de lembretes só roda se você instalar; transcrição ao vivo e retenção vêm desligadas. Botões de notificação testados no macOS 27.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Opcional</span></td></tr>
       <tr><th scope="row">Studio desktop (Qt)<small>Redesenhado em torno das notas; interface em português e inglês.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
       <tr><th scope="row">Windows</th><td><span class="state state-out"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Fora do escopo</span></td></tr>
      </tbody>
     </table>
-   </div>
+   </details>
    <ul class="doc-links">
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ALPHA15.md">Escopo e verificação da alpha.15 <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ALPHA22.md">Escopo e verificação da alpha.22 <span aria-hidden="true">↗</span></a></li>
     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/COMPATIBILITY.md">Matriz de compatibilidade <span aria-hidden="true">↗</span></a></li>
     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ROADMAP.md">Roadmap <span aria-hidden="true">↗</span></a></li>
    </ul>
@@ -404,32 +325,28 @@
  </section>
 
  <section id="comecar" class="section section-tint" aria-labelledby="start-title">
-  <div class="wrap start-grid">
-   <div class="start-copy">
-    <div class="section-head">
-     <p class="eyebrow">Comece pelo código</p>
-     <h2 id="start-title">Instale a alpha.22 em poucos comandos.</h2>
-     <p>A alpha é distribuída como código-fonte para Linux e macOS, e também como DMG para Mac com Apple Silicon. Nenhum destes comandos inicia uma gravação: a automação é ativada à parte, depois que você revisar regras e consentimento.</p>
-    </div>
-    <h3>Você vai precisar de</h3>
-    <ul class="reqs">
-     <li><strong>Linux</strong> ou <strong>macOS 14.2</strong> ou mais novo, com <strong>Bun 1.4</strong> e <strong>FFmpeg</strong> (no Mac, siga o <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">guia do macOS</a>)</li>
-     <li>Opcional: <strong>Whisper.cpp</strong> e <strong>Ollama</strong> para processar localmente</li>
-     <li>Opcional: <strong>Qt 6.10</strong> com MpvQt para o Studio, pelos pacotes do sistema ou <code>bun run desktop:setup</code></li>
-    </ul>
-    <ul class="start-links">
-     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg">Baixar para Mac (.dmg, Apple Silicon, macOS 14.4 ou mais novo)</a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md#gatekeeper">Como abrir o DMG na primeira vez <span aria-hidden="true">↗</span></a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22-source.tar.gz">Baixar código-fonte (.tar.gz)</a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22.sha256">Conferir SHA-256</a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/skills/README.md">Instalar a skill nos seus agentes <span aria-hidden="true">↗</span></a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/QUICKSTART.pt-BR.md">Guia de início rápido <span aria-hidden="true">↗</span></a></li>
-     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/README.md">Guia completo no README <span aria-hidden="true">↗</span></a></li>
-    </ul>
+  <div class="wrap">
+   <div class="section-head">
+    <p class="eyebrow">Instalação</p>
+    <h2 id="start-title">Instale o FalaTrace <em>alpha.22</em></h2>
+    <p>A instalação não inicia gravações. A detecção automática vem desligada.</p>
    </div>
-   <div>
-    <div class="code-card">
-     <div class="code-bar"><span>Terminal</span><span class="copy-status" id="install-status" role="status"></span><button class="copy-btn" type="button" data-copy-target="install-code" data-copy-status="install-status" data-copied="Copiado" data-failed="Não foi possível copiar" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copiar comandos</button></div>
+   <div class="start-grid">
+    <div>
+     <h3>macOS · Apple Silicon</h3>
+     <p>O DMG exige macOS 14.4 ou superior. Instale também o FFmpeg e o whisper.cpp. O app ainda não tem notarização da Apple e o macOS bloqueia a primeira abertura.</p>
+     <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Baixar para Mac (.dmg)</a>
+     <ul class="start-links">
+      <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md#gatekeeper">Como abrir o DMG na primeira vez <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">Instalar pelo código no macOS 14.2+ ↗</a></li>
+      <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22.sha256">Conferir SHA-256</a></li>
+     </ul>
+    </div>
+    <div>
+     <h3>Linux · Código-fonte</h3>
+     <p>Para instalar a CLI, use Bun 1.4 e FFmpeg. Para transcrever e gerar notas localmente, instale também Whisper.cpp e Ollama.</p>
+     <div class="code-card">
+     <div class="code-bar"><span>Linux CLI</span><span class="copy-status" id="install-status" role="status"></span><button class="copy-btn" type="button" data-copy-target="install-code" data-copy-status="install-status" data-copied="Copiado" data-failed="Não foi possível copiar" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copiar comandos</button></div>
      <pre id="install-code" tabindex="0" role="region" aria-label="Comandos de instalação"><code><span class="c"># 1. Baixe o código e fixe a versão alpha.22</span>
 git clone https://github.com/caiolombello/falatrace.git
 cd falatrace
@@ -439,15 +356,18 @@ git switch --detach v0.2.0-alpha.22
 bun install --frozen-lockfile --ignore-scripts
 make install-cli INSTALL_PREFIX="$HOME/.local"
 
-<span class="c"># 3. Opcional: instale o Studio; na primeira abertura, um assistente configura tudo</span>
-make install-studio
-
-<span class="c"># 4. Sem o Studio: crie a configuração e confira o ambiente (não grava nada)</span>
 falatrace init
 falatrace record doctor</code></pre>
+     </div>
+     <p class="note-safe"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>O comando init preserva configurações existentes. O diagnóstico não grava áudio. Para adicionar o Studio, instale Qt 6.10 com MpvQt e execute <code>make install-studio</code>.</span></p>
     </div>
-    <p class="note-safe"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span><code>init</code> só cria a configuração se ela não existir; configurações existentes são preservadas. <code>record doctor</code> apenas inspeciona os backends. <code>make install-studio</code> não usa sudo nem baixa nada.</span></p>
    </div>
+   <ul class="doc-links">
+    <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22-source.tar.gz">Baixar código-fonte (.tar.gz)</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/QUICKSTART.pt-BR.md">Guia de início rápido <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/README.md">Guia completo no README <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/skills/README.md">Instalar a skill nos seus agentes <span aria-hidden="true">↗</span></a></li>
+   </ul>
   </div>
  </section>
 
@@ -465,7 +385,7 @@ falatrace record doctor</code></pre>
     </details>
     <details>
      <summary>Quais apps de chamada ele reconhece?</summary>
-     <div class="faq-answer"><p>Slack, Zoom (app nativo), Teams for Linux, Chromium, Chrome, Brave, Edge, Vivaldi, Opera, Firefox, Zen e Helium, por sinais locais de uso de microfone ou câmera — o Zoom web, o Meet e o Teams web nesses navegadores também. Discord, Signal, Telegram e Element podem ser ativados individualmente. Os apps novos da alpha.12 foram testados com dados sintéticos, ainda não em chamadas reais de cada app. Esse sinal não identifica o serviço (Meet, Teams, Zoom na web) nem a aba. Para outros apps, use a gravação manual.</p></div>
+     <div class="faq-answer"><p>Linux detecta Slack, Zoom, Teams for Linux e navegadores como Chrome, Chromium, Firefox, Brave, Edge, Vivaldi, Opera, Zen e Helium. Discord, Signal, Telegram e Element são opcionais. No macOS, a lista inclui Chrome, Brave, Edge, Safari, Orion, Zoom, Teams e Slack. A detecção depende de sinais locais, sem identificar a aba ou o serviço da chamada. Nem todos os apps foram testados em chamadas reais.</p></div>
     </details>
     <details>
      <summary>Minhas gravações vão para a nuvem?</summary>
@@ -502,7 +422,7 @@ falatrace record doctor</code></pre>
  <section class="cta" aria-labelledby="cta-title">
   <div class="wrap">
    <svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-   <h2 id="cta-title">Pare de procurar o que já foi dito.</h2>
+   <h2 id="cta-title">Volte ao que foi dito.</h2>
    <p>Instale a alpha.22, configure no seu ritmo e tenha cada decisão com a fonte.</p>
    <div class="cta-row">
     <a class="btn btn-lg" href="#comecar">Instalar a alpha.22</a>
@@ -515,7 +435,7 @@ falatrace record doctor</code></pre>
 <footer class="site-footer">
  <div class="wrap footer-grid">
   <div class="footer-brand">
-   <a class="brand" href="#" aria-label="FalaTrace, voltar ao início"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
+   <a class="brand" href="#main" aria-label="FalaTrace, voltar ao início"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
    <p>Notas de reunião com a fonte, para Linux e macOS. Criado e usado por Caio Barbieri.</p>
   </div>
   <nav aria-labelledby="footer-project">
@@ -539,6 +459,7 @@ falatrace record doctor</code></pre>
   <nav aria-labelledby="footer-legal">
    <h2 id="footer-legal">Licença</h2>
    <ul>
+    <li><a href="privacidade/">Política de privacidade</a></li>
     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/LICENSE">MIT</a></li>
     <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/THIRD-PARTY-NOTICES.md">Avisos de terceiros</a></li>
    </ul>
