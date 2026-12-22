@@ -110,19 +110,21 @@
     const status = document.getElementById(button.dataset.copyStatus);
     if (!source || !status) continue;
     // Comment lines are dropped: zsh does not accept pasted "#" lines by default.
-    const commands = source.textContent
+    const link = source instanceof HTMLLinkElement;
+    const content = link ? source.href : source.textContent
       .split("\n")
       .filter((line) => line.trim() && !line.trim().startsWith("#"))
-      .join("\n");
+      .join("\n") + "\n";
     let timer;
     button.hidden = false;
     button.addEventListener("click", async () => {
       clearTimeout(timer);
       try {
-        await navigator.clipboard.writeText(`${commands}\n`);
+        await navigator.clipboard.writeText(content);
         status.textContent = button.dataset.copied;
       } catch {
-        status.textContent = button.dataset.failed;
+        status.textContent = link ? `${button.dataset.failed} — ${content}` : button.dataset.failed;
+        if (link) return;
       }
       timer = setTimeout(() => { status.textContent = ""; }, 3000);
     });

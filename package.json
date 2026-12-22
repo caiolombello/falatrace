@@ -33,11 +33,11 @@
   "overrides": {
     "ws": "^8.20.1"
   },
-  "description": "Authorized Linux recordings and bounded AI context with traceable evidence.",
+  "description": "Local meeting recording, transcription and notes linked to audio for Linux and macOS.",
   "license": "MIT",
   "private": true,
   "author": "Caio Barbieri",
-  "homepage": "https://caiolombello.github.io/falatrace/",
+  "homepage": "https://falatrace.com/",
   "repository": {
     "type": "git",
     "url": "https://github.com/caiolombello/falatrace.git"

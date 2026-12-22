@@ -5,6 +5,8 @@
 
 # FalaTrace
 
+[falatrace.com (Português)](https://falatrace.com/) · [English](https://falatrace.com/en/)
+
 Meeting notes for Linux and macOS that point back to the recording. You type short notes during the meeting. After it, the AI completes them with what was said, and every line it adds cites the moment of the recording it came from. Recording, transcription and notes run on your computer by default. FalaTrace is an experimental source alpha (0.2.0-alpha.22); see [evidence and limits](docs/EVIDENCE-AND-LIMITS.md).
 
 ![FalaTrace Studio with a synthetic meeting: the sidebar with Home, Actions, People, Clients and the meetings by day; the meeting's notes in the middle, with your lines, the lines the AI completed and a citation to the moment of each](docs/assets/studio-notes-en.png)
@@ -75,7 +77,7 @@ Details: [notes and templates](docs/NOTES-AND-TEMPLATES.md), [assistant](docs/AS
 | History and plans | [CHANGELOG.md](CHANGELOG.md) · [roadmap](docs/ROADMAP.md) |
 | Building and testing | [DEVELOPMENT.md](docs/DEVELOPMENT.md) · [security](SECURITY.md) |
 
-The landing page is in [Portuguese](https://caiolombello.github.io/falatrace/) and [English](https://caiolombello.github.io/falatrace/en/). The Studio follows the system language (Portuguese or English).
+The Studio follows the system language (Portuguese or English).
 
 ## Development
 

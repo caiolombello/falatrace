@@ -1,0 +1,18 @@
+# FalaTrace
+
+> Open-source meeting recorder for Linux and macOS. FalaTrace transcribes meetings and links AI notes to the source audio. It is an experimental alpha. Recording requires consent. Processing is local by default with separately installed models. External providers and sharing are optional.
+
+## Product
+
+- [Português](https://falatrace.com/): gravação, transcrição, notas com IA e demonstração com voz sintética.
+- [English](https://falatrace.com/en/): features, sample audio, compatibility and limitations.
+- [Installation](https://falatrace.com/en/#install): Linux source and Apple Silicon DMG requirements.
+- [Release history](https://github.com/caiolombello/falatrace/releases): published versions, checksums and downloads.
+- [Source and technical documentation](https://github.com/caiolombello/falatrace): MIT license, setup and local agent integration.
+
+## Privacy and limitations
+
+- [Privacy and storage](https://github.com/caiolombello/falatrace/blob/main/docs/PRIVACY.md): data flows, local storage and external services.
+- [Evidence and limits](https://github.com/caiolombello/falatrace/blob/main/docs/EVIDENCE-AND-LIMITS.md): what a citation establishes and what needs human review.
+- [Agenda do Google](https://falatrace.com/privacidade/): política de privacidade da integração.
+- [Google Calendar](https://falatrace.com/en/privacy/): integration privacy policy.

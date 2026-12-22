@@ -51,7 +51,7 @@ describe("OpenAI-compatible presets", () => {
     const sent = seen[0] as SeenRequest;
     expect(sent.url).toBe("https://openrouter.ai/api/v1/chat/completions");
     expect(sent.headers.get("authorization")).toBe(`Bearer ${KEY}`);
-    expect(sent.headers.get("http-referer")).toBe("https://caiolombello.github.io/falatrace/");
+    expect(sent.headers.get("http-referer")).toBe("https://falatrace.com/");
     expect(sent.headers.get("x-openrouter-title")).toBe("FalaTrace");
     expect(sent.headers.get("openai-organization")).toBeNull();
     expect(sent.headers.get("openai-project")).toBeNull();

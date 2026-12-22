@@ -401,3 +401,8 @@ summary:hover { text-decoration: underline; text-underline-offset: 4px; }
   .timeline svg, .timeline::after { display: none; }
   .views button[aria-pressed="true"] { border-color: Highlight; }
 }
+
+.share-link { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 0; background: none; border: 0; color: var(--source); font-weight: 600; }
+.share-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.share-link .icon { width: 16px; height: 16px; }
+#share-status { overflow-wrap: anywhere; }

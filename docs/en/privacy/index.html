@@ -3,17 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy — FalaTrace</title>
-<meta name="description" content="How FalaTrace uses your Google account data when you connect Google Calendar.">
+<title>Google Calendar integration privacy policy — FalaTrace</title>
+<meta name="description" content="Learn what FalaTrace reads from Google Calendar, where the data is stored, when it is shared and how to revoke access.">
+<meta name="robots" content="max-image-preview:large">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="https://caiolombello.github.io/falatrace/en/privacy/">
-<link rel="alternate" hreflang="pt-BR" href="https://caiolombello.github.io/falatrace/privacidade/">
-<link rel="alternate" hreflang="en" href="https://caiolombello.github.io/falatrace/en/privacy/">
-<link rel="alternate" hreflang="x-default" href="https://caiolombello.github.io/falatrace/privacidade/">
+<meta name="theme-color" content="#FAF8F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1716" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://falatrace.com/en/privacy/">
+<link rel="alternate" hreflang="pt-BR" href="https://falatrace.com/privacidade/">
+<link rel="alternate" hreflang="en" href="https://falatrace.com/en/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://falatrace.com/privacidade/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FalaTrace">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:url" content="https://falatrace.com/en/privacy/">
+<meta property="og:title" content="Google Calendar integration privacy policy — FalaTrace">
+<meta property="og:description" content="Learn what FalaTrace reads from Google Calendar, where the data is stored, when it is shared and how to revoke access.">
+<meta property="og:image" content="https://falatrace.com/assets/share-privacy-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FalaTrace privacy policy for the Google Calendar integration.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Calendar integration privacy policy — FalaTrace">
+<meta name="twitter:description" content="Learn what FalaTrace reads from Google Calendar, where the data is stored, when it is shared and how to revoke access.">
+<meta name="twitter:image" content="https://falatrace.com/assets/share-privacy-en.jpg">
+<meta name="twitter:image:alt" content="FalaTrace privacy policy for the Google Calendar integration.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://falatrace.com/#website",
+      "url": "https://falatrace.com/",
+      "name": "FalaTrace",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://falatrace.com/en/privacy/#webpage",
+      "url": "https://falatrace.com/en/privacy/",
+      "name": "Google Calendar integration privacy policy — FalaTrace",
+      "description": "Learn what FalaTrace reads from Google Calendar, where the data is stored, when it is shared and how to revoke access.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://falatrace.com/#website"
+      },
+      "image": "https://falatrace.com/assets/share-privacy-en.jpg"
+    }
+  ]
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../style.css">
 <style>
- .policy { max-width: 46rem; padding-block: 3rem 4rem; }
+ .policy { overflow-wrap: anywhere; max-width: 46rem; padding-block: 3rem 4rem; }
+ .policy code { white-space: normal; }
  .policy h1 { margin-bottom: .5rem; }
  .policy h2 { margin-top: 2.25rem; }
  .policy p, .policy li { line-height: 1.6; }
@@ -29,7 +79,7 @@
  <div class="wrap header-inner">
   <a class="brand" href="../" aria-label="FalaTrace, home"><span>FalaTrace</span></a>
   <div class="header-actions">
-   <nav class="lang" aria-label="Language"><a href="../../privacidade/" lang="pt-BR" hreflang="pt-BR">Português</a><a href="./" lang="en" hreflang="en" aria-current="page">English</a></nav>
+   <nav class="lang" aria-label="Language"><a href="../../privacidade/" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a><a href="./" lang="en" hreflang="en" aria-current="page" aria-label="English">EN</a></nav>
    <a class="header-link" href="https://github.com/caiolombello/falatrace">GitHub <span aria-hidden="true">↗</span></a>
   </div>
  </div>
@@ -38,9 +88,9 @@
 <main id="main" tabindex="-1">
  <article class="wrap policy">
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated October 24, 2026.</p>
+  <p class="updated">Last updated December 22, 2026.</p>
 
-  <p>FalaTrace is an open-source application that runs on your Linux computer. There is no FalaTrace server: recordings, transcripts, summaries and credentials stay in files on your computer, and the developer receives none of this data.</p>
+  <p>FalaTrace is an open-source application that runs on Linux and macOS. There is no FalaTrace server: recordings, transcripts, summaries and credentials stay in files on your computer, and the developer receives none of this data.</p>
   <p>This page explains what happens to your Google account data when you connect Google Calendar to FalaTrace. The connection is optional and stays off until you turn it on.</p>
 
   <h2>What FalaTrace reads from Google</h2>

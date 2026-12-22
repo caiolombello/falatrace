@@ -3,31 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FalaTrace — meeting notes that point back to the recording</title>
-<meta name="description" content="Take notes during the meeting; FalaTrace completes them with what was said, and every line leads to the moment in the recording. Local by default, for Linux and macOS. Open source (MIT), experimental alpha.">
+<title>FalaTrace — Meeting recorder, transcription and AI notes</title>
+<meta name="description" content="Record and transcribe meetings on Linux and macOS. FalaTrace creates AI notes linked to the original audio. Open source, with local processing by default.">
+<meta name="robots" content="max-image-preview:large">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAF8F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1716" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://caiolombello.github.io/falatrace/en/">
-<link rel="alternate" hreflang="pt-BR" href="https://caiolombello.github.io/falatrace/">
-<link rel="alternate" hreflang="en" href="https://caiolombello.github.io/falatrace/en/">
-<link rel="alternate" hreflang="x-default" href="https://caiolombello.github.io/falatrace/">
+<link id="canonical" rel="canonical" href="https://falatrace.com/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://falatrace.com/">
+<link rel="alternate" hreflang="en" href="https://falatrace.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://falatrace.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FalaTrace">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
-<meta property="og:url" content="https://caiolombello.github.io/falatrace/en/">
-<meta property="og:title" content="FalaTrace — meeting notes that point back to the recording">
-<meta property="og:description" content="Meeting notes on Linux and macOS: you take notes, the AI completes them with what was said, and every line leads to the moment in the recording. Open source, experimental alpha.">
-<meta property="og:image" content="https://caiolombello.github.io/falatrace/assets/falatrace-social-card.jpg">
+<meta property="og:url" content="https://falatrace.com/en/">
+<meta property="og:title" content="FalaTrace — Meeting recorder, transcription and AI notes">
+<meta property="og:description" content="Record and transcribe meetings on Linux and macOS. FalaTrace creates AI notes linked to the original audio. Open source, with local processing by default.">
+<meta property="og:image" content="https://falatrace.com/assets/share-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FalaTrace, experimental Linux and macOS alpha. Your recordings. A trace you can follow.">
+<meta property="og:image:alt" content="FalaTrace, meeting notes with the source one click away. Linux and macOS.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FalaTrace — Meeting recorder, transcription and AI notes">
+<meta name="twitter:description" content="Record and transcribe meetings on Linux and macOS. FalaTrace creates AI notes linked to the original audio. Open source, with local processing by default.">
+<meta name="twitter:image" content="https://falatrace.com/assets/share-en.jpg">
+<meta name="twitter:image:alt" content="FalaTrace, meeting notes with the source one click away. Linux and macOS.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://falatrace.com/#website",
+      "url": "https://falatrace.com/",
+      "name": "FalaTrace",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://falatrace.com/en/#webpage",
+      "url": "https://falatrace.com/en/",
+      "name": "FalaTrace — Meeting recorder, transcription and AI notes",
+      "description": "Record and transcribe meetings on Linux and macOS. FalaTrace creates AI notes linked to the original audio. Open source, with local processing by default.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://falatrace.com/#website"
+      },
+      "image": "https://falatrace.com/assets/share-en.jpg",
+      "mainEntity": {
+        "@id": "https://falatrace.com/#app"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "FalaTrace",
+      "description": "Record and transcribe meetings on Linux and macOS. FalaTrace creates AI notes linked to the original audio. Open source, with local processing by default.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": [
+        "Linux",
+        "macOS"
+      ],
+      "softwareVersion": "0.2.0-alpha.22",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://falatrace.com/",
+      "downloadUrl": "https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22",
+      "sameAs": "https://github.com/caiolombello/falatrace",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Caio Barbieri"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "@id": "https://falatrace.com/#app",
+      "image": "https://falatrace.com/assets/share-en.jpg",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../style.css">
 <script src="../site.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FalaTrace","description":"Meeting notes on Linux and macOS that point back to the recording: you take notes, the AI completes them with citations.","applicationCategory":"MultimediaApplication","operatingSystem":"Linux, macOS","softwareVersion":"0.2.0-alpha.22","license":"https://opensource.org/licenses/MIT","url":"https://caiolombello.github.io/falatrace/en/","downloadUrl":"https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22","sameAs":"https://github.com/caiolombello/falatrace","inLanguage":"en","author":{"@type":"Person","name":"Caio Barbieri"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -379,6 +447,10 @@ falatrace record doctor</code></pre>
     <p>Didn’t find your answer? <a href="https://github.com/caiolombello/falatrace/issues">Open an issue</a> — without pasting configuration or private data.</p>
    </div>
    <div class="faq-list">
+    <details id="what-is-falatrace">
+     <summary>What is FalaTrace?</summary>
+     <div class="faq-answer"><p>FalaTrace is an open-source desktop app for Linux and macOS that records meetings, transcribes audio and completes your notes with AI. Each generated line links to the original speech. Processing is local by default with Whisper.cpp and Ollama installed.</p></div>
+    </details>
     <details>
      <summary>Does FalaTrace start recording on its own after installation?</summary>
      <div class="faq-answer"><p>No. Installing and running <code>falatrace init</code> doesn’t start any capture. Automatic detection ships turned off; when enabled, its initial mode only notifies. Recording automatically requires an explicit configuration on your part.</p></div>
@@ -437,6 +509,8 @@ falatrace record doctor</code></pre>
   <div class="footer-brand">
    <a class="brand" href="#main" aria-label="FalaTrace, back to top"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
    <p>Meeting notes with their source, for Linux and macOS. Created and used by Caio Barbieri.</p>
+   <button class="share-link" type="button" hidden data-copy-target="canonical" data-copy-status="share-status" data-copied="Link copied" data-failed="Copy the link"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy website link</button>
+   <span id="share-status" role="status"></span>
   </div>
   <nav aria-labelledby="footer-project">
    <h2 id="footer-project">Project</h2>

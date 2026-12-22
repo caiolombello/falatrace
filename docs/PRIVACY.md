@@ -1,6 +1,6 @@
 # Privacy and data
 
-Where FalaTrace keeps your data, what leaves the computer and when, how media retention works, and what deleting a recording does and does not remove. FalaTrace has no account and no hosted service. For the Google Calendar sign-in, see the [privacy policy page](https://caiolombello.github.io/falatrace/en/privacy/).
+Where FalaTrace keeps your data, what leaves the computer and when, how media retention works, and what deleting a recording does and does not remove. FalaTrace has no account and no hosted service. For the Google Calendar sign-in, see the [privacy policy page](https://falatrace.com/en/privacy/).
 
 Record only with the permission of the people involved. Automatic call detection is opt-in and does not establish consent. Do not paste configuration, recordings or transcripts into public issues.
 

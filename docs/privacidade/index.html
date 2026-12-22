@@ -3,17 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacidade — FalaTrace</title>
-<meta name="description" content="Como o FalaTrace usa os dados da sua conta do Google quando você conecta a Agenda do Google.">
+<title>Privacidade da integração com a Agenda do Google — FalaTrace</title>
+<meta name="description" content="Saiba quais dados da Agenda do Google o FalaTrace lê, onde ficam armazenados, quando são compartilhados e como revogar o acesso.">
+<meta name="robots" content="max-image-preview:large">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="https://caiolombello.github.io/falatrace/privacidade/">
-<link rel="alternate" hreflang="pt-BR" href="https://caiolombello.github.io/falatrace/privacidade/">
-<link rel="alternate" hreflang="en" href="https://caiolombello.github.io/falatrace/en/privacy/">
-<link rel="alternate" hreflang="x-default" href="https://caiolombello.github.io/falatrace/privacidade/">
+<meta name="theme-color" content="#FAF8F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1716" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://falatrace.com/privacidade/">
+<link rel="alternate" hreflang="pt-BR" href="https://falatrace.com/privacidade/">
+<link rel="alternate" hreflang="en" href="https://falatrace.com/en/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://falatrace.com/privacidade/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FalaTrace">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://falatrace.com/privacidade/">
+<meta property="og:title" content="Privacidade da integração com a Agenda do Google — FalaTrace">
+<meta property="og:description" content="Saiba quais dados da Agenda do Google o FalaTrace lê, onde ficam armazenados, quando são compartilhados e como revogar o acesso.">
+<meta property="og:image" content="https://falatrace.com/assets/share-privacy-pt.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Política de privacidade do FalaTrace para a integração com a Agenda do Google.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacidade da integração com a Agenda do Google — FalaTrace">
+<meta name="twitter:description" content="Saiba quais dados da Agenda do Google o FalaTrace lê, onde ficam armazenados, quando são compartilhados e como revogar o acesso.">
+<meta name="twitter:image" content="https://falatrace.com/assets/share-privacy-pt.jpg">
+<meta name="twitter:image:alt" content="Política de privacidade do FalaTrace para a integração com a Agenda do Google.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://falatrace.com/#website",
+      "url": "https://falatrace.com/",
+      "name": "FalaTrace",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://falatrace.com/privacidade/#webpage",
+      "url": "https://falatrace.com/privacidade/",
+      "name": "Privacidade da integração com a Agenda do Google — FalaTrace",
+      "description": "Saiba quais dados da Agenda do Google o FalaTrace lê, onde ficam armazenados, quando são compartilhados e como revogar o acesso.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://falatrace.com/#website"
+      },
+      "image": "https://falatrace.com/assets/share-privacy-pt.jpg"
+    }
+  ]
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../style.css">
 <style>
- .policy { max-width: 46rem; padding-block: 3rem 4rem; }
+ .policy { overflow-wrap: anywhere; max-width: 46rem; padding-block: 3rem 4rem; }
+ .policy code { white-space: normal; }
  .policy h1 { margin-bottom: .5rem; }
  .policy h2 { margin-top: 2.25rem; }
  .policy p, .policy li { line-height: 1.6; }
@@ -29,7 +79,7 @@
  <div class="wrap header-inner">
   <a class="brand" href="../" aria-label="FalaTrace, início"><span>FalaTrace</span></a>
   <div class="header-actions">
-   <nav class="lang" aria-label="Idioma"><a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a><a href="../en/privacy/" lang="en" hreflang="en">English</a></nav>
+   <nav class="lang" aria-label="Idioma"><a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page" aria-label="Português">PT</a><a href="../en/privacy/" lang="en" hreflang="en" aria-label="English">EN</a></nav>
    <a class="header-link" href="https://github.com/caiolombello/falatrace">GitHub <span aria-hidden="true">↗</span></a>
   </div>
  </div>
@@ -38,9 +88,9 @@
 <main id="main" tabindex="-1">
  <article class="wrap policy">
   <h1>Política de privacidade</h1>
-  <p class="updated">Atualizada em 24 de outubro de 2026.</p>
+  <p class="updated">Atualizada em 22 de dezembro de 2026.</p>
 
-  <p>O FalaTrace é um aplicativo de código aberto que roda no seu computador Linux. Não existe servidor do FalaTrace: gravações, transcrições, resumos e credenciais ficam nos arquivos do seu computador, e o desenvolvedor não recebe nenhum desses dados.</p>
+  <p>O FalaTrace é um aplicativo de código aberto que roda no seu computador com Linux ou macOS. Não existe servidor do FalaTrace: gravações, transcrições, resumos e credenciais ficam nos arquivos do seu computador, e o desenvolvedor não recebe nenhum desses dados.</p>
   <p>Esta página explica o que acontece com os dados da sua conta do Google quando você conecta a Agenda do Google ao FalaTrace. A conexão é opcional e fica desligada até você ativá-la.</p>
 
   <h2>O que o FalaTrace lê no Google</h2>

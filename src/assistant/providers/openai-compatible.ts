@@ -41,7 +41,7 @@ export const API_PRESETS: Record<OpenAiCompatiblePreset, ApiPresetProfile> = {
     baseURL: "https://openrouter.ai/api/v1",
     keyName: "OPENROUTER_API_KEY",
     defaultModel: "deepseek/deepseek-v4.1-flash-1017",
-    headers: { "HTTP-Referer": "https://caiolombello.github.io/falatrace/", "X-OpenRouter-Title": "FalaTrace" },
+    headers: { "HTTP-Referer": "https://falatrace.com/", "X-OpenRouter-Title": "FalaTrace" },
     tokenParam: "max_tokens",
     streamUsage: true
   },
