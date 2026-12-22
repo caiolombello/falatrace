@@ -44,3 +44,15 @@ for (const [pt, en] of pairs) {
     });
   }
 }
+
+test("both home pages link the versioned Linux packages and retain the actual Mac release", async () => {
+  for (const prefix of ["", "en/"]) {
+    const html = await file(prefix + "index.html").text();
+    const downloads = "https://github.com/caiolombello/falatrace/releases/download/";
+    for (const suffix of ["-ubuntu26.04-amd64.deb", "-fc45.x86_64.rpm", ".sha256", "-source.tar.gz"]) {
+      expect(html).toContain(`href="${downloads}v${version}/falatrace-${version}${suffix}"`);
+    }
+    expect(html).toContain(`href="${downloads}v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg"`);
+    expect(html).toContain(`/blob/v${version}/docs/LINUX.md`);
+  }
+});

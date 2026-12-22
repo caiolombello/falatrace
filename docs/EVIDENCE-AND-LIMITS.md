@@ -4,7 +4,7 @@ What FalaTrace's references prove, what the tests cover, and what is still unver
 
 ## Status
 
-FalaTrace 0.2.0-alpha.15 is an experimental source alpha for Linux. General native capture, desktop compatibility, model quality and redistributed binaries remain unqualified. The offline suite and the Studio journeys use synthetic data, stubbed providers and a synthetic HOME; they do not exercise a real call, a real model or the native Studio binary. The author uses the recording and context core every day; that is a report of real use, not a reliability measurement.
+FalaTrace is experimental. See [Linux package verification](ALPHA23.md) and [macOS verification](ALPHA22.md). Broad native capture, desktop compatibility and model quality remain unqualified. The offline suite and the Studio journeys use synthetic data, stubbed providers and a synthetic HOME; they do not exercise a real call, a real model or the native Studio binary. The author uses the recording and context core every day; that is a report of real use, not a reliability measurement.
 
 ## Citations prove where, not whether
 
@@ -63,5 +63,5 @@ These are covered by unit tests, production-bridge tests and CLI contract tests 
 
 - Automatic detection of each app in real calls, and capture across Linux desktops, backends and audio setups.
 - Real transcription, speaker, summary, note and visual quality with installed models.
-- Screen readers, varied display scaling, a cold install on a machine without a package cache, binary distribution and other platforms.
+- Screen readers, varied display scaling, installation on physical Linux desktops and other distributions. See [alpha.23](ALPHA23.md) for container tests.
 - A unified deletion that removes every derived file of a recording (see [privacy](PRIVACY.md#deleting-a-recording)).

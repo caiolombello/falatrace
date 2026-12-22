@@ -7,7 +7,7 @@
 
 [falatrace.com (Português)](https://falatrace.com/) · [English](https://falatrace.com/en/)
 
-Meeting notes for Linux and macOS that point back to the recording. You type short notes during the meeting. After it, the AI completes them with what was said, and every line it adds cites the moment of the recording it came from. Recording, transcription and notes run on your computer by default. FalaTrace is an experimental source alpha (0.2.0-alpha.22); see [evidence and limits](docs/EVIDENCE-AND-LIMITS.md).
+Meeting notes for Linux and macOS that point back to the recording. You type short notes during the meeting. After it, the AI completes them with what was said, and every line it adds cites the moment of the recording it came from. Recording, transcription and notes run on your computer by default. FalaTrace is an experimental alpha (0.2.0-alpha.23); see [evidence and limits](docs/EVIDENCE-AND-LIMITS.md).
 
 ![FalaTrace Studio with a synthetic meeting: the sidebar with Home, Actions, People, Clients and the meetings by day; the meeting's notes in the middle, with your lines, the lines the AI completed and a citation to the moment of each](docs/assets/studio-notes-en.png)
 
@@ -15,13 +15,19 @@ Meeting notes for Linux and macOS that point back to the recording. You type sho
 
 ## Install
 
+**Linux x86-64** · [Ubuntu 26.04 (.deb)](https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.23/falatrace-0.2.0-alpha.23-ubuntu26.04-amd64.deb) · [Fedora 45 (.rpm)](https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.23/falatrace-0.2.0-alpha.23-fc45.x86_64.rpm) · [Signatures, migration, APT and DNF](docs/LINUX.md)
+
+Open the package in the system installer and launch FalaTrace Studio from the menu. The CLI is included. For local AI, install whisper.cpp and Ollama separately. [Mac download (alpha.22)](https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg)
+
+### From source
+
 You need Linux or macOS 14.2 or newer, Bun 1.4, FFmpeg and Git. Local processing also needs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and [Ollama](https://ollama.com), installed separately. On Ubuntu:
 
 ```sh
 git clone https://github.com/caiolombello/falatrace.git && cd falatrace
 bun install --frozen-lockfile --ignore-scripts
 make install-cli
-sudo apt install qt6-base-dev qt6-base-dev-tools qt6-declarative-dev libmpvqt-dev
+sudo apt install qt6-base-dev qt6-base-dev-tools qt6-declarative-dev libmpvqt-dev libmpv-dev
 make install-studio
 ```
 

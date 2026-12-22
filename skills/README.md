@@ -1,5 +1,7 @@
 # FalaTrace skill
 
+Release 0.2.0-alpha.23 includes the same skill for the packaged and source CLI.
+
 The installable folder is `falatrace/`, containing `SKILL.md`, relative references and synthetic evaluation scenarios. MIT, no provider keys or private recordings. It documents existing CLI commands and the Studio/programmatic visual flow; no invented visual CLI.
 
 From a reviewed checkout, install to your agent's supported skill directory. For a shared standard `~/.agents/skills` setup:

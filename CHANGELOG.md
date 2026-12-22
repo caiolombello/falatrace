@@ -1,3 +1,9 @@
+## 0.2.0-alpha.23 — Linux packages
+
+- **Install.** Ubuntu 26.04 and Fedora 45 x86-64 packages include Studio and the CLI, with signed downloads and optional APT/DNF channels.
+- **Site.** Localized search metadata, sharing cards and native downloads at falatrace.com.
+- **Checks.** Installation, test upgrade, Qt startup and removal in isolated environments, plus automatic capture with virtual audio on Fedora. See [limits](docs/ALPHA23.md).
+
 ## 0.2.0-alpha.22 — FalaTrace on macOS
 
 - **Recording and call detection on macOS.** A native helper records the microphone and the system audio (macOS 14.2 or newer), and the screen when you choose *Tela e áudio*, and detects calls in Chrome, Brave, Edge, Safari, Orion, Zoom, Teams and Slack. Linux behaviour is unchanged.

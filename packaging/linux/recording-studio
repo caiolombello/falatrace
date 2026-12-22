@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/lib/falatrace/recording-studio /usr/share/falatrace/qml /usr/bin/falatrace --packaged "$@"

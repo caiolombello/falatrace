@@ -1,0 +1,18 @@
+FalaTrace for Linux
+
+The separate system libraries Qt, MpvQt and mpv, and the external programs
+FFmpeg, whisper.cpp and Ollama are not bundled. No model weights are included.
+The CLI embeds Bun 1.4.5 including JavaScriptCore/WebKit and TinyCC. See
+Bun.txt for their terms and THIRD-PARTY-NOTICES.md for JavaScript dependencies.
+
+Source and replacement
+https://github.com/oven-sh/bun/tree/bun-v1.4.5
+https://github.com/oven-sh/WebKit and https://github.com/oven-sh/tinycc
+at the revisions in scripts/build/deps/{webkit,tinycc}.ts of that Bun tag.
+Follow Bun's build instructions with your modified libraries, then from
+https://github.com/caiolombello/falatrace at the matching release tag:
+  /path/to/bun install --frozen-lockfile --ignore-scripts
+  /path/to/bun build --compile src/cli/index.ts --outfile falatrace
+Use the resulting binary in place of /usr/bin/falatrace. You may also run
+/usr/lib/falatrace/recording-studio /usr/share/falatrace/qml /absolute/path/to/falatrace --packaged
+without replacing any system files.

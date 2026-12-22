@@ -1,4 +1,6 @@
-Current verification and limits: the [alpha.15 section](#notes-ask-and-a-redesigned-studio--alpha15) at the end and [ALPHA15.md](ALPHA15.md#verification). The historical matrix below describes earlier releases and is not the current feature inventory.
+For the packaged Linux Studio, see [alpha.23](ALPHA23.md).
+
+Earlier verification and limits: the [alpha.15 section](#notes-ask-and-a-redesigned-studio--alpha15) at the end and [ALPHA15.md](ALPHA15.md#verification). The historical matrix below describes earlier releases and is not the current feature inventory.
 
 This original matrix documents published alpha.1. The alpha.2 changes and exact validation are in ALPHA2-LOCAL-REVIEW.md and OPUS-REVIEW-RESOLUTION.md.
 

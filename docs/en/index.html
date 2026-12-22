@@ -68,10 +68,10 @@
         "Linux",
         "macOS"
       ],
-      "softwareVersion": "0.2.0-alpha.22",
+      "softwareVersion": "0.2.0-alpha.23",
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://falatrace.com/",
-      "downloadUrl": "https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22",
+      "downloadUrl": "https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.23",
       "sameAs": "https://github.com/caiolombello/falatrace",
       "inLanguage": [
         "pt-BR",
@@ -144,7 +144,7 @@
  <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
    <div class="hero-copy">
-    <a class="release" href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22"><span>Alpha.22</span>Now on macOS <span aria-hidden="true">↗</span></a>
+    <a class="release" href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.23"><span>Alpha.23</span>Linux installers <span aria-hidden="true">↗</span></a>
     <h1 id="hero-title">Meeting notes <br>with the source <br><em>one click away.<svg aria-hidden="true" viewBox="0 0 320 16" preserveAspectRatio="none"><path d="M3 13Q118 -3 313 7Q325 9 310 11Q151 4 7 16Z"/></svg></em></h1>
     <p class="hero-lead">Record and transcribe meetings on your computer. AI fills in your notes and links each line to the moment it was said.</p>
     <div class="cta-row">
@@ -346,15 +346,22 @@
   <div class="wrap">
    <div class="section-head">
     <p class="eyebrow">Project status</p>
-    <h2 id="status-title">What’s been tested in alpha.22</h2>
+    <h2 id="status-title">What’s been tested</h2>
     <p>FalaTrace is experimental. These results come from release testing and may differ on your hardware.</p>
    </div>
    <div class="status-cards">
     <article class="status-card">
-     <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Mac test results</h3>
+     <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Mac test results · alpha.22</h3>
      <ul>
       <li>On one Apple Silicon Mac running macOS 27, 2,730 offline tests passed, 7 were skipped and none failed.</li>
       <li>A real call was detected, recorded and processed. Tests also covered screen recording with audio and live transcription.</li>
+     </ul>
+    </article>
+    <article class="status-card">
+     <h3>Linux · alpha.23</h3>
+     <ul>
+      <li>Installation, test upgrade, Studio launch and removal in Ubuntu 26.04 and Fedora 45 containers.</li>
+      <li>Automatic recording on Fedora with a simulated call and virtual audio devices.</li>
      </ul>
     </article>
     <article class="status-card status-open">
@@ -385,9 +392,9 @@
     </table>
    </details>
    <ul class="doc-links">
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ALPHA22.md">Alpha.15 scope and verification <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/COMPATIBILITY.md">Compatibility matrix <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ROADMAP.md">Roadmap <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/docs/ALPHA23.md">Alpha.23 scope and verification <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/docs/COMPATIBILITY.md">Compatibility matrix <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/docs/ROADMAP.md">Roadmap <span aria-hidden="true">↗</span></a></li>
    </ul>
   </div>
  </section>
@@ -396,12 +403,24 @@
   <div class="wrap">
    <div class="section-head">
     <p class="eyebrow">Installation</p>
-    <h2 id="start-title">Install FalaTrace <em>alpha.22</em></h2>
+    <h2 id="start-title">Install FalaTrace</h2>
     <p>Installation doesn’t start a recording. Automatic detection is off by default.</p>
    </div>
    <div class="start-grid">
     <div>
-     <h3>macOS · Apple Silicon</h3>
+     <h3>Linux · x86-64 · alpha.23</h3>
+     <p>Open the package in your system installer. It includes Studio and the CLI. For local transcription and notes, also install whisper.cpp and Ollama.</p>
+     <div class="linux-downloads">
+      <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.23/falatrace-0.2.0-alpha.23-ubuntu26.04-amd64.deb"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Ubuntu 26.04 (.deb)</a>
+      <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.23/falatrace-0.2.0-alpha.23-fc45.x86_64.rpm"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Fedora 45 (.rpm)</a>
+     </div>
+     <ul class="start-links">
+      <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/docs/LINUX.md">Verify signatures and set up APT or DNF ↗</a></li>
+      <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.23/falatrace-0.2.0-alpha.23.sha256">Check SHA-256</a></li>
+     </ul>
+    </div>
+    <div>
+     <h3>macOS · Apple Silicon · alpha.22</h3>
      <p>The DMG requires macOS 14.4 or later. Install FFmpeg and whisper.cpp separately. The app isn’t notarized, so macOS blocks it on first launch.</p>
      <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download for Mac (.dmg)</a>
      <ul class="start-links">
@@ -410,15 +429,16 @@
       <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22.sha256">Check SHA-256</a></li>
      </ul>
     </div>
-    <div>
-     <h3>Linux · Source code</h3>
+   </div>
+   <details class="linux-source">
+    <summary>Other distributions · Build from source</summary>
      <p>The CLI requires Bun 1.4 and FFmpeg. For local transcription and notes, also install Whisper.cpp and Ollama.</p>
      <div class="code-card">
      <div class="code-bar"><span>Linux CLI</span><span class="copy-status" id="install-status" role="status"></span><button class="copy-btn" type="button" data-copy-target="install-code" data-copy-status="install-status" data-copied="Copied" data-failed="Couldn’t copy" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copy commands</button></div>
-     <pre id="install-code" tabindex="0" role="region" aria-label="Installation commands"><code><span class="c"># 1. Get the code and pin alpha.22</span>
+     <pre id="install-code" tabindex="0" role="region" aria-label="Installation commands"><code><span class="c"># 1. Get the code and pin alpha.23</span>
 git clone https://github.com/caiolombello/falatrace.git
 cd falatrace
-git switch --detach v0.2.0-alpha.22
+git switch --detach v0.2.0-alpha.23
 
 <span class="c"># 2. Install the CLI into ~/.local/bin</span>
 bun install --frozen-lockfile --ignore-scripts
@@ -428,13 +448,12 @@ falatrace init
 falatrace record doctor</code></pre>
      </div>
      <p class="note-safe"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>The init command preserves existing settings. Diagnostics don’t record audio. To add Studio, install Qt 6.10 with MpvQt and run <code>make install-studio</code>.</span></p>
-    </div>
-   </div>
+   </details>
    <ul class="doc-links">
-    <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22-source.tar.gz">Download source code (.tar.gz)</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/QUICKSTART.md">Quickstart guide <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/README.md">Full guide in the README <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/skills/README.md">Install the skill in your agents <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.23/falatrace-0.2.0-alpha.23-source.tar.gz">Download source code (.tar.gz)</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/docs/QUICKSTART.md">Quickstart guide <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/README.md">Full guide in the README <span aria-hidden="true">↗</span></a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/skills/README.md">Install the skill in your agents <span aria-hidden="true">↗</span></a></li>
    </ul>
   </div>
  </section>
@@ -495,10 +514,10 @@ falatrace record doctor</code></pre>
   <div class="wrap">
    <svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
    <h2 id="cta-title">Go back to what was said.</h2>
-   <p>Install alpha.22, configure it at your own pace and keep every decision with its source.</p>
+   <p>Install alpha.23, configure it at your own pace and keep every decision with its source.</p>
    <div class="cta-row">
-    <a class="btn btn-lg" href="#install">Install alpha.22</a>
-    <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22">View the release on GitHub <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-lg" href="#install">Install alpha.23</a>
+    <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.23">View the release on GitHub <span aria-hidden="true">↗</span></a>
    </div>
   </div>
  </section>
@@ -516,26 +535,26 @@ falatrace record doctor</code></pre>
    <h2 id="footer-project">Project</h2>
    <ul>
     <li><a href="https://github.com/caiolombello/falatrace">Code on GitHub</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22">Alpha.22 release</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/CHANGELOG.md">Changelog</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/ROADMAP.md">Roadmap</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.23">Alpha.23 release</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/CHANGELOG.md">Changelog</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/docs/ROADMAP.md">Roadmap</a></li>
    </ul>
   </nav>
   <nav aria-labelledby="footer-docs">
    <h2 id="footer-docs">Documentation</h2>
    <ul>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/README.md">README</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/COMPATIBILITY.md">Compatibility</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/skills/README.md">Agent skill</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/SECURITY.md">Security</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/README.md">README</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/docs/COMPATIBILITY.md">Compatibility</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/skills/README.md">Agent skill</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/SECURITY.md">Security</a></li>
    </ul>
   </nav>
   <nav aria-labelledby="footer-legal">
    <h2 id="footer-legal">License</h2>
    <ul>
     <li><a href="privacy/">Privacy policy</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/LICENSE">MIT</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/THIRD-PARTY-NOTICES.md">Third-party notices</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/LICENSE">MIT</a></li>
+    <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.23/THIRD-PARTY-NOTICES.md">Third-party notices</a></li>
    </ul>
   </nav>
  </div>

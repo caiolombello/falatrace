@@ -1,8 +1,12 @@
 # Quickstart
 
-From a source checkout to your first meeting notes. FalaTrace is an experimental Linux alpha: check the providers and destinations before you record anything real, and record only with the permission of the people involved. [Português](QUICKSTART.pt-BR.md)
+From installation to your first meeting notes. FalaTrace is an experimental Linux alpha: check the providers and destinations before you record anything real, and record only with the permission of the people involved. [Português](QUICKSTART.pt-BR.md)
 
 ## 1. Install
+
+On Ubuntu 26.04 or Fedora 45 x86-64, [install the native package](LINUX.md) for Studio and the CLI, then go to step 2. For local AI, install whisper.cpp and Ollama separately.
+
+### From source
 
 You need Bun 1.4, FFmpeg and Git. The Studio also needs Qt 6.10 with MpvQt; the tested system is Ubuntu 26.04. Local processing needs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (`whisper-cli`) and [Ollama](https://ollama.com); both are installed separately.
 
@@ -15,7 +19,7 @@ make install-cli
 To install the Studio with a menu entry, install the Qt headers from your distribution and run `make install-studio`:
 
 ```sh
-sudo apt install qt6-base-dev qt6-base-dev-tools qt6-declarative-dev libmpvqt-dev
+sudo apt install qt6-base-dev qt6-base-dev-tools qt6-declarative-dev libmpvqt-dev libmpv-dev
 make install-studio
 ```
 

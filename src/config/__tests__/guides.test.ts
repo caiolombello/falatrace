@@ -55,6 +55,7 @@ const GUIDES = [
   "docs/CONFIGURATION.md",
   "docs/COMPATIBILITY.md",
   "docs/MACOS.md",
+  "docs/LINUX.md",
   "docs/HUMAN-REVIEW-EXPORT.md",
   "SECURITY.md",
   "skills/falatrace/SKILL.md",

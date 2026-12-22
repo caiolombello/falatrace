@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://github.com/caiolombello/falatrace/releases/download/linux-apt/
+Suites: ./
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/falatrace.asc

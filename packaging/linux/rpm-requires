@@ -1,0 +1,1 @@
+qt6-qtbase qt6-qtsvg qt6-qtdeclarative mpvqt /usr/bin/ffmpeg /usr/bin/ffprobe pulseaudio-utils pipewire-utils libnotify glib2 python3-gobject libayatana-appindicator-gtk3 iproute systemd

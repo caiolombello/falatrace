@@ -253,7 +253,7 @@ summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Status */
 
-.status-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.status-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 20px; }
 .status-card { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
 .status-card h3 { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
 .status-card h3 .icon { width: 22px; height: 22px; color: var(--source); }
@@ -277,7 +277,10 @@ summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Install */
 
-.start-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(36px, 5vw, 72px); }
+.start-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; gap: clamp(36px, 5vw, 72px); }
+.linux-downloads { display: flex; gap: 0 12px; flex-wrap: wrap; }
+.linux-source { margin-top: 32px; padding: 14px 0; border-block: 1px solid var(--line); }
+.linux-source p { color: var(--muted); margin-block: 12px; }
 .start-grid .btn, .code-card { margin-top: 12px; }
 .start-links { display: grid; gap: 2px; margin-top: 26px; list-style: none; }
 .start-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }

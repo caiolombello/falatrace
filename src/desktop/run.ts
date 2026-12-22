@@ -19,7 +19,9 @@ const pinnedPlatform = process.env.FALATRACE_QA_ISOLATED === "1" ? process.env.F
 const mac = pinnedPlatform === "darwin" || pinnedPlatform === "linux" ? pinnedPlatform === "darwin" : process.platform === "darwin";
 const useSdk = !mac && await Bun.file(sdkMoc).exists();
 const include = useSdk ? join(sdk, "usr/include") : "/usr/include";
-const qt = join(include, "x86_64-linux-gnu/qt6");
+const fedora = !mac && !useSdk && await Bun.file("/usr/lib64/qt6/libexec/moc").exists();
+const qt = join(include, fedora ? "qt6" : "x86_64-linux-gnu/qt6");
+const lib = fedora ? "/usr/lib64" : "/usr/lib/x86_64-linux-gnu";
 // macOS: Qt 6 from Homebrew (qtbase, qtdeclarative, qtmultimedia), as frameworks under its prefix.
 const brew = process.env.HOMEBREW_PREFIX || (process.arch === "arm64" ? "/opt/homebrew" : "/usr/local");
 // FALATRACE_QT_DIR: an official Qt build instead, for the app meant for other people (docs/MACOS.md).
@@ -28,7 +30,7 @@ const macQt = officialQt || brew;
 // What the official builds of Qt and Bun need; Homebrew's Qt only has to run on this Mac.
 const macTarget = officialQt ? ["-mmacosx-version-min=14.4"] : [];
 const macFrameworks = ["QtCore", "QtGui", "QtQml", "QtQuick", "QtQuickControls2", "QtMultimedia"];
-const moc = mac ? (officialQt ? join(officialQt, "libexec/moc") : join(brew, "share/qt/libexec/moc")) : useSdk ? sdkMoc : "/usr/lib/qt6/libexec/moc";
+const moc = mac ? (officialQt ? join(officialQt, "libexec/moc") : join(brew, "share/qt/libexec/moc")) : useSdk ? sdkMoc : fedora ? "/usr/lib64/qt6/libexec/moc" : "/usr/lib/qt6/libexec/moc";
 const executable = join(build, "recording-studio");
 const pendingPath = join(build, "build-pending");
 const run = async (args: string[]): Promise<void> => {
@@ -66,7 +68,7 @@ if (buildPending || metadataChanged || !binaryStat || binaryStat.mtimeMs < input
     : [include, join(include, "MpvQt"), qt, ...["QtCore", "QtGui", "QtQml", "QtQuick", "QtOpenGL"].map(name => join(qt, name)), build].map(dir => `-I${dir}`);
   const libraries = mac
     ? [`-F${join(macQt, "lib")}`, ...macFrameworks.flatMap((name) => ["-framework", name]), `-Wl,-rpath,${join(macQt, "lib")}`]
-    : ["Qt6QuickControls2.so.6", "Qt6Quick.so.6", "Qt6Qml.so.6", "Qt6Gui.so.6", "Qt6Core.so.6", "MpvQt.so.2"].map(name => `/usr/lib/x86_64-linux-gnu/lib${name}`);
+    : ["Qt6QuickControls2.so.6", "Qt6Quick.so.6", "Qt6Qml.so.6", "Qt6Gui.so.6", "Qt6Core.so.6", "MpvQt.so.2"].map(name => `${lib}/lib${name}`);
   // On macOS the player class lives in a header: moc reads it into a file compiled with main.cpp.
   const extraSources = mac ? [join(build, "moc_mac-video.cpp")] : [];
   // Leave this marker in place if the runner is interrupted before completion.

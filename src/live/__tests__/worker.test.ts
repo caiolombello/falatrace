@@ -505,6 +505,8 @@ describe("failures", () => {
     });
     await waitFor(async () => (await store.readStatus(sessionId))?.error === LIVE_MESSAGES.providerRateLimited);
     await waitFor(async () => (await lines()).length === 1);
+    // The transcript is appended before the separate status write for that sequence.
+    await waitFor(async () => (await store.readStatus(sessionId))?.lastSeq === 1);
     expect((await store.readStatus(sessionId))?.error).toBeUndefined();
     controller.abort();
     expect((await promise).state).toBe("stopped");
