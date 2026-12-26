@@ -1,7 +1,7 @@
 Name: falatrace
 Version: %{native_version}
 Release: %{revision}%{?dist}
-Summary: Meeting recorder with audio-linked notes (experimental)
+Summary: Meeting recorder with audio-linked notes
 URL: https://falatrace.com
 License: MIT AND Apache-2.0 AND ISC AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND Unlicense
 ExclusiveArch: x86_64

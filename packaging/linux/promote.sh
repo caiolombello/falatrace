@@ -2,7 +2,7 @@
 # A build is never a release without the maintainer's offline signature.
 set -euo pipefail
 version=$(node -p 'require("./package.json").version')
-[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$ ]]
 tag=v$version
 test "$GITHUB_REF_NAME" = "$tag"
 test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
@@ -23,4 +23,7 @@ done
 for asset in *; do
   [[ $asset == "$sums" || $asset == "$sums.asc" ]] || grep -Fx "$(sha256sum "$asset")" "$sums"
 done
-gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --prerelease --draft=false
+# A version without a suffix is stable: it becomes the release GitHub calls "latest".
+channel=(--prerelease=false --latest)
+[[ $version != *-* ]] || channel=(--prerelease)
+gh release edit "$tag" --repo "$GITHUB_REPOSITORY" "${channel[@]}" --draft=false

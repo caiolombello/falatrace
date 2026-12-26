@@ -5,7 +5,7 @@ export LC_ALL=C.UTF-8
 test "$(uname -m)" = x86_64
 echo "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083  $(command -v bun)" | sha256sum -c -
 version=$(bun -p 'require("./package.json").version')
-[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$ ]]
 native=${version/-/\~}
 rev=${REVISION:-1}
 [[ $rev =~ ^[0-9]+$ ]]
@@ -43,7 +43,7 @@ Maintainer: FalaTrace <caiolombello@users.noreply.github.com>
 Homepage: https://falatrace.com/
 Installed-Size: $(du -sk "$usr" | cut -f1)
 Depends: $(cat "$p/deb-depends")
-Description: Meeting recorder with audio-linked notes (experimental)
+Description: Meeting recorder with audio-linked notes
  FalaTrace Studio and CLI. Local AI engines and models are optional downloads.
 END
   chmod 755 "$root"

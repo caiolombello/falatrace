@@ -1,5 +1,5 @@
 [falatrace]
-name=FalaTrace Linux alpha
+name=FalaTrace Linux
 baseurl=https://falatrace.com/linux/fedora/$releasever/$basearch/
 enabled=1
 gpgcheck=1

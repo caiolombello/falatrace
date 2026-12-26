@@ -27,6 +27,7 @@ describe("macOS Studio app", () => {
   test("Info.plist names the bundle and carries the installer marker", () => {
     const info = macStudioInfo("0.2.0-alpha.21");
     expect(info).toMatchObject({ CFBundleIdentifier: "io.github.caiolombello.falatrace.studio", CFBundleExecutable: "FalaTrace", CFBundleShortVersionString: "0.2.0", CFBundleVersion: "0.2.0-alpha.21", FalaTraceInstalledBy: MARKER });
+    expect(macStudioInfo("1.0.0")).toMatchObject({ CFBundleShortVersionString: "1.0.0", CFBundleVersion: "1.0.0" });
   });
 
   test("installs a signed bundle and removes only its own app", async () => {

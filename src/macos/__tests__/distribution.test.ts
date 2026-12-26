@@ -71,6 +71,7 @@ describe("self-contained app", () => {
   test("a distributed app carries no install-studio marker", () => {
     expect(macStudioInfo("0.2.0", null)).not.toHaveProperty("FalaTraceInstalledBy");
     expect(dmgFileName("0.2.0-alpha.21")).toBe("FalaTrace-0.2.0-alpha.21.dmg");
+    expect(dmgFileName("1.0.0")).toBe("FalaTrace-1.0.0.dmg");
   });
 
   test("finds rpaths and every reference outside the app and macOS", () => {

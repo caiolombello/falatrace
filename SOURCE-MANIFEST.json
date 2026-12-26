@@ -10,8 +10,8 @@
     },
     {
       "path": ".github/workflows/linux.yml",
-      "sha256": "c85c73c1b6b9a668643481cc0ce7d2156731eb85bf608faddecd90f461189049",
-      "bytes": 2719
+      "sha256": "02fde993c3b77de7fe5f9655937312935dbfb8c2de15b83b56055d8030cd49a9",
+      "bytes": 2757
     },
     {
       "path": ".github/workflows/review.yml",
@@ -62,6 +62,11 @@
       "path": "__tests__/audio.test.ts",
       "sha256": "79a18ca5c713060e11b12897a49fb6e37553d05f668861577cac0d299ecef5c3",
       "bytes": 4651
+    },
+    {
+      "path": "__tests__/linux-release.test.ts",
+      "sha256": "4aa25d6cfbc2b89249bd56fbc70650c7f05dcc94bd41d86271f98a9d4009d88c",
+      "bytes": 2221
     },
     {
       "path": "__tests__/site.test.ts",
@@ -590,8 +595,8 @@
     },
     {
       "path": "docs/linux/falatrace.repo",
-      "sha256": "ff649b20c60f2091da9e286aa532f1502404385a55263760037c6ee5424b9787",
-      "bytes": 228
+      "sha256": "329dede2ec45e52eb6e3e194bb28fec58a8848f21a3fd1cb0aeb810fb4de6422",
+      "bytes": 222
     },
     {
       "path": "docs/linux/falatrace.sources",
@@ -725,13 +730,13 @@
     },
     {
       "path": "packaging/linux/README.md",
-      "sha256": "0f596a0e89eeeafee90b690b38377fc0f87004671b62c876209c56c4031aa579",
-      "bytes": 2345
+      "sha256": "086f81d37971110181ea28ad8c4f5371006c9c1ff5958f1e3b2f3937e21f2c9d",
+      "bytes": 2484
     },
     {
       "path": "packaging/linux/build.sh",
-      "sha256": "3f79568e01cf4a34860f9c4a18a05e264d2ce90af7b304a8de37155e9deb0979",
-      "bytes": 2881
+      "sha256": "5c917623f68ea9c2ad9bda3142af8dcf008d554d9b78f640ab1b8e1e587fe96c",
+      "bytes": 2879
     },
     {
       "path": "packaging/linux/deb-depends",
@@ -740,8 +745,8 @@
     },
     {
       "path": "packaging/linux/falatrace.spec",
-      "sha256": "67a3bca8ed1353d137ac03ecf9cac3ba326e38381cbd5d74fc19129c04493c65",
-      "bytes": 891
+      "sha256": "eef8424820ff56ee7b9443784cf37f5aa0a6ff9cb5bb95494b570ca8646317fc",
+      "bytes": 876
     },
     {
       "path": "packaging/linux/fedora.Containerfile",
@@ -750,8 +755,8 @@
     },
     {
       "path": "packaging/linux/promote.sh",
-      "sha256": "d096fa02fddf39117c157db7ceea8540e0df0efd04dfb71ac7ffa5211d31d778",
-      "bytes": 1056
+      "sha256": "3dfd85165b3c82d738b37339204e9caa156f07e5442fe293764cf0ccd2adcd11",
+      "bytes": 1244
     },
     {
       "path": "packaging/linux/recording-studio",
@@ -2355,8 +2360,8 @@
     },
     {
       "path": "src/desktop/__tests__/install-macos.test.ts",
-      "sha256": "6fd295e279219e10ca76543310cb2b4e4a6de1ecfc2cd3fb6d4bbe546d8f94bf",
-      "bytes": 6832
+      "sha256": "91955602c489107e8b1986fe1799b83cacf4cdadb493e4a26f886c4833a32fa4",
+      "bytes": 6949
     },
     {
       "path": "src/desktop/__tests__/install.test.ts",
@@ -3120,8 +3125,8 @@
     },
     {
       "path": "src/macos/__tests__/distribution.test.ts",
-      "sha256": "709ddd7ae18e5df23e0d00f7d6cc110fd3e3c21cf6c277b55729fbff7190b4c0",
-      "bytes": 13119
+      "sha256": "4db703418ec965df74ce82900f0cf1020f1740f4e53394fc835e6ff6cbc62d0b",
+      "bytes": 13181
     },
     {
       "path": "src/macos/__tests__/notify.test.ts",
