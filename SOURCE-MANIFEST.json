@@ -25,8 +25,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "b5ea02edf076eae3b4e0adbf6dd3fd92a5da0b679f6efe5e373682a68b7e718e",
-      "bytes": 42057
+      "sha256": "e5437676539ed9e76cdcd7a15a9504d69898fda47035040389a84e7d94896b06",
+      "bytes": 43776
     },
     {
       "path": "LICENSE",
@@ -344,6 +344,11 @@
       "bytes": 8271
     },
     {
+      "path": "docs/RELEASE-1.0.0.md",
+      "sha256": "accdb631bff50ba4f365dfabde6bd0a21de67bd4470c8e193acd299b1274d593",
+      "bytes": 4294
+    },
+    {
       "path": "docs/REMINDERS-AND-LIVE.md",
       "sha256": "d78d299a4c1b332b973762a50ccb3dcfe85d57fdfaa333a20f029adc44c03263",
       "bytes": 7305
@@ -405,13 +410,13 @@
     },
     {
       "path": "docs/assets/falatrace-social-card.jpg",
-      "sha256": "0bd18c4b2846328acd574aa0b1592decf54541dee417fce76834045a72cf96c1",
-      "bytes": 47396
+      "sha256": "572ffd3b2ad2771a489dcbe38b42146fe06c4bc29256eb94d543e82d1dfb4e10",
+      "bytes": 75696
     },
     {
       "path": "docs/assets/falatrace-social-card.svg",
-      "sha256": "0431192837c034dc0c07268f9eacac60b9376fc91a82d0fceea8159800e85002",
-      "bytes": 1391
+      "sha256": "e7dae77f0ae8a0ebd18e61a710d063c58d8a7f1af277e2b4244501035aaf5a7d",
+      "bytes": 1377
     },
     {
       "path": "docs/assets/falatrace-symbolic-16.svg",
@@ -1835,8 +1840,8 @@
     },
     {
       "path": "src/config/__tests__/guides.test.ts",
-      "sha256": "4ad32156c2d2ed5470b2b0d998d8765a2f3279a02f6f9422cfd1c1e74b2ad20a",
-      "bytes": 15133
+      "sha256": "23cd440051ca5794d7316f65dd53cbd067062c494aff4b9424c749f1e9f277ce",
+      "bytes": 15159
     },
     {
       "path": "src/config/__tests__/installation.test.ts",
@@ -2845,8 +2850,8 @@
     },
     {
       "path": "src/jobs/__tests__/visual-pipeline.test.ts",
-      "sha256": "575baa1d26cc7ea92980a8a8e8408a3c624a68305f3b499ed2567b49fe571f16",
-      "bytes": 16927
+      "sha256": "e993aee4df9430b0b1c82b92ad3f36d99d8979b62219c4cd8d81d1ac64ce4c4c",
+      "bytes": 16933
     },
     {
       "path": "src/jobs/artifacts.ts",

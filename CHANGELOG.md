@@ -1,3 +1,13 @@
+## 1.0.0 — complete deletion, out of alpha
+
+- **Delete everything about a recording.** Deleting a recording now also deletes its notes, choices, revisions, reviewed summaries, managed exports, speakers, subtitles, frames, action states, client choice and caches. The media and the published results still go to the Trash. Copies elsewhere stay. See [privacy](docs/PRIVACY.md#deleting-a-recording).
+- **In the Studio and the CLI.** **Delete recording…** in the meeting's menu and `falatrace library delete <job-id> --yes` do the same as the terminal interface. A recording being captured, processed or backed up is refused, and a deletion that could not finish can be repeated.
+- **Out of alpha.** Documented settings, commands and `--json` fields are stable within 1.x. Every limit that was not tested stays listed in [evidence and limits](docs/EVIDENCE-AND-LIMITS.md#not-yet-demonstrated), and the open validation gates moved after 1.0 in the [roadmap](docs/ROADMAP.md).
+- **Gemini Transcribe 1.** `gemini-transcribe-1` is the default model of the Gemini provider. It takes recordings up to 2h30. Transcripts have speakers only up to 14 min 50 s; longer ones have word times without speakers. `gemini-3.5-transcribe` can still be set in `transcription.geminiModel`.
+- **Dependencies.** `ws` 8.23.4 (earlier versions had an advisory), `obs-websocket-js` 5.0.9 and `openai` 6.49.
+- **Releases.** The Linux build and signing workflow publish versions without a suffix as the latest release. The Mac download stays at alpha.22.
+- **Checks.** Offline suite, the 18 Studio journeys, and installation, upgrade from alpha.23, rollback and removal of both Linux packages in containers. See [1.0.0](docs/RELEASE-1.0.0.md).
+
 ## 0.2.0-alpha.23 — Linux packages
 
 - **Install.** Ubuntu 26.04 and Fedora 45 x86-64 packages include Studio and the CLI, with signed downloads and optional APT/DNF channels.

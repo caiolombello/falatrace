@@ -276,6 +276,6 @@ test("a new guide in docs/ is added to the checked list", () => {
     "REVIEWED-SNAPSHOT-COMPATIBILITY.md", "ROADMAP.md", "TIMESHEETS.md", "UX-VERIFICATION.md"
   ];
   const unchecked = readdirSync(join(root, "docs"))
-    .filter((name) => name.endsWith(".md") && !/^ALPHA\d+\.md$/.test(name) && !history.includes(name) && !GUIDES.includes(`docs/${name}`));
+    .filter((name) => name.endsWith(".md") && !/^(?:ALPHA\d+|RELEASE-\d+\.\d+\.\d+)\.md$/.test(name) && !history.includes(name) && !GUIDES.includes(`docs/${name}`));
   expect(unchecked).toEqual([]);
 });
