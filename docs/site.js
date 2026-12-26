@@ -1,8 +1,7 @@
-// Keep native audio, navigation and the full gallery available without JS.
+// Without this script the page keeps native audio and video controls and an open menu.
 (() => {
   const menu = document.querySelector(".menu");
   const closeMenu = () => menu.setAttribute("aria-expanded", "false");
-  menu.hidden = false;
   menu.addEventListener("click", () => {
     menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true");
   });
@@ -15,20 +14,6 @@
       menu.focus();
     }
   });
-
-  const views = document.querySelector(".views");
-  const shots = document.querySelectorAll(".shot");
-  function showView(index) {
-    shots.forEach((shot, i) => {
-      shot.hidden = index !== i;
-      views.children[i].setAttribute("aria-pressed", index === i);
-    });
-  }
-  views.querySelectorAll("button").forEach((button, index) => {
-    button.addEventListener("click", () => showView(index));
-  });
-  showView(0);
-  views.hidden = false;
 })();
 
 // Only one of the voice sample and the film plays at a time.
@@ -45,14 +30,17 @@ document.addEventListener("play", (event) => {
   const label = play.getAttribute("aria-label");
   const seek = player.querySelector("input");
   const time = player.querySelector(".time");
-  const quotes = [...player.querySelectorAll("[data-time]")];
+  const lines = [...player.querySelectorAll(".line")];
   const status = player.querySelector("[role=status]");
-  const formatTime = (seconds) => "00:" + String(Math.floor(seconds)).padStart(2, "0");
+  // The sample is an excerpt, so times count from its place in the example meeting.
+  const offset = Number(player.dataset.offset);
+  const twoDigits = (value) => String(Math.floor(value)).padStart(2, "0");
+  const formatTime = (seconds) => twoDigits((offset + seconds) / 60) + ":" + twoDigits((offset + seconds) % 60);
 
   function renderTime() {
     const seconds = seek.valueAsNumber;
-    const active = quotes.filter((quote) => Number(quote.dataset.time) <= seconds).pop();
-    for (const quote of quotes) quote.hidden = quote !== active;
+    const active = lines.filter((line) => Number(line.dataset.time) <= seconds).pop();
+    for (const line of lines) line.setAttribute("aria-current", line === active);
     seek.parentElement.style.setProperty("--progress", (100 * seconds / seek.max) + "%");
     time.textContent = formatTime(seconds);
     seek.setAttribute("aria-valuetext", time.textContent);
@@ -66,6 +54,8 @@ document.addEventListener("play", (event) => {
     status.textContent = "";
     if (audio.error) audio.load();
     audio.currentTime = seconds;
+    seek.value = seconds;
+    renderTime();
     try {
       await audio.play();
     } catch (error) {
@@ -76,19 +66,9 @@ document.addEventListener("play", (event) => {
     if (audio.paused) playAt(audio.ended ? 0 : seek.valueAsNumber);
     else audio.pause();
   });
-  // Each line in the expanded transcript jumps to its source in the sample.
-  const transcript = document.querySelector(".transcript p");
-  transcript.replaceChildren();
-  for (const quote of quotes) {
-    const button = document.createElement("button");
-    const stamp = document.createElement("time");
-    const start = Number(quote.dataset.time);
-    stamp.dateTime = `PT${start}S`;
-    stamp.textContent = formatTime(start);
-    button.type = "button";
-    button.append(stamp, quote.textContent);
-    button.addEventListener("click", () => playAt(start));
-    transcript.append(button);
+  for (const line of lines) {
+    line.disabled = false;
+    line.addEventListener("click", () => playAt(Number(line.dataset.time)));
   }
   seek.addEventListener("input", () => {
     audio.currentTime = seek.valueAsNumber;
@@ -105,19 +85,56 @@ document.addEventListener("play", (event) => {
     status.textContent = status.dataset.error;
     renderState();
   });
-  renderTime();
+  // The active quote can wrap. The list keeps the height of its tallest state, so the page does not move while it plays.
+  const list = player.querySelector(".lines");
+  function keepHeight() {
+    list.style.minHeight = "";
+    const heights = lines.map((active) => {
+      for (const line of lines) line.setAttribute("aria-current", line === active);
+      return list.getBoundingClientRect().height;
+    });
+    list.style.minHeight = Math.max(...heights) + "px";
+    renderTime();
+  }
+  addEventListener("resize", keepHeight);
+  keepHeight();
   audio.controls = false;
   player.querySelector(".transport").hidden = false;
 })();
 
+// The film's poster is the play button. Native controls appear once it starts.
 (() => {
-  if (!navigator.clipboard || !window.isSecureContext) return;
+  const button = document.querySelector(".film-play");
+  if (!button) return;
+  const video = document.querySelector(".film video");
+  const start = () => {
+    button.hidden = true;
+    video.controls = true;
+    video.focus({ preventScroll: true });
+    video.play().catch(() => {});
+  };
+  video.controls = false;
+  button.hidden = false;
+  button.addEventListener("click", start);
+  document.querySelector(".film-link").addEventListener("click", start);
+})();
+
+// Downloads for the visitor's system stand out. The others stay available.
+(() => {
+  const { userAgent, platform } = navigator;
+  const system = /^Mac/.test(platform) ? "mac" : /^Linux/.test(platform) && !/Android/.test(userAgent) ? "linux" : "none";
+  for (const button of document.querySelectorAll(`[data-os="${system}"] .btn`)) button.classList.remove("btn-ghost");
+})();
+
+(() => {
+  const canCopy = navigator.clipboard && window.isSecureContext;
   for (const button of document.querySelectorAll("[data-copy-target]")) {
     const source = document.getElementById(button.dataset.copyTarget);
     const status = document.getElementById(button.dataset.copyStatus);
-    if (!source || !status) continue;
-    // Comment lines are dropped: zsh does not accept pasted "#" lines by default.
     const link = source instanceof HTMLLinkElement;
+    const canShare = link && navigator.share;
+    if (!canCopy && !canShare) continue;
+    // Comment lines are dropped: zsh does not accept pasted "#" lines by default.
     const content = link ? source.href : source.textContent
       .split("\n")
       .filter((line) => line.trim() && !line.trim().startsWith("#"))
@@ -127,10 +144,15 @@ document.addEventListener("play", (event) => {
     button.addEventListener("click", async () => {
       clearTimeout(timer);
       try {
+        if (canShare) {
+          await navigator.share({ title: document.title, url: content });
+          return;
+        }
         await navigator.clipboard.writeText(content);
         status.textContent = button.dataset.copied;
-      } catch {
-        status.textContent = link ? `${button.dataset.failed} — ${content}` : button.dataset.failed;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        status.textContent = link ? `${button.dataset.failed}: ${content}` : button.dataset.failed;
         if (link) return;
       }
       timer = setTimeout(() => { status.textContent = ""; }, 3000);
