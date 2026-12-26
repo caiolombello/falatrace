@@ -35,7 +35,7 @@ values = {'callDetection.enabled': not first, 'callDetection.mode':'record', 'ca
           'capture.startupTimeoutSeconds':90,'features.namingTemplate':'YYYY-MM-DD_HH-mm_[title]',
           'obs.enabled':False,'obs.autoLaunch':False,'obs.host':'127.0.0.1','obs.port':4455,
           'transcription.provider':'whisper-cpp' if first else 'gemini' if mode == 'wizard-gemini-key' else 'openai','transcription.language':'auto','transcription.expectedLanguages':[],'transcription.openaiPrompt':'Termos: FalaTrace' if mode == 'tab-processing' else '',
-          'transcription.openaiModel':'gpt-transcribe','transcription.geminiModel':'gemini-3.5-transcribe','transcription.whisperCpp.command':'whisper-cli',
+          'transcription.openaiModel':'gpt-transcribe','transcription.geminiModel':'gemini-transcribe-1','transcription.whisperCpp.command':'whisper-cli',
           'transcription.whisperCpp.modelPath':'/home/synthetic/model.bin','transcription.whisperCpp.threads':8,
           'summary.provider':'ollama' if first else 'openai','summary.ollamaUrl':'http://127.0.0.1:11434','summary.ollamaModel':'qwen3.5:9b','summary.openaiModel':'gpt-6-luna',
           'summary.maxInputCharacters':24000,'processing.defaultTarget':'remote' if mode == 'wizard-automation-review' else 'local','processing.autoEnqueue':not first,'processing.syncIntervalMinutes':5,
