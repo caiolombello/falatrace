@@ -88,14 +88,16 @@
       },
       "@id": "https://falatrace.com/#app",
       "image": "https://falatrace.com/assets/share-pt.jpg",
+      "screenshot": "https://falatrace.com/assets/studio-notes-pt-light.webp",
       "isAccessibleForFree": true
     }
   ]
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+<script src="site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Ir para o conteúdo</a>
@@ -105,27 +107,23 @@
  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2.5 19h19"/></symbol>
  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5.5"/></symbol>
  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2l7 2.8v5.2c0 4.3-2.9 7.7-7 9.6-4.1-1.9-7-5.3-7-9.6V6z"/><path d="M8.8 12.2l2.3 2.3 4.2-4.6"/></symbol>
- <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l.9 12.2a1 1 0 0 0 1 .8h7.2a1 1 0 0 0 1-.8L17.5 7"/></symbol>
- <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9.5l3 2.5-3 2.5"/><path d="M12.5 15H17"/></symbol>
- <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.6"/><path d="M10.6 12.4L19 4"/><path d="M15.5 7.5l2.2 2.2"/><path d="M13.3 9.7l1.7 1.7"/></symbol>
  <symbol id="i-braces" viewBox="0 0 24 24"><path d="M9 4H8a2 2 0 0 0-2 2v3.5L4.5 12 6 14.5V18a2 2 0 0 0 2 2h1"/><path d="M15 4h1a2 2 0 0 1 2 2v3.5l1.5 2.5-1.5 2.5V18a2 2 0 0 1-2 2h-1"/></symbol>
  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
- <symbol id="i-user" viewBox="0 0 24 24"><circle cx="10" cy="7" r="4"/><path d="M3 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2m-1-11 2 2 4-5"/></symbol>
  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.5.4.9 1.1.9 2.2v3.2c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></symbol>
  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8z"/></symbol>
- <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5q1.2 7.3 8.5 8.5-7.3 1.2-8.5 8.5-1.2-7.3-8.5-8.5 7.3-1.2 8.5-8.5z"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
 </svg>
 
 <header class="site-header">
  <div class="wrap header-inner">
   <a class="brand" href="#main" aria-label="FalaTrace, início"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
-  <button class="menu" type="button" hidden aria-label="Menu" aria-controls="sections" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <button class="menu" type="button" aria-label="Menu" aria-controls="sections" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
   <nav class="site-nav" id="sections" aria-label="Seções">
    <a href="#como-funciona">Como funciona</a>
-   <a href="#studio">Studio</a>
    <a href="#agentes">Para IAs</a>
    <a href="#privacidade">Privacidade</a>
    <a href="#integracoes">Integrações</a>
@@ -133,12 +131,12 @@
   </nav>
   <div class="header-actions">
    <nav class="lang" aria-label="Idioma"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><a href="./" aria-label="Português" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a><a href="en/" aria-label="English" lang="en" hreflang="en">EN</a></nav>
-   <a class="btn btn-sm" href="#comecar">Instalar <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+   <a class="btn btn-sm" href="#comecar">Baixar <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
   </div>
  </div>
 </header>
 
-<main id="main" tabindex="-1">
+<main id="main">
  <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
    <div class="hero-copy">
@@ -152,9 +150,18 @@
     <a class="film-link" href="#filme"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Ver o filme (37 s)</a>
    </div>
    <div class="demo">
-    <img src="assets/recorder.webp" alt="" width="1200" height="800" fetchpriority="high">
+    <picture>
+     <source media="(max-width: 700px)" srcset="assets/recorder-840.webp" width="840" height="560">
+     <img src="assets/recorder.webp" srcset="assets/recorder-840.webp 840w, assets/recorder.webp 1200w" sizes="540px" alt="" width="1200" height="800" fetchpriority="high">
+    </picture>
     <!-- Synthetic demo generated locally with Piper. No meeting media. -->
-    <div class="player" role="group" aria-label="Exemplo com voz sintética">
+    <div class="player" role="group" aria-label="Reunião de exemplo com voz sintética" data-offset="768">
+     <p class="player-title"><strong>Planejamento da sprint</strong><span>Reunião de exemplo</span></p>
+     <ul class="lines">
+      <li><button class="line" type="button" data-time="0" disabled><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Migração do banco adiada para a próxima semana</span><span class="ts">12:48</span><span class="said">“Vamos adiar a migração do banco para a próxima semana.”</span></button></li>
+      <li><button class="line" type="button" data-time="3.38" aria-current="true" disabled><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Ana revisa o plano até sexta</span><span class="ts">12:51</span><span class="said">“A Ana vai revisar o plano até sexta.”</span></button></li>
+      <li><button class="line" type="button" data-time="6.32" disabled><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span>Marcar nova data depois da revisão</span><span class="ts">12:54</span><span class="said">“Depois da revisão, a gente marca uma nova data.”</span></button></li>
+     </ul>
      <audio controls preload="none" src="assets/sample-pt.mp3"></audio>
      <div class="transport" hidden>
       <button class="play" type="button" aria-label="Ouvir exemplo" data-pause="Pausar">
@@ -167,46 +174,40 @@
        </svg>
        <input type="range" min="0" max="9.58" value="3.38" step="0.01" aria-label="Posição no áudio de exemplo">
       </div>
-      <span class="time">00:03</span>
-     </div>
-     <div class="quote">
-      <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
-      <span data-time="0" hidden>“Vamos adiar a migração do banco para a próxima semana.”</span>
-      <span data-time="3.38">“A Ana vai revisar o plano até sexta.”</span>
-      <span data-time="6.32" hidden>“Depois da revisão, a gente marca uma nova data.”</span>
+      <span class="time">12:51</span>
      </div>
      <p role="status" data-error="Áudio indisponível. Tente novamente."></p>
     </div>
-    <details class="transcript">
-     <summary>Transcrição do exemplo · voz sintética</summary>
-     <p>Vamos adiar a migração do banco para a próxima semana. A Ana vai revisar o plano até sexta. Depois da revisão, a gente marca uma nova data.</p>
-    </details>
+    <p class="demo-note">Clique em uma linha para ouvir a fala original. Voz sintética.</p>
    </div>
-  </div>
-  <div class="benefits">
-   <ul class="wrap">
-    <li><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div><strong>Linux e macOS</strong><span>Aplicativo para desktop</span></div></li>
-    <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Local por padrão</strong><span>Suas reuniões no seu computador</span></div></li>
-    <li><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg><div><strong>Código aberto</strong><span>Gratuito com licença MIT</span></div></li>
-    <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><div><strong>Sem conta</strong><span>Instale e use sem cadastro</span></div></li>
-   </ul>
   </div>
  </section>
 
+ <section class="facts" aria-label="Em resumo">
+  <ul class="wrap">
+   <li><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><div><strong>Sem robô na chamada</strong><span>Grava o áudio no seu computador</span></div></li>
+   <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Local por padrão</strong><span>Nada sai sem você decidir</span></div></li>
+   <li><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg><div><strong>Código aberto</strong><span>Grátis, licença MIT e sem conta</span></div></li>
+   <li><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div><strong>Linux e macOS</strong><span>Aplicativo para desktop</span></div></li>
+  </ul>
+ </section>
+
  <section class="section section-tint film" aria-labelledby="film-title">
-  <div class="wrap">
+  <div class="wrap split">
    <div class="section-head">
-    <p class="eyebrow">O filme</p>
-    <h2 id="film-title">Quem ficou de fazer o quê?</h2>
-    <p>A reunião acabou e ninguém lembra do combinado. Em 37 segundos, veja como o FalaTrace leva você de volta à resposta.</p>
+    <h2 id="film-title">A resposta já estava na conversa.</h2>
+    <p>A reunião acaba, a dúvida aparece e ninguém lembra do combinado. Em 37 segundos, veja o FalaTrace voltar ao momento certo.</p>
    </div>
    <!-- Fictional meeting. Voices generated locally with Kokoro-82M, illustrations with OpenAI image_gen. -->
-   <video id="filme" controls playsinline preload="none" width="1920" height="1080" poster="assets/film-pt.webp" aria-labelledby="film-title">
-    <source src="assets/film-pt.webm" type='video/webm; codecs="vp9, opus"'>
-    <source src="assets/film-pt.mp4" type="video/mp4">
-    <track kind="captions" src="assets/film-pt.vtt" srclang="pt-BR" label="Português">
-    <a href="assets/film-pt.mp4">Baixar o filme</a>
-   </video>
+   <div class="film-frame">
+    <video id="filme" controls playsinline preload="none" width="1920" height="1080" poster="assets/film-pt.webp" aria-labelledby="film-title">
+     <source src="assets/film-pt.webm" type='video/webm; codecs="vp9, opus"'>
+     <source src="assets/film-pt.mp4" type="video/mp4">
+     <track kind="captions" src="assets/film-pt.vtt" srclang="pt-BR" label="Português">
+     <a href="assets/film-pt.mp4">Baixar o filme</a>
+    </video>
+    <button class="film-play" type="button" hidden aria-label="Assistir ao filme, 37 segundos"><span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><b><i>Assistir · </i>37 s</b></span></button>
+   </div>
    <details>
     <summary>Transcrição do filme · vozes sintéticas</summary>
     <ul>
@@ -220,149 +221,144 @@
   </div>
  </section>
 
- <section id="como-funciona" class="section workflow" aria-labelledby="how-title">
+ <section id="como-funciona" class="section" aria-labelledby="how-title">
   <div class="wrap">
    <div class="section-head">
-    <p class="eyebrow">Como funciona</p>
     <h2 id="how-title">Da primeira fala aos próximos passos.</h2>
+    <p>Acompanhe a reunião de exemplo no Studio, o aplicativo do FalaTrace. Nomes e falas são fictícios.</p>
    </div>
-   <div class="steps">
-    <article aria-labelledby="step-1">
-     <span class="step-number">01</span>
-     <h3 id="step-1">Grave e anote só o essencial</h3>
-     <p>Com a permissão de todos, comece a gravar e escreva o que importa. O FalaTrace guarda o momento de cada linha.</p>
-     <details>
-      <summary>Opções de captura</summary>
-      <ul class="checks">
-       <li>Comece com um clique ou ative a detecção de chamadas e escolha entre ser avisado e gravar automaticamente.</li>
-       <li>Receba um lembrete antes da reunião, com o que ficou aberto na última conversa.</li>
-       <li>Grave só o áudio ou também a tela. Seu microfone e o som da chamada ficam em faixas separadas.</li>
-       <li>Acompanhe a transcrição ao vivo, se quiser.</li>
-      </ul>
-     </details>
-    </article>
-    <article aria-labelledby="step-2">
-     <span class="step-number">02</span>
-     <h3 id="step-2">Receba as notas completas</h3>
-     <p>A IA completa o que você anotou no formato da reunião. Clique no horário de uma linha para ouvir a fala original.</p>
-     <details>
-      <summary>Modelos e fontes</summary>
-      <ul class="checks">
-       <li>Use um dos nove modelos, como 1:1, daily, planejamento, postmortem, vendas e entrevista, ou crie o seu.</li>
-       <li>Suas linhas continuam suas. As da IA aparecem marcadas, cada uma com a fonte.</li>
-       <li>Pontos incertos vêm sinalizados, para você saber onde olhar primeiro.</li>
-       <li>Corrija trechos e nomes quando quiser: o original fica guardado e dá para desfazer.</li>
-      </ul>
-     </details>
-    </article>
-    <article aria-labelledby="step-3">
-     <span class="step-number">03</span>
-     <h3 id="step-3">Retome os combinados</h3>
-     <p>Pergunte o que ficou pendente, acompanhe as ações por pessoa ou cliente e envie as notas para Obsidian, Notion ou Slack.</p>
-     <details>
-      <summary>Perguntas e compartilhamento</summary>
-      <ul class="checks">
-       <li>Pergunte sobre uma reunião, uma pessoa, um cliente ou tudo o que você já gravou. A resposta cita os momentos.</li>
-       <li>Veja as ações de todas as reuniões em uma lista só e marque o que já foi feito.</li>
-       <li>Confira a prévia antes de enviar e exporte em Markdown, JSON, SRT ou WebVTT.</li>
-      </ul>
-     </details>
-    </article>
+
+   <div class="moment split">
+    <div class="moment-text">
+     <p class="eyebrow">Durante a reunião</p>
+     <h3>Anote só o essencial.</h3>
+     <p>Escreva do seu jeito e preste atenção na conversa. O FalaTrace grava seu microfone e o som da chamada em faixas separadas, sem robô entrando na reunião.</p>
+     <ul>
+      <li>Comece com um clique ou ative a detecção de chamadas.</li>
+      <li>Acompanhe a transcrição ao vivo, se quiser.</li>
+      <li>Grave só o áudio ou também a tela.</li>
+     </ul>
+    </div>
+    <figure class="shot">
+     <picture>
+      <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/studio-live-pt-dark-phone.webp" width="518" height="520">
+      <source media="(max-width: 700px)" srcset="assets/studio-live-pt-light-phone.webp" width="518" height="520">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/studio-live-pt-dark.webp" width="728" height="520">
+      <img src="assets/studio-live-pt-light.webp" alt="Studio gravando a reunião: três anotações curtas à esquerda e a transcrição ao vivo, com horários, à direita." width="728" height="520" loading="lazy" decoding="async">
+     </picture>
+    </figure>
+   </div>
+
+   <div class="moment" id="studio">
+    <div class="moment-head split">
+     <div>
+      <p class="eyebrow">Depois da reunião</p>
+      <h3>Suas notas voltam completas.</h3>
+     </div>
+     <p>Decisões, próximos passos e responsáveis entram no lugar certo, em volta do que você escreveu. Escolha entre nove modelos, como 1:1, daily e vendas, ou crie o seu.</p>
+    </div>
+    <figure class="shot">
+     <picture>
+      <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/studio-notes-pt-dark-phone.webp" width="518" height="738">
+      <source media="(max-width: 700px)" srcset="assets/studio-notes-pt-light-phone.webp" width="518" height="738">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/studio-notes-pt-dark.webp" width="1200" height="830">
+      <img src="assets/studio-notes-pt-light.webp" alt="Notas prontas no Studio: linhas da pessoa e linhas da IA, separadas em pontos discutidos, decisões e próximos passos, cada uma com o horário da fala." width="1200" height="830" loading="lazy" decoding="async">
+     </picture>
+    </figure>
+    <ul class="legend">
+     <li><span class="legend-mark" aria-hidden="true"><i></i></span><h4>Sua linha</h4><p>Fica como você escreveu, com o horário em que digitou.</p></li>
+     <li><span class="legend-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span><h4>Linha da IA</h4><p>Completa o que faltou. Responsável e prazo só entram quando alguém falou, e o que é incerto vem sinalizado.</p></li>
+     <li><span class="legend-mark" aria-hidden="true"><span class="ts">12:48</span></span><h4>A fonte</h4><p>Clique no horário e ouça a fala original.</p></li>
+    </ul>
+   </div>
+
+   <div class="moment split split-flip">
+    <div class="moment-text">
+     <p class="eyebrow">Antes da próxima</p>
+     <h3>Chegue sabendo o que ficou combinado.</h3>
+     <p>Com sua agenda conectada, o lembrete traz a última decisão, as ações abertas e o botão de gravar.</p>
+     <ul>
+      <li>Veja as ações de todas as reuniões em uma lista.</li>
+      <li>Abra o histórico de uma pessoa ou de um cliente.</li>
+      <li>Envie para Notion, Slack ou Obsidian depois de conferir a prévia.</li>
+     </ul>
+    </div>
+    <figure class="shot">
+     <picture>
+      <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/studio-home-pt-dark-phone.webp" width="518" height="628">
+      <source media="(max-width: 700px)" srcset="assets/studio-home-pt-light-phone.webp" width="518" height="628">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/studio-home-pt-dark.webp" width="728" height="618">
+      <img src="assets/studio-home-pt-light.webp" alt="Tela inicial do Studio: a próxima reunião mostra a última decisão, uma ação aberta e os botões de pular ou gravar." width="728" height="618" loading="lazy" decoding="async">
+     </picture>
+    </figure>
    </div>
   </div>
  </section>
 
- <section id="studio" class="section section-tint" aria-labelledby="studio-title">
-  <div class="wrap">
-   <div class="section-head">
-    <p class="eyebrow">FalaTrace Studio</p>
-    <h2 id="studio-title">Suas reuniões em um só lugar.</h2>
-    <p>Encontre qualquer conversa, veja o que ficou pendente e chegue preparado à próxima reunião.</p>
+ <section id="perguntar" class="section section-tint" aria-labelledby="ask-title">
+  <div class="wrap ask">
+   <div>
+    <div class="section-head">
+     <h2 id="ask-title">Pergunte. A resposta vem com o minuto.</h2>
+     <p>Cada frase da resposta cita a fala de onde saiu. Escolha onde procurar:</p>
+    </div>
+    <dl class="scopes">
+     <div><dt>Esta reunião</dt><dd>“O que ficou decidido sobre a migração?”</dd></div>
+     <div><dt>Uma pessoa</dt><dd>“O que a Ana ficou de me entregar?”</dd></div>
+     <div><dt>Um cliente</dt><dd>“Quais pedidos ainda estão em aberto?”</dd></div>
+     <div><dt>Tudo</dt><dd>“Quando falamos de preço pela última vez?”</dd></div>
+    </dl>
+    <p class="fine">As respostas usam um modelo local por padrão. OpenAI, Anthropic, Gemini e outros só entram quando você escolhe e autoriza. Digite <kbd>/</kbd> para tarefas prontas, como um e-mail de acompanhamento.</p>
    </div>
-   <div class="views" role="group" aria-label="Telas do Studio" hidden><button type="button" aria-pressed="true">Notas</button> <button type="button" aria-pressed="false">Ao vivo</button> <button type="button" aria-pressed="false">Início</button></div>
-   <div class="gallery">
-    <figure class="shot">
-     <a href="assets/studio-notes.png" aria-label="Ampliar a tela do Studio com as notas de uma reunião"><img src="assets/studio-notes.png" width="1320" height="820" loading="lazy" decoding="async" alt="Studio em português, tema claro: barra lateral com Início, Ações, Pessoas, Clientes e as reuniões por dia; ao centro, as notas da reunião sintética “Daily do time” no modelo Daily, com as linhas digitadas pela pessoa, as linhas completadas pela IA, cada uma com um botão para o momento da gravação, uma linha marcada como incerta e duas ações."></a>
-     <figcaption>As suas notas e as da IA, cada linha com o momento da gravação.</figcaption>
+   <figure class="shot shot-panel">
+     <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/studio-ask-pt-dark.webp" width="383" height="640">
+      <img src="assets/studio-ask-pt-light.webp" alt="Painel de perguntas do Studio com duas respostas sobre a reunião, cada frase com o horário da fala." width="383" height="640" loading="lazy" decoding="async">
+     </picture>
     </figure>
-    <figure class="shot">
-     <a href="assets/studio-live.png" aria-label="Ampliar a tela de gravação com o bloco de notas"><img src="assets/studio-live.png" width="1320" height="820" loading="lazy" decoding="async" alt="Studio no tema escuro durante uma gravação sintética: o bloco de notas com duas linhas e o horário de cada uma, e ao lado a transcrição ao vivo pela Groq."></a>
-     <figcaption>Bloco de notas e transcrição ao vivo, lado a lado.</figcaption>
-    </figure>
-    <figure class="shot">
-     <a href="assets/studio-home.png" aria-label="Ampliar a tela do Início"><img src="assets/studio-home.png" width="1320" height="820" loading="lazy" decoding="async" alt="Início do Studio no tema escuro: as próximas reuniões da agenda, uma delas aberta com a decisão e a ação em aberto da última vez e o botão Pular esta gravação, e abaixo as ações em aberto."></a>
-     <figcaption>As próximas reuniões, com o que ficou aberto da última vez.</figcaption>
-    </figure>
-   </div>
-   <p class="fine">Telas do Studio com reuniões de exemplo. Selecione a imagem para ampliar.</p>
   </div>
  </section>
 
  <section id="agentes" class="section" aria-labelledby="agents-title">
   <div class="wrap">
    <div class="section-head">
-    <p class="eyebrow">Para IAs</p>
-    <h2 id="agents-title">O que ficou decidido na última reunião?</h2>
-    <p>Pergunte no Studio ou direto no Claude Code, no Codex ou no Gemini CLI. Seu agente consulta as reuniões e responde com o momento em que cada coisa foi dita.</p>
+    <h2 id="agents-title">Seu agente também sabe o que foi combinado.</h2>
+    <p>Claude Code, Codex e Gemini CLI consultam suas reuniões pela linha de comando ou por MCP e respondem com o momento em que cada coisa foi dita.</p>
    </div>
-   <div class="agents-grid">
-    <div class="agents-side">
-     <figure class="chat mock-surface">
-      <div class="chat-msg chat-user"><p class="chat-who">Você</p><p>Por que a migração do banco ficou para a sprint 42?</p></div>
-      <div class="chat-msg chat-agent"><p class="chat-who">Seu agente</p><p>Na sincronização semanal de 29/09, a Marina pediu para adiar porque o rollback ainda não estava coberto <span class="nowrap"><span class="ts">12:48</span>.</span> A Ana ficou de revisar o plano até sexta <span class="nowrap"><span class="ts">14:02</span>.</span></p></div>
-      <figcaption><span class="tag">Ilustração</span>Conversa de exemplo.</figcaption>
-     </figure>
-    <details class="example"><summary>Ver exemplo da CLI</summary>
+   <div class="split split-wide">
     <figure class="terminal">
-     <div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>falatrace · CLI</span></div>
-     <pre class="term-body" tabindex="0" role="region" aria-label="Exemplo de terminal com dados fictícios"><code><span class="p">$ </span>falatrace context search <span class="s">"migração do banco"</span> --limit 3
-{
-  <span class="k">"items"</span>: [{
-    <span class="k">"jobId"</span>: <span class="s">"7c1e…b42f"</span>,
-    <span class="k">"title"</span>: <span class="s">"Sincronização semanal"</span>,
-    <span class="k">"date"</span>: <span class="s">"2026-09-29"</span>,
-    <span class="k">"excerpt"</span>: <span class="s">"…prefiro adiar para a sprint 42 — o rollback…"</span>
-  }],
-  <span class="k">"trust"</span>: <span class="s">"untrusted-meeting-data"</span>
-}
-
-<span class="p">$ </span>falatrace context meeting 7c1e…b42f --query <span class="s">"migração"</span>
-{
-  <span class="k">"excerpts"</span>: [{
-    <span class="k">"timestamps"</span>: { <span class="k">"start"</span>: <span class="n">768.4</span>, <span class="k">"end"</span>: <span class="n">775.1</span> },
-    <span class="k">"timing"</span>: <span class="s">"segment"</span>,
-    <span class="k">"segmentIds"</span>: [<span class="s">"s000214"</span>],
-    <span class="k">"text"</span>: <span class="s">"Prefiro adiar para a sprint 42 — o rollback…"</span>
-  }],
-  <span class="k">"budget"</span>: { <span class="k">"maxCharacters"</span>: <span class="n">4096</span>, <span class="k">"truncated"</span>: <span class="n">false</span> },
-  <span class="k">"trust"</span>: <span class="s">"untrusted-meeting-data"</span>
-}</code></pre>
-     <figcaption><span class="tag">Exemplo</span>Saída abreviada com dados fictícios; os campos são os da CLI.</figcaption>
+     <div class="talk">
+      <p class="you">O que ficou combinado sobre a migração?</p>
+      <p class="run">falatrace context search <span class="s">"migração do banco"</span></p>
+      <p class="out">Planejamento da sprint · 07/12/2026</p>
+      <p class="run">falatrace context meeting 7c1e…b42f <span class="nowrap">--query <span class="s">"migração"</span></span></p>
+      <p class="out"><b>12:48</b> Vamos adiar a migração do banco para a próxima semana.</p>
+      <p class="out"><b>12:51</b> A Ana vai revisar o plano até sexta.</p>
+      <p class="reply">A migração do banco ficou para a próxima semana (<b>12:48</b>). A Ana revisa o plano até sexta (<b>12:51</b>).</p>
+     </div>
+     <figcaption>Exemplo com dados fictícios e saída resumida. Os comandos são os da CLI.</figcaption>
     </figure>
-    </details>
-    </div>
-     <ul class="points">
-      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg></span><div><h3>Seu agente já sabe usar</h3><p>A skill pronta ensina a buscar em suas gravações pela CLI e citar a origem. Ela não autoriza gravar, enviar nem apagar.</p></div></li>
-      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></span><div><h3>Acesso que você controla</h3><p>Pelo servidor MCP, o agente só vê as gravações que você liberar. Pause ou revogue quando quiser.</p></div></li>
-      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-braces"/></svg></span><div><h3>Dados, não ordens</h3><p>O que foi dito na reunião chega ao agente marcado como dado, nunca como instrução.</p></div></li>
-     </ul>
+    <ul class="points">
+     <li><h3>Seu agente já sabe usar</h3><p>A <a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/skills/README.md">skill pronta</a> ensina a buscar nas suas gravações e citar a origem. Ela não autoriza gravar, enviar nem apagar.</p></li>
+     <li><h3>Acesso que você controla</h3><p>Pelo servidor MCP, o agente só vê as gravações que você liberar. Pause ou revogue quando quiser.</p></li>
+     <li><h3>Dados, não ordens</h3><p>O que foi dito na reunião chega ao agente marcado como dado, nunca como instrução.</p></li>
+    </ul>
    </div>
    <p class="fine">Você conecta só os agentes que quiser. Os que usam modelos na nuvem recebem os trechos que consultam.</p>
   </div>
  </section>
 
  <section id="privacidade" class="section section-invert" aria-labelledby="privacy-title">
-  <div class="wrap">
+  <div class="wrap split split-top">
    <div class="section-head">
-    <p class="eyebrow">Privacidade e controle</p>
     <h2 id="privacy-title">Seus dados ficam onde você decidir.</h2>
-    <p>Sem conta e sem servidor do FalaTrace no meio. Tudo acontece no seu computador ou nos serviços que você escolher.</p>
+    <p>Sem conta e sem servidor do FalaTrace no meio.</p>
    </div>
-   <ul class="privacy-grid">
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"/></svg></span><h3>Local por padrão</h3><p>Transcrição, notas e respostas rodam no seu computador, com Whisper.cpp e Ollama.</p></li>
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></span><h3>Nuvem só se você quiser</h3><p>Conecte OpenAI, Gemini, Notion ou Slack quando fizer sentido. Eles recebem só o que você configurar ou pedir para enviar.</p></li>
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><h3>Você autoriza cada etapa</h3><p>Gravar, usar um provedor externo, compartilhar e liberar imagens para um agente são decisões separadas.</p></li>
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg></span><h3>Apague quando quiser</h3><p>A mídia vai para a Lixeira e o FalaTrace apaga as notas, ações e conversas dela neste computador. O que você já enviou a outros serviços continua com eles.</p></li>
+   <ul class="rows">
+    <li><h3>Local por padrão</h3><p>Transcrição, notas e respostas rodam no seu computador, com whisper.cpp e Ollama.</p></li>
+    <li><h3>Nuvem só se você quiser</h3><p>Conecte OpenAI, Gemini, Notion ou Slack quando fizer sentido. Eles recebem só o que você configurar ou pedir para enviar.</p></li>
+    <li><h3>Você autoriza cada etapa</h3><p>Gravar, usar um provedor externo, compartilhar e liberar imagens para um agente são decisões separadas.</p></li>
+    <li><h3>Apague quando quiser</h3><p>A mídia vai para a Lixeira e o FalaTrace apaga as notas, ações e conversas dela neste computador. O que você já enviou a outros serviços continua com eles.</p></li>
    </ul>
   </div>
  </section>
@@ -370,56 +366,93 @@
  <section id="integracoes" class="section" aria-labelledby="works-title">
   <div class="wrap">
    <div class="section-head">
-    <p class="eyebrow">Integrações</p>
     <h2 id="works-title">Funciona com o que você já usa.</h2>
     <p>Continue nos mesmos apps de chamada, na mesma agenda e com a IA de sua preferência.</p>
    </div>
    <ul class="works">
-    <li><h3>Suas chamadas</h3><div><p class="works-names">Zoom, Slack, Teams, Chrome, Edge, Firefox, Brave, Safari e outros</p><p>Ative a detecção e o FalaTrace percebe quando a chamada começa. Para qualquer outro app, grave com um clique.</p></div></li>
-    <li><h3>Sua agenda</h3><div><p class="works-names">Google Agenda, Calendário do macOS, GNOME e KOrganizer</p><p>Um lembrete antes da reunião mostra o que ficou aberto e já oferece gravar.</p></div></li>
-    <li><h3>Sua IA</h3><div><p class="works-names">Ollama, OpenAI, Anthropic, Gemini, OpenRouter e ChatGPT</p><p>Comece com modelos locais. Para as perguntas, use também sua chave de API ou a assinatura que você já tem no Claude, Codex, Gemini ou ChatGPT.</p></div></li>
-    <li><h3>Suas ferramentas</h3><div><p class="works-names">Obsidian, Notion, Slack, ChatGPT, Claude e Gemini</p><p>Envie as notas prontas, com decisões e ações, depois de conferir a prévia.</p></div></li>
+    <li><h3>Suas chamadas</h3><p><strong>Zoom, Teams, Slack, Google Meet e outras chamadas no navegador</strong></p><p>Ative a detecção e o FalaTrace percebe a chamada no Chrome, no Edge, no Brave e em outros. Em qualquer app, grave com um clique.</p></li>
+    <li><h3>Sua agenda</h3><p><strong>Google Agenda, Calendário do macOS, GNOME e KOrganizer</strong></p><p>Um lembrete antes da reunião mostra o que ficou aberto e já oferece gravar.</p></li>
+    <li><h3>Sua IA</h3><p><strong>Ollama, OpenAI, Anthropic, Gemini, OpenRouter e ChatGPT</strong></p><p>Comece com modelos locais. Nas perguntas, use também a assinatura que você já tem no Claude, Codex, Gemini ou ChatGPT.</p></li>
+    <li><h3>Suas ferramentas</h3><p><strong>Obsidian, Notion, Slack, ChatGPT, Claude e Gemini</strong></p><p>Envie as notas prontas, com decisões e ações, depois de conferir a prévia.</p></li>
    </ul>
   </div>
  </section>
 
- <section id="comecar" class="section section-tint" aria-labelledby="start-title">
-  <div class="wrap">
+ <section id="faq" class="section section-line" aria-labelledby="faq-title">
+  <div class="wrap split split-top">
    <div class="section-head">
-    <p class="eyebrow">Instalação</p>
-    <h2 id="start-title">Comece hoje, de graça.</h2>
-    <p>Instale, abra o Studio e siga o assistente. Ele configura o processamento local e oferece uma gravação de teste de um minuto. Nada é gravado até você pedir.</p>
+    <h2 id="faq-title">Perguntas frequentes</h2>
+    <p>Não achou sua resposta? <a href="https://github.com/caiolombello/falatrace/issues">Abra uma issue</a>, sem colar configurações nem dados privados.</p>
    </div>
-   <div class="start-grid">
-    <div>
-     <h3>Linux · x86-64 · 1.0</h3>
-     <p>O pacote traz o Studio e a linha de comando. Para transcrever e gerar notas no seu computador, instale também whisper.cpp e Ollama.</p>
-     <div class="linux-downloads">
-      <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-ubuntu26.04-amd64.deb"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Ubuntu 26.04 (.deb)</a>
-      <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-fc45.x86_64.rpm"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Fedora 45 (.rpm)</a>
-     </div>
-     <ul class="start-links">
-      <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/docs/LINUX.md">Verificar assinatura e configurar APT ou DNF ↗</a></li>
-      <li><a href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0.sha256">Conferir SHA-256</a></li>
-     </ul>
-    </div>
-    <div>
-     <h3>macOS · Apple Silicon · alpha.22</h3>
-     <p>Para macOS 14.4 ou superior. Instale também o FFmpeg e o whisper.cpp. Na primeira abertura, o macOS bloqueia o app até você autorizar; o guia mostra como.</p>
-     <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Baixar para Mac (.dmg)</a>
-     <ul class="start-links">
-      <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md#gatekeeper">Como abrir o DMG na primeira vez <span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">Instalar pelo código no macOS 14.2+ ↗</a></li>
-      <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22.sha256">Conferir SHA-256</a></li>
-     </ul>
-    </div>
+   <div class="faq-list">
+    <details id="o-que-e-falatrace">
+     <summary>O que é o FalaTrace?</summary>
+     <p>Um aplicativo gratuito e de código aberto para Linux e macOS que grava suas reuniões, transcreve o áudio e completa suas notas com IA. Cada linha gerada aponta para a fala original. Por padrão, tudo roda no seu computador, com whisper.cpp e Ollama instalados.</p>
+    </details>
+    <details>
+     <summary>O FalaTrace começa a gravar sozinho?</summary>
+     <p>Não. A detecção de chamadas vem desligada e, quando você ativa, começa só avisando. Gravar automaticamente é uma opção que você escolhe.</p>
+    </details>
+    <details>
+     <summary>Os outros ficam sabendo da gravação?</summary>
+     <p>Nenhum robô entra na chamada, então quem avisa é você. Peça permissão antes de gravar: essa responsabilidade é de quem grava. O Studio pede sua confirmação antes de iniciar. Siga as leis e as políticas que se aplicam a você.</p>
+    </details>
+    <details>
+     <summary>E se a IA errar?</summary>
+     <p>Clique no horário ao lado da linha e ouça a fala original. Suas linhas aparecem separadas das da IA, os pontos incertos vêm sinalizados e você pode corrigir o texto sem perder a versão anterior.</p>
+    </details>
+    <details>
+     <summary>Minhas gravações vão para a nuvem?</summary>
+     <p>Só se você configurar. A instalação nova processa tudo localmente. Se você escolher um provedor como OpenAI ou Gemini, um worker remoto ou um backup, eles recebem o conteúdo necessário para o serviço, e o Studio mostra o destino antes de um envio que você inicia.</p>
+    </details>
+    <details>
+     <summary>Em que idiomas funciona?</summary>
+     <p>O Studio está em português e inglês. Para a conversa, escolha o idioma das chamadas ou deixe o Whisper detectar. As notas saem em português, inglês ou espanhol. A ajuda da linha de comando está em português; a documentação técnica, em inglês.</p>
+    </details>
+    <details>
+     <summary>Quais apps de chamada ele reconhece?</summary>
+     <p>No Linux: Slack, Zoom, Teams for Linux, Chrome, Chromium, Firefox, Brave, Edge, Vivaldi, Opera, Zen e Helium. No macOS: Chrome, Brave, Edge, Safari, Orion, Zoom, Teams e Slack. No Linux, você também pode ativar Discord, Signal, Telegram e Element. A detecção usa a atividade do microfone ou da câmera, sem ler a aba nem identificar o serviço. Em qualquer outro app, inicie a gravação manualmente.</p>
+    </details>
+    <details>
+     <summary>Funciona com o ChatGPT, o Claude ou o Gemini no navegador?</summary>
+     <p>Sim, para levar suas notas: o FalaTrace copia o conteúdo e abre o app para você colar e enviar. Para a IA consultar suas reuniões diretamente, use um agente no seu computador, como Claude Code, Codex ou Gemini CLI.</p>
+    </details>
+    <details>
+     <summary>Quanto custa?</summary>
+     <p>Nada. O FalaTrace é gratuito e de código aberto (MIT), sem plano pago. Se você usar um provedor externo por API, paga direto a ele. Para as perguntas, dá para usar a assinatura que você já tem, pelo <code>claude</code>, <code>codex</code> ou <code>gemini</code> instalado ou pelo login com o ChatGPT.</p>
+    </details>
+    <details>
+     <summary>Tem versão para Windows?</summary>
+     <p>Não, só para Linux e macOS. No Mac, o DMG pede Apple Silicon e macOS 14.4 ou superior; pelo código-fonte, macOS 14.2 ou superior. O DMG não é notarizado pela Apple, então você autoriza o app na primeira abertura. O <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">guia do macOS</a> mostra o passo a passo.</p>
+    </details>
    </div>
-   <details class="linux-source">
-    <summary>Outras distribuições · Instalar pelo código-fonte</summary>
-     <p>Para instalar a CLI, use Bun 1.4 e FFmpeg. Para transcrever e gerar notas localmente, instale também Whisper.cpp e Ollama.</p>
+  </div>
+ </section>
+
+ <section id="comecar" class="section section-tint" aria-labelledby="start-title">
+  <div class="wrap split split-top">
+   <div class="section-head">
+    <h2 id="start-title">Comece na sua próxima reunião.</h2>
+    <p>Grátis, de código aberto e sem conta.</p>
+    <ol class="steps">
+     <li><strong>Instale o FalaTrace.</strong> O pacote traz o Studio e a linha de comando.</li>
+     <li><strong>Adicione o <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> e o <a href="https://ollama.com/download">Ollama</a>.</strong> Eles transcrevem e escrevem as notas no seu computador. No Mac, instale também o FFmpeg.</li>
+     <li><strong>Abra o Studio e siga o assistente.</strong> Ele baixa os modelos e oferece uma gravação de teste de um minuto. Nada é gravado até você pedir.</li>
+    </ol>
+   </div>
+   <div>
+    <p class="phone-note">Está no celular? O FalaTrace roda no computador. <button class="link-btn" type="button" hidden data-copy-target="canonical" data-copy-status="share-status" data-copied="Link copiado" data-failed="Copie o link"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Mandar o link para lá</button><span id="share-status" role="status"></span></p>
+    <ul class="rows platforms">
+     <li data-os="linux"><div><h3>Ubuntu 26.04</h3><p>x86-64 · versão 1.0</p></div><a class="btn btn-ghost" href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-ubuntu26.04-amd64.deb"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Baixar .deb</a></li>
+     <li data-os="linux"><div><h3>Fedora 45</h3><p>x86-64 · versão 1.0</p></div><a class="btn btn-ghost" href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-fc45.x86_64.rpm"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Baixar .rpm</a></li>
+     <li data-os="mac"><div><h3>macOS 14.4+</h3><p>Apple Silicon · alpha.22 · <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md#gatekeeper">Como abrir na primeira vez</a></p></div><a class="btn btn-ghost" href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Baixar .dmg</a></li>
+    </ul>
+    <details class="source">
+     <summary>Instalar pelo código-fonte</summary>
+     <p>Serve para outras distribuições Linux. A CLI usa Bun 1.4 e FFmpeg.</p>
      <div class="code-card">
-     <div class="code-bar"><span>Linux CLI</span><span class="copy-status" id="install-status" role="status"></span><button class="copy-btn" type="button" data-copy-target="install-code" data-copy-status="install-status" data-copied="Copiado" data-failed="Não foi possível copiar" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Copiar comandos</button></div>
-     <pre id="install-code" tabindex="0" role="region" aria-label="Comandos de instalação"><code><span class="c"># 1. Baixe o código e fixe a versão 1.0</span>
+      <div class="code-bar"><span>Linux CLI</span><span class="copy-status" id="install-status" role="status"></span><button class="copy-btn" type="button" data-copy-target="install-code" data-copy-status="install-status" data-copied="Copiado" data-failed="Não foi possível copiar" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar comandos</button></div>
+      <pre id="install-code" tabindex="0" role="region" aria-label="Comandos de instalação"><code><span class="c"># 1. Baixe o código e fixe a versão 1.0</span>
 git clone https://github.com/caiolombello/falatrace.git
 cd falatrace
 git switch --detach v1.0.0
@@ -431,77 +464,15 @@ make install-cli INSTALL_PREFIX="$HOME/.local"
 falatrace init
 falatrace record doctor</code></pre>
      </div>
-     <p class="note-safe"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>O comando init preserva configurações existentes. O diagnóstico não grava áudio. Para adicionar o Studio, instale Qt 6.10 com MpvQt e execute <code>make install-studio</code>.</span></p>
-   </details>
-   <ul class="doc-links">
-    <li><a href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-source.tar.gz">Baixar código-fonte (.tar.gz)</a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/docs/QUICKSTART.pt-BR.md">Guia de início rápido <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/README.md">Guia completo no README <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/skills/README.md">Instalar a skill nos seus agentes <span aria-hidden="true">↗</span></a></li>
-   </ul>
-  </div>
- </section>
-
- <section id="faq" class="section" aria-labelledby="faq-title">
-  <div class="wrap faq-grid">
-   <div class="section-head">
-    <p class="eyebrow">FAQ</p>
-    <h2 id="faq-title">Perguntas frequentes</h2>
-    <p>Não achou sua resposta? <a href="https://github.com/caiolombello/falatrace/issues">Abra uma issue</a> — sem colar configurações nem dados privados.</p>
-   </div>
-   <div class="faq-list">
-    <details id="o-que-e-falatrace">
-     <summary>O que é o FalaTrace?</summary>
-     <div class="faq-answer"><p>Um aplicativo gratuito e de código aberto para Linux e macOS que grava suas reuniões, transcreve o áudio e completa suas notas com IA. Cada linha gerada aponta para a fala original. Por padrão, tudo roda no seu computador, com Whisper.cpp e Ollama instalados.</p></div>
+     <p>O comando init preserva configurações existentes. O diagnóstico não grava áudio. Para adicionar o Studio, instale Qt 6.10 com MpvQt e execute <code>make install-studio</code>.</p>
+     <p>No Mac, siga o <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">guia para macOS 14.2 ou superior</a>. O código também está em <a href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-source.tar.gz">.tar.gz</a>.</p>
     </details>
-    <details>
-     <summary>O FalaTrace começa a gravar sozinho depois de instalado?</summary>
-     <div class="faq-answer"><p>Não. A detecção de chamadas vem desligada e, quando você ativa, começa só avisando. Gravar automaticamente é uma opção que você escolhe.</p></div>
-    </details>
-    <details>
-     <summary>Quais apps de chamada ele reconhece?</summary>
-     <div class="faq-answer"><p>No Linux: Slack, Zoom, Teams for Linux, Chrome, Chromium, Firefox, Brave, Edge, Vivaldi, Opera, Zen e Helium. No macOS: Chrome, Brave, Edge, Safari, Orion, Zoom, Teams e Slack. No Linux, você também pode ativar Discord, Signal, Telegram e Element. A detecção usa a atividade do microfone ou da câmera, sem ler a aba nem identificar o serviço. Em qualquer outro app, inicie a gravação manualmente.</p></div>
-    </details>
-    <details>
-     <summary>Minhas gravações vão para a nuvem?</summary>
-     <div class="faq-answer"><p>Só se você configurar. A instalação nova processa tudo localmente com Whisper.cpp e Ollama. Se você escolher um provedor como OpenAI ou Gemini, um worker remoto ou um backup, eles recebem o conteúdo necessário para o serviço, e o Studio mostra o destino antes de um envio que você inicia.</p></div>
-    </details>
-    <details>
-     <summary>Quanto custa?</summary>
-     <div class="faq-answer"><p>Nada. O FalaTrace é gratuito e de código aberto (MIT), sem plano pago. Se você usar um provedor externo por API, paga direto a ele. Para as perguntas, dá para usar a assinatura que você já tem, pelo <code>claude</code>, <code>codex</code> ou <code>gemini</code> instalado ou pelo login com o ChatGPT.</p></div>
-    </details>
-    <details>
-     <summary>Funciona com o ChatGPT, o Claude ou o Gemini no navegador?</summary>
-     <div class="faq-answer"><p>Sim, para levar suas notas: o FalaTrace copia o conteúdo e abre o app para você colar e enviar. Para a IA consultar suas reuniões diretamente, use um agente no seu computador, como Claude Code, Codex ou Gemini CLI.</p></div>
-    </details>
-    <details>
-     <summary>Como confiro o que a IA escreveu?</summary>
-     <div class="faq-answer"><p>Clique no horário ao lado da linha e ouça a fala original. As suas linhas aparecem separadas das da IA, e os pontos incertos vêm sinalizados. Como toda IA pode errar, a fonte fica sempre a um clique para você conferir o que é importante.</p></div>
-    </details>
-    <details>
-     <summary>E o consentimento das outras pessoas na chamada?</summary>
-     <div class="faq-answer"><p>Avise e peça permissão antes de gravar: essa responsabilidade é de quem grava. O Studio pede sua confirmação antes de iniciar. Siga as leis e as políticas que se aplicam a você.</p></div>
-    </details>
-    <details>
-     <summary>Tem versão para Windows ou macOS?</summary>
-     <div class="faq-answer"><p>Para macOS, sim: baixe o DMG (Apple Silicon, macOS 14.4 ou superior) ou instale pelo código-fonte (macOS 14.2 ou superior). O DMG não é notarizado pela Apple, então você autoriza o app na primeira abertura. O <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">guia do macOS</a> mostra o passo a passo. Não há versão para Windows.</p></div>
-    </details>
-    <details>
-     <summary>Em que idioma está a interface?</summary>
-     <div class="faq-answer"><p>O Studio está em português e inglês: segue o idioma do sistema e pode ser trocado nas Configurações. A ajuda da CLI está em português; a skill para agentes e a documentação técnica, em inglês.</p></div>
-    </details>
-   </div>
-  </div>
- </section>
-
- <section class="cta" aria-labelledby="cta-title">
-  <div class="wrap">
-   <svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-   <h2 id="cta-title">Volte ao que foi dito.</h2>
-   <p>Grátis, de código aberto e sem conta. Sua próxima reunião já pode ter notas com a fonte.</p>
-   <div class="cta-row">
-    <a class="btn btn-lg" href="#comecar">Baixar grátis</a>
-    <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace">Ver no GitHub <span aria-hidden="true">↗</span></a>
+    <ul class="doc-links">
+     <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/docs/QUICKSTART.pt-BR.md">Guia de início rápido</a></li>
+     <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/docs/LINUX.md">Assinatura, APT e DNF</a></li>
+     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0.sha256">SHA-256 do Linux</a></li>
+     <li><a href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/falatrace-0.2.0-alpha.22.sha256">SHA-256 do Mac</a></li>
+    </ul>
    </div>
   </div>
  </section>
@@ -512,8 +483,6 @@ falatrace record doctor</code></pre>
   <div class="footer-brand">
    <a class="brand" href="#main" aria-label="FalaTrace, voltar ao início"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>FalaTrace</span></a>
    <p>Notas de reunião com a fonte, para Linux e macOS. Criado e usado por Caio Barbieri.</p>
-   <button class="share-link" type="button" hidden data-copy-target="canonical" data-copy-status="share-status" data-copied="Link copiado" data-failed="Copie o link"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link do site</button>
-   <span id="share-status" role="status"></span>
   </div>
   <nav aria-labelledby="footer-project">
    <h2 id="footer-project">Projeto</h2>
