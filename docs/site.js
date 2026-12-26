@@ -31,6 +31,13 @@
   views.hidden = false;
 })();
 
+// Only one of the voice sample and the film plays at a time.
+document.addEventListener("play", (event) => {
+  for (const media of document.querySelectorAll("audio, video")) {
+    if (media !== event.target) media.pause();
+  }
+}, true);
+
 (() => {
   const player = document.querySelector(".player");
   const audio = player.querySelector("audio");

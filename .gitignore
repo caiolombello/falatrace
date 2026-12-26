@@ -27,6 +27,8 @@ worker.env
 !docs/assets/*.jpg
 !docs/assets/sample-pt.mp3
 !docs/assets/sample-en.mp3
+!docs/assets/film-pt.webm
+!docs/assets/film-pt.mp4
 __pycache__/
 
 # Raycast extension icon (generated from docs/assets/falatrace-avatar.svg).
