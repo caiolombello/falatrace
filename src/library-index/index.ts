@@ -404,6 +404,13 @@ export class LibraryIndex implements AssistantIndexReader {
     }
   }
 
+  /** Reads the files again now, even if the in-memory copy was just checked (another index removed a recording). */
+  async revalidate(): Promise<void> {
+    await this.loading?.catch(() => undefined);
+    this.loadedAt = undefined;
+    await this.load();
+  }
+
   /** Revalidates the in-memory copy against the files (another process may have refreshed). */
   private load(): Promise<void> {
     const fresh = this.loadedAt !== undefined && this.now() - this.loadedAt < (this.deps.revalidateMs ?? 1_000);

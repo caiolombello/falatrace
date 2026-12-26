@@ -63,6 +63,19 @@ describe("removeJob", () => {
     await expect(index.restoreJob("x")).rejects.toThrow("Identificador de gravação inválido.");
   });
 
+  test("revalidate shows a removal made by another index before the copy in memory is due", async () => {
+    fixture = await makeRoot();
+    const budget = await meeting(fixture, "orcamento", "2026-10-01T13:00:00.000Z", "orçamento");
+    const roadmap = await meeting(fixture, "roadmap", "2026-10-02T13:00:00.000Z", "roadmap");
+    const reader = new LibraryIndex(config(), { revalidateMs: 3_600_000 });
+    await reader.refresh();
+    expect((await reader.listFacts()).map((facts) => facts.jobId)).toContain(budget.id);
+    await new LibraryIndex(config()).removeJob(budget.id);
+    expect((await reader.listFacts()).map((facts) => facts.jobId)).toContain(budget.id);
+    await reader.revalidate();
+    expect((await reader.listFacts()).map((facts) => facts.jobId)).toEqual([roadmap.id]);
+  });
+
   test("a removal while a refresh reads the recording is not undone by that refresh", async () => {
     fixture = await makeRoot();
     const budget = await meeting(fixture, "orcamento", "2026-10-01T13:00:00.000Z", "orçamento");

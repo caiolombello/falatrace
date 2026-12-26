@@ -93,7 +93,7 @@ export const deletionBridge: BridgeFamily<BridgeContext> = {
         } finally {
           context.library.invalidate();
           // People, clients and search read a long-lived copy of the facts: read it again without this recording.
-          await context.studio.snapshot().catch(() => undefined);
+          await context.studio.revalidate().catch(() => undefined);
         }
       });
     }

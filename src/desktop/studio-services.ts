@@ -128,6 +128,13 @@ export class StudioServices {
     })().catch(() => undefined);
   }
 
+  /** Drops what was just deleted: the index files are read again now, not after their usual minimum age. */
+  async revalidate(): Promise<void> {
+    const services = await this.services();
+    await services.index.revalidate();
+    await this.snapshot(services);
+  }
+
   /** Re-reads the facts (after an edit that re-indexed one recording, for example). */
   async snapshot(services?: AppServices): Promise<void> {
     const active = services ?? await this.services();

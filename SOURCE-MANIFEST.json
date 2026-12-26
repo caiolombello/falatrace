@@ -2455,8 +2455,8 @@
     },
     {
       "path": "src/desktop/deletion-bridge.ts",
-      "sha256": "add869162b3593ea80cf901e5965d248ab686ca78fd6fef9df3ed552f79801ac",
-      "bytes": 5566
+      "sha256": "773dae24036d2cc9ccadf946cc4ddd48f35a59c6b5249170c45c7c86de66dae9",
+      "bytes": 5568
     },
     {
       "path": "src/desktop/diarization-view.test.ts",
@@ -2585,8 +2585,8 @@
     },
     {
       "path": "src/desktop/studio-services.ts",
-      "sha256": "50d4287332b7ee9f0376716284fba59682be0a2b16dbdca72dc01f5a83ab90d9",
-      "bytes": 9193
+      "sha256": "3351786ae65e5d0fbf57b98b6a45094d9d8c6efe0ef505faea2953ade118f8d5",
+      "bytes": 9463
     },
     {
       "path": "src/desktop/summary-bridge.ts",
@@ -2995,8 +2995,8 @@
     },
     {
       "path": "src/library-index/__tests__/removal.test.ts",
-      "sha256": "b2126304be10f99f891369f25baa906f606e42753ae31ebd697fc857a793cca5",
-      "bytes": 11122
+      "sha256": "7babb57d0f2a72d4931a1f1b90fb4d91e3f92e131a0fcc592010842b3d8e78fd",
+      "bytes": 11921
     },
     {
       "path": "src/library-index/__tests__/resilience.test.ts",
@@ -3025,8 +3025,8 @@
     },
     {
       "path": "src/library-index/index.ts",
-      "sha256": "e4d5e15a3bda88a18b1dd334acf0a8d9dc8c4dffc0bc01ad48d122a840cdcf98",
-      "bytes": 24475
+      "sha256": "ab21418e2cca83c242f7b1037377fa4672b78603b10f61136fedac39f93ded2d",
+      "bytes": 24737
     },
     {
       "path": "src/library-index/store.ts",
