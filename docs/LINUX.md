@@ -1,13 +1,13 @@
 # FalaTrace for Linux · x86-64
 
-[Ubuntu 26.04 (.deb)](https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.23/falatrace-0.2.0-alpha.23-ubuntu26.04-amd64.deb) · [Fedora 45 (.rpm)](https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.23/falatrace-0.2.0-alpha.23-fc45.x86_64.rpm) · [Release](https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.23)
+[Ubuntu 26.04 (.deb)](https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-ubuntu26.04-amd64.deb) · [Fedora 45 (.rpm)](https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-fc45.x86_64.rpm) · [Release](https://github.com/caiolombello/falatrace/releases/tag/v1.0.0)
 
 ## Instalação
 
 Abra o pacote da sua distribuição com o instalador do sistema. Se preferir o terminal, use o comando correspondente na pasta de download.
 
-- Ubuntu 26.04 com Universe habilitado — `sudo apt install ./falatrace-0.2.0-alpha.23-ubuntu26.04-amd64.deb`
-- Fedora 45 — `sudo dnf install ./falatrace-0.2.0-alpha.23-fc45.x86_64.rpm`
+- Ubuntu 26.04 com Universe habilitado — `sudo apt install ./falatrace-1.0.0-ubuntu26.04-amd64.deb`
+- Fedora 45 — `sudo dnf install ./falatrace-1.0.0-fc45.x86_64.rpm`
 
 Abra **FalaTrace Studio** no menu. O pacote inclui a interface e a CLI. O áudio usa PipeWire com compatibilidade PulseAudio e a sessão do usuário precisa de systemd. Para IA local, instale [whisper.cpp](https://github.com/ggml-org/whisper.cpp) e [Ollama](https://ollama.com/download/linux) separadamente. O assistente verifica a configuração e pede autorização para baixar modelos. A gravação automática vem desligada. [Primeiros passos](QUICKSTART.pt-BR.md)
 
@@ -29,14 +29,14 @@ gpg --show-keys --fingerprint falatrace.asc
 # AB7D A480 9F66 C52D 7B36  6844 E7AA 0F1C A1E8 1A98
 gpg --dearmor -o falatrace.gpg falatrace.asc
 # Ubuntu
-gpgv --keyring ./falatrace.gpg falatrace-0.2.0-alpha.23-ubuntu26.04-amd64.deb.asc falatrace-0.2.0-alpha.23-ubuntu26.04-amd64.deb
+gpgv --keyring ./falatrace.gpg falatrace-1.0.0-ubuntu26.04-amd64.deb.asc falatrace-1.0.0-ubuntu26.04-amd64.deb
 # Fedora
-gpgv --keyring ./falatrace.gpg falatrace-0.2.0-alpha.23-fc45.x86_64.rpm.asc falatrace-0.2.0-alpha.23-fc45.x86_64.rpm
+gpgv --keyring ./falatrace.gpg falatrace-1.0.0-fc45.x86_64.rpm.asc falatrace-1.0.0-fc45.x86_64.rpm
 ```
 
 ## Atualizações opcionais · Optional updates
 
-Para receber versões **alpha** pelo sistema, use apenas a seção da sua distribuição após conferir a chave. Inspect the downloaded repository configuration before installing it. These channels track **alpha** releases. The standalone packages do not enable them.
+Para receber as versões novas pelo sistema, use apenas a seção da sua distribuição após conferir a chave. Inspect the downloaded repository configuration before installing it. The standalone packages do not enable them.
 
 ### Ubuntu 26.04
 
@@ -61,6 +61,6 @@ sudo dnf install falatrace
 
 ## Remoção · Removal
 
-Stop recording and processing, then disable user services in Settings. Use `sudo apt remove falatrace` or `sudo dnf remove falatrace`. If you opted into updates, remove the matching repository file and key you added above. Personal recordings, notes and configuration stay in your home directory. To roll back, reinstall the previous source version from [alpha.22](https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.22).
+Stop recording and processing, then disable user services in Settings. Use `sudo apt remove falatrace` or `sudo dnf remove falatrace`. If you opted into updates, remove the matching repository file and key you added above. Personal recordings, notes and configuration stay in your home directory. To go back to [alpha.23](https://github.com/caiolombello/falatrace/releases/tag/v0.2.0-alpha.23), download its package and run `sudo apt install --allow-downgrades ./<package>.deb` or `sudo dnf downgrade ./<package>.rpm`. Your data stays, except recordings you deleted in 1.0.0.
 
-Antes de remover, termine as gravações e tarefas e desative os serviços nas configurações. Remova o pacote com o comando acima e, se tiver optado pelas atualizações, remova também os dois arquivos que instalou para o repositório. Suas gravações, notas e configurações ficam preservadas.
+Antes de remover, termine as gravações e tarefas e desative os serviços nas configurações. Remova o pacote com o comando acima e, se tiver optado pelas atualizações, remova também os dois arquivos que instalou para o repositório. Suas gravações, notas e configurações ficam preservadas. Para voltar à alpha.23, baixe o pacote dela e use os comandos de downgrade acima.

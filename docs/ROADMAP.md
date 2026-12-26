@@ -1,10 +1,28 @@
-# Completion goal and finite roadmap
+# Roadmap
 
-Alpha.23 · [Linux distribution](ALPHA23.md) for Ubuntu 26.04 and Fedora 45 on x86-64. Other architectures and desktop sessions still need testing.
+## 1.0.0
+
+1.0 closes the scope that FalaTrace set for itself on Linux: record with visible controls, transcribe and write notes on this computer, follow every AI line back to its moment, review and export, choose what leaves the computer, install and update from signed packages, and delete a recording with everything derived from it. Settings, commands and `--json` fields are stable within 1.x. What was tested is in the [release notes](RELEASE-1.0.0.md#verification).
+
+1.0 does not close the validation gates that need real equipment, people or models. They were part of the [completion gates](#completion-gates) below and are still open, now as work after 1.0:
+
+- **Native calls.** A recorded acceptance test for each app, desktop and capture backend: visible REC, pause, stop, the intended tracks, interruption and denied permission. Every row in [compatibility](COMPATIBILITY.md) keeps its current evidence level until then.
+- **Quality.** A consented benchmark for transcription, notes, speakers, voices and frame choice. No quality claim is made meanwhile.
+- **Accessibility.** Screen readers and other display scales on a physical desktop.
+- **macOS.** Notarization, Intel builds, a clean-machine install and a DMG newer than alpha.22.
+- **Linux.** Other distributions, ARM and a graphical package install on a physical computer.
+- **Deletion elsewhere.** Remote, archive and backup copies are not deleted with a recording.
+- **Later features.** Choosing one track of a recording, resuming long work without repeating a step, backup to Google Drive, names from the active speaker in the meeting app, and [replaceable memory](#replaceable-memory-adapters--planned-not-implemented).
+
+The rest of this page is the history of how the scope was set and what each release closed.
+
+## Checkpoints before 1.0
+
+Alpha.23 checkpoint, 2026-12-22: [Linux distribution](ALPHA23.md) for Ubuntu 26.04 and Fedora 45 on x86-64. Other architectures and desktop sessions still need testing.
 
 Alpha.22 checkpoint, 2026-12-21: FalaTrace runs on macOS, from source or from a DMG, with audio and screen capture, call detection, background jobs, notifications, reminders, the macOS Calendar and the Studio. Notarization and Intel builds remain open; see [ALPHA22.md](ALPHA22.md#limits).
 
-Alpha.15 checkpoint, 2026-10-26: notes typed during a meeting become the skeleton of its summary, which follows a template and cites the transcript; an assistant answers questions about a meeting, a person, a client or the library with citations, through local Ollama, an API key, an ACP agent, a subscription CLI or Sign in with ChatGPT; people, clients and action items are gathered from processed meetings; calendar reminders carry a brief and record or skip choices; notes can be shared to Obsidian, Notion, Slack or an AI app after a preview and consent; an optional live transcript and media retention complete the batch. The CLI and a Studio rebuilt around the notes cover all of it, and speaker name suggestions, known voices and the direct Google Calendar connection ship with it. Verification is synthetic: real providers, agents, calendars and model quality were not exercised, and the Studio journeys run the real QML through a PySide6 port, not the native binary. A unified deletion that also removes a recording's notes, summary choices, action and client states, revisions and exports remains open (see [privacy](PRIVACY.md#deleting-a-recording)).
+Alpha.15 checkpoint, 2026-10-26: notes typed during a meeting become the skeleton of its summary, which follows a template and cites the transcript; an assistant answers questions about a meeting, a person, a client or the library with citations, through local Ollama, an API key, an ACP agent, a subscription CLI or Sign in with ChatGPT; people, clients and action items are gathered from processed meetings; calendar reminders carry a brief and record or skip choices; notes can be shared to Obsidian, Notion, Slack or an AI app after a preview and consent; an optional live transcript and media retention complete the batch. The CLI and a Studio rebuilt around the notes cover all of it, and speaker name suggestions, known voices and the direct Google Calendar connection ship with it. Verification is synthetic: real providers, agents, calendars and model quality were not exercised, and the Studio journeys run the real QML through a PySide6 port, not the native binary. A unified deletion that also removes a recording's notes, summary choices, action and client states, revisions and exports stayed open until 1.0.0 (see [privacy](PRIVACY.md#deleting-a-recording)).
 
 Alpha.14 checkpoint, 2026-10-06: every option, API keys, model downloads, services and timers are managed from the Studio, with a guided first use, destinations shown before manual processing, an English interface and an install path from source (`make install-studio`). This covers the configuration and disclosure parts of the provider/privacy onboarding item; whether new users can explain where their data goes has not been checked with people. It also adds a source install path for the Studio to the portable release item. CI now renders the real QML offscreen; native journey validation on a physical desktop remains open.
 
@@ -53,15 +71,15 @@ Roadmap documentation, reviewed 2026-10-01; the alpha.7 application and release 
 
 ## Existing workstream detail
 
-The alpha prioritizes safe recording state, traceable context and explicit data boundaries.
+The alpha releases prioritized safe recording state, traceable context and explicit data boundaries.
 
 1. **Native recording validation:** test supported desktops/backends with specific user consent; verify visible REC, pause future automation versus stop current capture, interruption recovery, and bounded dependencies. Done when real tests pass with private recordings retained locally.
 2. **Reviewable summaries:** source jumps per claim, original versus approximate timestamps, uncertainty and provider/destination displayed. Done when a seeded unsupported claim is visibly flagged and a reviewer can reach its source; evaluate model quality separately from scripted fixtures.
 3. **Visual context in the UI:** alpha.3 implements a locally tested opt-in transcript-first adapter with requests tied to validated timestamps, persistent frame/inference/byte budgets, cancellation, hash/cache, TTL and explicit cleanup. Synthetic selections, scoped results, budgets, cancel/error and explicit consent have offline coverage. Native playback and semantic model validation remain pending; see ALPHA3.md.
 4. **Provider / privacy onboarding:** show local/external destination, dependencies, retention and deletion scope before processing. Done when new users can explain where their data goes and existing config remains intact.
-5. **Portable release:** reproducible source install, cold download, runtime/license notices, native accessibility and desktop validation. Done before shipping binaries or broader-platform claims. The macOS DMG has its runtime and license notices; notarization and a clean-machine install are still open. Linux stays source-only until then.
+5. **Portable release:** reproducible source install, cold download, runtime/license notices, native accessibility and desktop validation. Done before shipping binaries or broader-platform claims. The macOS DMG has its runtime and license notices; notarization and a clean-machine install are still open. Linux packages arrived in alpha.23.
 
-No chat/API entitlement is bundled. Costs and latency depend on configured providers; retries/cancellation do not retract data already accepted by them. Remote unified deletion and complete multi-file transactional publication remain future work.
+No chat/API entitlement is bundled. Costs and latency depend on configured providers; retries/cancellation do not retract data already accepted by them. Deleting remote copies together with a recording and complete multi-file transactional publication remain future work.
 
 
 ## Speaker corrections and subtitles — local candidate, partially implemented
@@ -76,7 +94,7 @@ not inferred from offline fixtures. Legacy consumers now use reviewed views;
 explicit summary regeneration and revision-bound frames have production routes
 tested with stubs. Studio now composes the same explicit plan/consent/run/cancel
 contract through its Summary tab, without enabling disabled settings. Automatic
-regeneration and unified export purge remain gaps; real model quality is unvalidated.
+regeneration remains a gap (export purge arrived in 1.0.0); real model quality is unvalidated.
 Original APIs remain historical, and repeated frame analysis can be refused by
 the existing persisted identity lock. The criteria below remain
 separate; text-only completion does not close the entire roadmap.

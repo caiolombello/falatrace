@@ -1,6 +1,6 @@
 # Privacy and data
 
-Where FalaTrace keeps your data, what leaves the computer and when, how media retention works, and what deleting a recording does and does not remove. FalaTrace has no account and no hosted service. For the Google Calendar sign-in, see the [privacy policy page](https://falatrace.com/en/privacy/).
+Where FalaTrace keeps your data, what leaves the computer and when, how media retention works, and what deleting a recording removes and what it leaves. FalaTrace has no account and no hosted service. For the Google Calendar sign-in, see the [privacy policy page](https://falatrace.com/en/privacy/).
 
 Record only with the permission of the people involved. Automatic call detection is opt-in and does not establish consent. Do not paste configuration, recordings or transcripts into public issues.
 
@@ -127,17 +127,30 @@ Separate older settings remove only processing work data: `retention.localComple
 
 ## Deleting a recording
 
-Deleting a recording (in `falatrace tui`; the Studio has no delete action) first invalidates the derived AI context, and cancels the deletion if that fails. It then moves the media and its `<name>.recording/` folder (with the transcripts and summaries) to the Trash, deletes its jobs' queue records and work files, and removes its calendar link, its live transcript, the assistant conversations about it (other conversations lose their citations to it) and its share log. The Trash keeps a full copy until you empty it.
+You can delete a recording in the Studio (**Delete recording…**, in the meeting's menu), in `falatrace tui`, or with the CLI:
 
-It does **not** yet remove:
+```sh
+falatrace library delete <job-id>         # show what would be deleted, without deleting
+falatrace library delete <job-id> --yes   # delete it
+```
 
-- the meeting notes, summary choices, action states and client choices of that recording;
-- the live transcript of a capture that was never processed (it goes 30 days after the capture);
-- human revisions, reviewed summaries and exported files;
-- remote, archive and backup copies, and the archive catalog;
-- anything already sent to a provider, a destination or an agent.
+All three do the same thing. The Studio and the CLI first show how many processings there are, what goes to the Trash and whether a copy exists elsewhere. The confirmation holds only for the file and processings that were shown. A recording that is still being captured, processed or backed up is refused. The derived AI context is invalidated first, and nothing is deleted if that fails.
 
-The library index drops the recording on its next refresh, and people pages stop listing it. A unified deletion of every derived file is on the [roadmap](ROADMAP.md).
+| What | Where it goes |
+| --- | --- |
+| The media file and its `<name>.recording/` folder, with the published transcripts and summaries | The Trash, until you empty it. The folder is `$XDG_DATA_HOME/Trash` (default `~/.local/share/Trash`), also on macOS, where Finder does not show it. |
+| Queue records and work files; notes; template and language choices; revisions, reviewed summaries and managed exports; speakers and their name suggestions; subtitles; frames and visual reviews; action states; client choice; calendar link; live transcript; share log; the assistant conversations about it; caches and temporary copies | Deleted for good |
+
+Other assistant conversations stay and lose their citations to the recording. Restoring from the Trash brings back only the media and the published results. When two recordings use the same media file, what belongs to that file (actions, subtitles, frames) stays until the last one is deleted. If something cannot be deleted, FalaTrace says what and keeps the recording listed, so you can delete it again.
+
+These stay on purpose:
+
+- copies on a remote worker, archive, S3 or Proton Drive, and the records that say where they are; such a recording can still be listed as remote;
+- anything already sent to a provider, a destination or an agent;
+- files you exported or shared to a folder of your choice, including Obsidian notes;
+- known voices, the people list and timesheet entries, which gather several recordings;
+- agent permissions and spending ledgers, which hold ids, hashes and counters;
+- a marker with the recording's id, so the library index does not bring it back.
 
 ## Uninstalling
 

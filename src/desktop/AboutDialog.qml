@@ -15,7 +15,7 @@ FtDialog {
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 2
                 Label { text: "FalaTrace Studio"; color: ink; font.pixelSize: 17; font.weight: Font.DemiBold }
-                Label { text: t("Gravações e contexto com origem para Linux · experimental"); color: muted; font.pixelSize: 12; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                Label { text: t("Notas de reunião ligadas à gravação"); color: muted; font.pixelSize: 12; wrapMode: Text.WordWrap; Layout.fillWidth: true }
             }
         }
         Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: divider }

@@ -9,7 +9,7 @@ import {
 test("the overview starts with the banner and pitch, then groups tasks, without the old duplicated list", () => {
   const help = mainHelp(productVersion);
   const lines = help.split("\n");
-  expect(lines[0]).toBe(`FalaTrace ${productVersion} (Linux, experimental)`);
+  expect(lines[0]).toBe(`FalaTrace ${productVersion} (Linux)`);
   expect(lines[1]).toContain("Notas de reunião");
   // Strings the CLI contract tests rely on.
   for (const text of ["FalaTrace", "context meeting", "calls pause"]) expect(help).toContain(text);

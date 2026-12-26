@@ -41,8 +41,8 @@ b+='<rect x="884" y="310" width="290" height="150" rx="6" fill="#102B2A"/><rect 
 b+='<path d="M60 624H1178" stroke="#D4DDD5" stroke-width="4"/><path d="M60 624H806" stroke="#0F705A" stroke-width="4"/><circle cx="806" cy="624" r="7" fill="#102B2A"/>'+txt('00:00',40,665,16,C['muted'],mono=True)+txt('02:08',775,665,16,C['deepMint'],mono=True)+txt('03:12',1130,665,16,C['muted'],mono=True)
 svg('falatrace-workflow-concept.svg',1240,720,b,'Notes linked to the moment','Synthetic interface concept. Transcript, note and illustrative frame refer to 02:08 of sample-video.mp4; no model quality claim.')
 b=f'<rect width="1200" height="630" fill="{C["paper"]}"/>'+f'<g transform="translate(54 52) scale(1.5)">'+mark(C['ink'],C['deepMint'])+'</g>'
-b+=txt('FalaTrace',170,122,70,weight=700)+txt('Experimental alpha · Linux',60,216,40,C['rust'],weight=600)+txt('Your recordings.',60,318,64,weight=700)+txt('A trace you can follow.',60,398,64,weight=700)+txt('02:08  →  note  →  source',60,515,42,C['deepMint'],mono=True)+txt('Open source · AI integrations you choose',60,577,28,C['muted'])
-svg('falatrace-social-card.svg',1200,630,b,'FalaTrace experimental alpha','Your recordings. A trace you can follow. An illustrative source reference, not a claim of verified AI accuracy.')
+b+=txt('FalaTrace',170,122,70,weight=700)+txt('Meeting notes · Linux and macOS',60,216,40,C['rust'],weight=600)+txt('Your recordings.',60,318,64,weight=700)+txt('A trace you can follow.',60,398,64,weight=700)+txt('02:08  →  note  →  source',60,515,42,C['deepMint'],mono=True)+txt('Open source · AI integrations you choose',60,577,28,C['muted'])
+svg('falatrace-social-card.svg',1200,630,b,'FalaTrace','Your recordings. A trace you can follow. An illustrative source reference, not a claim of verified AI accuracy.')
 # Side-by-side exact-size, light/dark, avatar comparisons. All source is repo-native vector/code.
 shutil.copyfile(kit/'assets/falatrace-mark-light.svg',out/'comparison-old-f.svg')
 shutil.copyfile(kit/'THIRD-PARTY-NOTICES.txt',REPO/'branding/THIRD-PARTY-NOTICES.txt')

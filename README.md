@@ -7,7 +7,7 @@
 
 [falatrace.com (Português)](https://falatrace.com/) · [English](https://falatrace.com/en/)
 
-Meeting notes for Linux and macOS that point back to the recording. You type short notes during the meeting. After it, the AI completes them with what was said, and every line it adds cites the moment of the recording it came from. Recording, transcription and notes run on your computer by default. FalaTrace is an experimental alpha (0.2.0-alpha.23); see [evidence and limits](docs/EVIDENCE-AND-LIMITS.md).
+Meeting notes for Linux and macOS that point back to the recording. You type short notes during the meeting. After it, the AI completes them with what was said, and every line it adds cites the moment of the recording it came from. Recording, transcription and notes run on your computer by default. This is version 1.0.0 ([what's new](docs/RELEASE-1.0.0.md)); [evidence and limits](docs/EVIDENCE-AND-LIMITS.md) says what was tested and what was not.
 
 ![FalaTrace Studio with a synthetic meeting: the sidebar with Home, Actions, People, Clients and the meetings by day; the meeting's notes in the middle, with your lines, the lines the AI completed and a citation to the moment of each](docs/assets/studio-notes-en.png)
 
@@ -15,7 +15,7 @@ Meeting notes for Linux and macOS that point back to the recording. You type sho
 
 ## Install
 
-**Linux x86-64** · [Ubuntu 26.04 (.deb)](https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.23/falatrace-0.2.0-alpha.23-ubuntu26.04-amd64.deb) · [Fedora 45 (.rpm)](https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.23/falatrace-0.2.0-alpha.23-fc45.x86_64.rpm) · [Signatures, migration, APT and DNF](docs/LINUX.md)
+**Linux x86-64** · [Ubuntu 26.04 (.deb)](https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-ubuntu26.04-amd64.deb) · [Fedora 45 (.rpm)](https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-fc45.x86_64.rpm) · [Signatures, migration, APT and DNF](docs/LINUX.md)
 
 Open the package in the system installer and launch FalaTrace Studio from the menu. The CLI is included. For local AI, install whisper.cpp and Ollama separately. [Mac download (alpha.22)](https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg)
 
@@ -61,7 +61,7 @@ Details: [notes and templates](docs/NOTES-AND-TEMPLATES.md), [assistant](docs/AS
 
 - **Local by default.** A new configuration transcribes with Whisper.cpp and writes notes with Ollama on this computer. Nothing is processed automatically until you turn it on.
 - **You see every destination first.** Processing, questions and shares you start name the destination before anything leaves the computer, and ask for your consent when it does. A setting that picks an external provider applies to every recording until you change it.
-- **Your data stays in private files.** Notes, conversations, people and action states are files only your user can read. Deleting a recording does not yet remove all of them; see [privacy and data](docs/PRIVACY.md).
+- **Your data stays in private files.** Notes, conversations, people and action states are files only your user can read. Deleting a recording removes everything FalaTrace derived from it on this computer; copies elsewhere stay. See [privacy and data](docs/PRIVACY.md#deleting-a-recording).
 - **Record with permission.** Confirm that the people in the call agree. Automatic call detection is opt-in and does not establish consent.
 
 **Agents.** Local agents such as Claude Code, Codex and Gemini CLI can read bounded, cited context through the CLI (any processed recording, like any program you run) or a local MCP server (only the recordings you grant): [skill](skills/README.md), [agent access](skills/falatrace/references/agent-frames.md).

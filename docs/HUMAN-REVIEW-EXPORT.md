@@ -149,11 +149,10 @@ destination. A delivery log records the destination and the content hash, never
 the content. See [sharing](SHARING.md).
 
 Copies already exported remain separate snapshots and are not refreshed by a
-later edit. A new removal planner inventories managed snapshots and reports what
-would remain, but does not execute their deletion. Existing deletion preserves
-new sidecars; existing work retention refuses unsafe paths or snapshot references.
-Unified deletion and remaining distribution/native validation remain separate
-roadmap criteria. See [Reviewed snapshot compatibility](REVIEWED-SNAPSHOT-COMPATIBILITY.md).
+later edit. [Deleting a recording](PRIVACY.md#deleting-a-recording) also deletes its
+revisions, reviewed summaries and managed exports. Copies saved to a folder of your
+choice stay. Work retention still refuses unsafe paths or snapshot references.
+See [Reviewed snapshot compatibility](REVIEWED-SNAPSHOT-COMPATIBILITY.md).
 
 ## CLI and reproducible offline checks
 

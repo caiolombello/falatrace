@@ -87,7 +87,8 @@ The public workflow runs on `main` and pull requests: install, type checks, lint
 ## Releases
 
 - During development, `CHANGELOG.md` has a top `## Unreleased — <theme>` section: bold lead-ins, CLI commands, and a final **Checks.** bullet with the test and journey counts.
-- A release commit `chore(release): 0.2.0-alpha.N` bumps `package.json` and `SOURCE-MANIFEST.json`, renames the CHANGELOG heading, adds `docs/ALPHA<N>.md` (changes, verification, limits, installation and rollback), and updates the README version line, `skills/falatrace/SKILL.md`, `skills/README.md`, the ROADMAP checkpoint, `docs/UX-VERIFICATION.md`, `THIRD-PARTY-NOTICES.md` when dependencies changed, and both landing pages (announce bar, install commands, tag and tarball links, counts).
+- Versions follow SemVer. Within 1.x, documented settings, commands and `--json` fields keep working; breaking one needs 2.0. Test versions use a `-beta.N` or `-rc.N` suffix and are published as GitHub pre-releases.
+- A release commit `chore(release): X.Y.Z` bumps `package.json` and `SOURCE-MANIFEST.json`, renames the CHANGELOG heading, adds `docs/RELEASE-X.Y.Z.md` (changes, verification, limits, installation and rollback), and updates the README version line, `skills/falatrace/SKILL.md`, `skills/README.md`, the ROADMAP checkpoint, `docs/UX-VERIFICATION.md`, `THIRD-PARTY-NOTICES.md` when dependencies changed, and both landing pages (announce bar, install commands, tag and tarball links, counts).
 - Commits follow Conventional Commits (`feat(notes): …`, `fix(bridge): …`, `docs(site): …`).
 
 ## Packaging boundaries

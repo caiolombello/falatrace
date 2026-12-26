@@ -282,7 +282,7 @@ export const commandHelp = (command: string | undefined): string | undefined =>
 export const HELP_COMMANDS: readonly string[] = Object.freeze(Object.keys(COMMAND_HELP));
 
 /** `falatrace help`: banner and pitch first, then one line per task, grouped. */
-export const mainHelp = (version: string): string => `FalaTrace ${version} (${hostPlatform() === "darwin" ? "macOS" : "Linux"}, experimental)
+export const mainHelp = (version: string): string => `FalaTrace ${version} (${hostPlatform() === "darwin" ? "macOS" : "Linux"})
 Notas de reunião locais: você anota, o FalaTrace completa com o que foi dito, e cada linha leva ao momento da gravação.
 
 Uso: falatrace <comando> [opções]     Detalhes de um comando: falatrace help <comando>

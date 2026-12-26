@@ -1,6 +1,6 @@
 # Início rápido
 
-Da instalação até as primeiras notas de reunião. O FalaTrace é uma versão alpha experimental para Linux: confira os provedores e destinos antes de gravar algo real e grave só com a permissão das pessoas envolvidas. [English](QUICKSTART.md)
+Da instalação até as primeiras notas de reunião. Confira os provedores e destinos antes de gravar algo real e grave só com a permissão das pessoas envolvidas. [English](QUICKSTART.md)
 
 ## 1. Instalar
 

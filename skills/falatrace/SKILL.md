@@ -7,7 +7,7 @@ compatibility: Linux or macOS; installed falatrace CLI and optional FalaTrace St
 
 # FalaTrace: recordings with traceable evidence
 
-Packaged with FalaTrace 0.2.0-alpha.23. Check the installed CLI version before using current behavior. Speaker-turn text is automatic output for review, separate from the canonical transcript; unavailable subtitle-operation status is uncertainty, not proof that generation finished.
+Packaged with FalaTrace 1.0.0. Check the installed CLI version before using current behavior. Speaker-turn text is automatic output for review, separate from the canonical transcript; unavailable subtitle-operation status is uncertainty, not proof that generation finished.
 
 Use the installed executable; prefer `falatrace`, falling back to the compatible `recording-cli` alias. Verify `--version` and `help` before selecting commands. Do not install, initialize or overwrite config automatically. Read [commands and output contracts](references/commands.md) for exact syntax, formats and mutation boundaries; read [visual evidence](references/visual-evidence.md) when transcript evidence is insufficient.
 
@@ -48,7 +48,7 @@ Keep frame timestamps inside the selected interval and selected original segment
 
 ## Return and limitations
 
-Report what was read versus generated, original/approximate timestamps, source IDs/provenance, uncertainty and missing evidence. Alpha is experimental: native capture/audio/call performance, playback/PTS and real-model semantics are not established by offline fixture tests. Call-light is opt-in, not a default or proven lag fix. Retention is partly lazy/derived-only; no assertion of global provider caps, background deletion or complete remote erasure.
+Report what was read versus generated, original/approximate timestamps, source IDs/provenance, uncertainty and missing evidence. Native capture/audio/call performance, playback/PTS and real-model semantics are not established by offline fixture tests. Call-light is opt-in, not a default or proven lag fix. Retention is partly lazy/derived-only; no assertion of global provider caps, background deletion or complete remote erasure.
 
 The optional synthetic scenarios in `evals/evals.json` describe expected behavior. They are not a model benchmark, authorization or a request to capture/infer.
 

@@ -50,7 +50,7 @@ var EN = {
     "Arraste ou use as setas para cima e para baixo; Home volta ao tamanho automático.": "Drag, or use the Up and Down arrows; Home goes back to the automatic size.",
     "Arraste para ajustar a altura do vídeo; clique duas vezes para o tamanho automático.": "Drag to adjust the video height; double-click for the automatic size.",
     "Sobre o FalaTrace": "About FalaTrace",
-    "Gravações e contexto com origem para Linux · experimental": "Recordings and traceable context for Linux · experimental",
+    "Notas de reunião ligadas à gravação": "Meeting notes that point back to the recording",
     "Studio em execução: ": "Running Studio: ",
     "Build local: ": "Local build: ",
     "Captura parada, com aviso: ": "Capture stopped, with a warning: ",

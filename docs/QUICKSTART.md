@@ -1,6 +1,6 @@
 # Quickstart
 
-From installation to your first meeting notes. FalaTrace is an experimental Linux alpha: check the providers and destinations before you record anything real, and record only with the permission of the people involved. [Português](QUICKSTART.pt-BR.md)
+From installation to your first meeting notes. Check the providers and destinations before you record anything real, and record only with the permission of the people involved. [Português](QUICKSTART.pt-BR.md)
 
 ## 1. Install
 

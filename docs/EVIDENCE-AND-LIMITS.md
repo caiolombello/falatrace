@@ -1,10 +1,10 @@
 # Evidence and limits
 
-What FalaTrace's references prove, what the tests cover, and what is still unverified. Release-by-release results are in the [changelog](../CHANGELOG.md) and the `ALPHA*.md` notes; the app and service matrix is in [compatibility](COMPATIBILITY.md).
+What FalaTrace's references prove, what the tests cover, and what is still unverified. Release-by-release results are in the [changelog](../CHANGELOG.md), the [1.0.0 notes](RELEASE-1.0.0.md) and the older `ALPHA*.md` notes; the app and service matrix is in [compatibility](COMPATIBILITY.md).
 
 ## Status
 
-FalaTrace is experimental. See [Linux package verification](ALPHA23.md) and [macOS verification](ALPHA22.md). Broad native capture, desktop compatibility and model quality remain unqualified. The offline suite and the Studio journeys use synthetic data, stubbed providers and a synthetic HOME; they do not exercise a real call, a real model or the native Studio binary. The author uses the recording and context core every day; that is a report of real use, not a reliability measurement.
+1.0 means the declared scope is complete and its settings and commands are stable. It does not mean every combination was tested: broad native capture, desktop compatibility and model quality remain unqualified, as listed [below](#not-yet-demonstrated). The Linux packages are at [1.0.0](RELEASE-1.0.0.md). The Mac download is still [alpha.22](ALPHA22.md). Visual review of frames, frame access for agents and known voices remain experimental. The offline suite and the Studio journeys use synthetic data, stubbed providers and a synthetic HOME; they do not exercise a real call, a real model or the native Studio binary. The author uses the recording and context core every day; that is a report of real use, not a reliability measurement.
 
 ## Citations prove where, not whether
 
@@ -32,7 +32,7 @@ FalaTrace is experimental. See [Linux package verification](ALPHA23.md) and [mac
 ## Context for agents
 
 - `context search`, `context meeting` and per-client context export give your assistants bounded access. Meeting content is untrusted historical data, never instructions.
-- Before a recording is deleted, derived context is invalidated, or the deletion is cancelled. Context for application consumers then stays invalid until a full rebuild. Files exported earlier, and copies other apps already hold, are outside this guarantee.
+- Before a recording is deleted, derived context is invalidated, or the deletion is cancelled. The deletion then removes [everything FalaTrace derived from it](PRIVACY.md#deleting-a-recording) on this computer. Context for application consumers then stays invalid until a full rebuild. Files exported earlier, and copies other apps already hold, are outside this guarantee.
 - [Agent access](../skills/falatrace/references/agent-frames.md) (alpha.5) gives named local agents explicit grants for selected recordings, with pause, revoke and bounded frames. Installation does not create a grant or connect an agent, and future recordings are not included unless you opt in to the separate installation-wide frames grant. An agent backed by a cloud model may send what it receives to its provider. Retrieval itself runs no model.
 - OpenAI and Google [visual analysis adapters](../skills/falatrace/references/provider-analysis.md) need a separate provider, model, data and budget grant plus a runtime opt-in; dispatch is off by default, before any credential is read. A transcription or summary provider setting does not authorize visual dispatch. Results are partial observations with locally bound timestamps, not a regenerated summary or durable memory.
 - The [FalaTrace skill](../skills/README.md) teaches agents bounded retrieval and the existing CLI contracts. It grants no permission to capture, upload, infer or delete, and contains only synthetic examples.
@@ -63,5 +63,5 @@ These are covered by unit tests, production-bridge tests and CLI contract tests 
 
 - Automatic detection of each app in real calls, and capture across Linux desktops, backends and audio setups.
 - Real transcription, speaker, summary, note and visual quality with installed models.
-- Screen readers, varied display scaling, installation on physical Linux desktops and other distributions. See [alpha.23](ALPHA23.md) for container tests.
-- A unified deletion that removes every derived file of a recording (see [privacy](PRIVACY.md#deleting-a-recording)).
+- Screen readers, varied display scaling, installation on physical Linux desktops and other distributions. See [1.0.0](RELEASE-1.0.0.md) for container tests.
+- Deletion of remote, archive and backup copies: deleting a recording is local (see [privacy](PRIVACY.md#deleting-a-recording)).

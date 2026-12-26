@@ -1,6 +1,6 @@
 # FalaTrace
 
-> Open-source meeting recorder for Linux and macOS. FalaTrace transcribes meetings and links AI notes to the source audio. It is an experimental alpha. Recording requires consent. Processing is local by default with separately installed models. External providers and sharing are optional.
+> Open-source meeting recorder for Linux and macOS. FalaTrace transcribes meetings and links AI notes to the source audio. Recording requires consent. Processing is local by default with separately installed models. External providers and sharing are optional.
 
 ## Product
 

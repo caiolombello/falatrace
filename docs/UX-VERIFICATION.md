@@ -1,4 +1,4 @@
-For the packaged Linux Studio, see [alpha.23](ALPHA23.md).
+For 1.0.0 and the packaged Linux Studio, see [1.0.0](RELEASE-1.0.0.md#verification).
 
 Earlier verification and limits: the [alpha.15 section](#notes-ask-and-a-redesigned-studio--alpha15) at the end and [ALPHA15.md](ALPHA15.md#verification). The historical matrix below describes earlier releases and is not the current feature inventory.
 

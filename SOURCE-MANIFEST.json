@@ -1,6 +1,6 @@
 {
   "scope": "FalaTrace experimental Linux and macOS source release",
-  "version": "0.2.0-alpha.23",
+  "version": "1.0.0",
   "selfExcluded": "SOURCE-MANIFEST.json; external release manifest includes this file",
   "files": [
     {
@@ -40,13 +40,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "4a2fe19c361899c93dc6eb27d0eaa1778ca964cd0169a34dc88390491da818d0",
-      "bytes": 8061
+      "sha256": "48cd8253fed0f3ea35c0ac1475aef4d012320e8cf8933404469874dc3e2113b1",
+      "bytes": 8141
     },
     {
       "path": "SECURITY.md",
-      "sha256": "088cb9ddda11cc63c8a94493954c1466a893298a7956219ae348ec65bec85f27",
-      "bytes": 967
+      "sha256": "b326ca05d6a03ff99103ff0e414bf3380ed92280792a010b122661bdf1a60045",
+      "bytes": 1145
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -100,8 +100,8 @@
     },
     {
       "path": "branding/build_assets.py",
-      "sha256": "3556dc520b4716e012a4a3b559d556ed50b4dc4dbd322c3bf73321b821e81d68",
-      "bytes": 6219
+      "sha256": "6aa45ac11db363737ebfb4831359666e1493e2310ef8bbeb40fa1bb4507eda23",
+      "bytes": 6205
     },
     {
       "path": "branding/source/THIRD-PARTY-NOTICES.txt",
@@ -275,23 +275,23 @@
     },
     {
       "path": "docs/DEVELOPMENT.md",
-      "sha256": "c874d490a080007107888c9bab5b479c9bc085e5290311e723c33d39bdd0365d",
-      "bytes": 10798
+      "sha256": "a4a1c49ffd64d571ecc9ec4ab4baffddd175e7dff570048f73320a0719dfe233",
+      "bytes": 11011
     },
     {
       "path": "docs/EVIDENCE-AND-LIMITS.md",
-      "sha256": "3f7bfff198d56943aac816b653e39513d0b2d1578eb14142bd73f02c1b77f41b",
-      "bytes": 8844
+      "sha256": "e689b7ab5e863b890bdd60171642bbb2da2faa24ecfe86ad5fbd51a99bc3556a",
+      "bytes": 9269
     },
     {
       "path": "docs/HUMAN-REVIEW-EXPORT.md",
-      "sha256": "981a28e9407363f5fc5c6ec13d3315d59b7705020752a20a2e6c946358fc40b6",
-      "bytes": 11382
+      "sha256": "89bcb2cdefc88c5d1d6940a0e118cbe2362067b1561d8e566fdb03db776245d5",
+      "bytes": 11291
     },
     {
       "path": "docs/LINUX.md",
-      "sha256": "45d6a4c110d73ec4cd5fbb9c9078699f975d2c10ed569c3086e7091c81dc12fb",
-      "bytes": 4946
+      "sha256": "cecd8514d4dce8f1594fdbe70d54cf0676f61f4eafff80a9b3b80fa13af14a70",
+      "bytes": 5026
     },
     {
       "path": "docs/LOCAL-AGENT-RETRIEVAL-CONTRACT.md",
@@ -330,18 +330,18 @@
     },
     {
       "path": "docs/PRIVACY.md",
-      "sha256": "ccf8a406fbf40845d5a5159e7e72537a6038c4adb5af5408de171fa60a1c524e",
-      "bytes": 12639
+      "sha256": "fda931fc6ac70bb951959a856987a3ff21c4244218c494379b30e319c21add78",
+      "bytes": 13846
     },
     {
       "path": "docs/QUICKSTART.md",
-      "sha256": "78598a88b57682d7b89d61056a94af0b48678552d7eb80a88b76d36e28a104a5",
-      "bytes": 7813
+      "sha256": "9a92d1adbb7dfe1ca9e18649a41d4d8e83360181d225469332af6ada191e14db",
+      "bytes": 7771
     },
     {
       "path": "docs/QUICKSTART.pt-BR.md",
-      "sha256": "32ee5b8a5eb914ab03705dfe25efe25c7d295ca15124db1d0de00ef9492bcbd9",
-      "bytes": 8329
+      "sha256": "678c7832006dac278e3414b266ac1df7b2ab1ec712ac0ed8ac93280c1cc7d1f1",
+      "bytes": 8271
     },
     {
       "path": "docs/REMINDERS-AND-LIVE.md",
@@ -355,8 +355,8 @@
     },
     {
       "path": "docs/ROADMAP.md",
-      "sha256": "cd4b300afe552af07a18e223f01d5b6e6845693983e0c7779d18be2bb0eef8b9",
-      "bytes": 18794
+      "sha256": "57c4588b09ba708c2434e4109323c2d46ce6c7e88fae754153fd53c1400ee8a6",
+      "bytes": 20654
     },
     {
       "path": "docs/SHARING.md",
@@ -370,8 +370,8 @@
     },
     {
       "path": "docs/UX-VERIFICATION.md",
-      "sha256": "84d77d0d8361b676a472c3f99bce6cc9cfa81f2a500f04dc7b8f3adca57e35d1",
-      "bytes": 21882
+      "sha256": "6d5f0e678b8ed9be4ec2c4ba53e71fa93147b013996c759ca59b29ebcc25357b",
+      "bytes": 21908
     },
     {
       "path": "docs/assets/agent-access-alpha5.png",
@@ -570,8 +570,8 @@
     },
     {
       "path": "docs/en/index.html",
-      "sha256": "1ded786607956efbf6f0d474851e78a522fa6e8f446cbe4eda8d4a5638be0c4f",
-      "bytes": 42815
+      "sha256": "8787affc486ac065393bdf3adce5c96680605fc62ddf4c0141ad40c0d81d464b",
+      "bytes": 42541
     },
     {
       "path": "docs/en/privacy/index.html",
@@ -580,8 +580,8 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "34bf2cd26193d9f8f69868133a3cd375e6de2eb03825796483f42d84882b24f7",
-      "bytes": 43568
+      "sha256": "b6badfb2895b1ea00c82e66c0491cce33c0790afa3554ea158938bb732200e31",
+      "bytes": 43287
     },
     {
       "path": "docs/indexnow.txt",
@@ -630,8 +630,8 @@
     },
     {
       "path": "docs/llms.txt",
-      "sha256": "e9238a5a3c5c3737efebe6165a1b9c6882f3b63c7921eda2aaa375ef2ff5b703",
-      "bytes": 1442
+      "sha256": "c3ee7ee324f2755a026321e785847cd2169cbbaf5349492c4d24c6b517c72c5f",
+      "bytes": 1413
     },
     {
       "path": "docs/privacidade/index.html",
@@ -720,8 +720,8 @@
     },
     {
       "path": "package.json",
-      "sha256": "39de940b6d30cca97c62aa25172a12b55f7c24770fc2ae7c6e8f930cb92d4ef9",
-      "bytes": 1529
+      "sha256": "e221e2ad4fa8fcebb23e1dd96d46a64495bbf8bff4e51e942a12239cd78ffd9c",
+      "bytes": 1520
     },
     {
       "path": "packaging/homebrew/falatrace.rb",
@@ -960,8 +960,8 @@
     },
     {
       "path": "skills/README.md",
-      "sha256": "da2f1fff9f12c7cfcee9c7dbe33032eb725cd93c0adeda65f0e55a5d73953d44",
-      "bytes": 2228
+      "sha256": "7af979b2453119379f4ff8273978902e6fae695d0dc52a801fb093c11af4aba6",
+      "bytes": 2219
     },
     {
       "path": "skills/falatrace/LICENSE",
@@ -970,8 +970,8 @@
     },
     {
       "path": "skills/falatrace/SKILL.md",
-      "sha256": "167005a0385f4aa7cde23121546a1fc7cac2f5d99404c5d9fe87b52de5f2dc58",
-      "bytes": 9732
+      "sha256": "4fcda046baff0361a365cd4c6a839d49f04011f9faf291cf52cf5f7bc2ca78fb",
+      "bytes": 9700
     },
     {
       "path": "skills/falatrace/evals/evals.json",
@@ -985,8 +985,8 @@
     },
     {
       "path": "skills/falatrace/references/commands.md",
-      "sha256": "fc10b41b7ff64e6c614ecb656d6a33e0bb43d314101f95da1de792683818360f",
-      "bytes": 9281
+      "sha256": "84f2ad486406c5a8ba850f61544394a86f59f35015aa4bc128f2d6b3bf3fdf97",
+      "bytes": 9231
     },
     {
       "path": "skills/falatrace/references/provider-analysis.md",
@@ -1600,8 +1600,8 @@
     },
     {
       "path": "src/cli/__tests__/families.test.ts",
-      "sha256": "4fc90fd3276e44a20aead7786ed49731c285a78c79bbd1742ad5457132980288",
-      "bytes": 4426
+      "sha256": "a2694570efd7e2457811b8838b205aa4cf97b79bff96b2758c3262c144b1f925",
+      "bytes": 4412
     },
     {
       "path": "src/cli/__tests__/feature-contracts.test.ts",
@@ -1680,8 +1680,8 @@
     },
     {
       "path": "src/cli/help.ts",
-      "sha256": "bfee647cea5205c3a1b6209c194148c4b396e95ee37f9b964fa4e6728061be8e",
-      "bytes": 20765
+      "sha256": "983a52b1c512a090398674f0d30d44c4ec1bdb0155f9ca2a70b2cea8aa9a65c3",
+      "bytes": 20751
     },
     {
       "path": "src/cli/index.ts",
@@ -1920,8 +1920,8 @@
     },
     {
       "path": "src/desktop/AboutDialog.qml",
-      "sha256": "c47493af19898c618dd6240ea153b31e931a62fb9b345506827fccc7b2c9f742",
-      "bytes": 2545
+      "sha256": "e664459b82b047df13e7f533204df80ae5d52141af5ac2ecc328c98423ebea4d",
+      "bytes": 2524
     },
     {
       "path": "src/desktop/ActionRow.qml",
@@ -2480,8 +2480,8 @@
     },
     {
       "path": "src/desktop/i18n.js",
-      "sha256": "c5cc5889c0ce049552022bb35109a52906160df06ff92ea38d3e54ed40de8d5e",
-      "bytes": 305517
+      "sha256": "1049f7b1018a2ffc94ccd3669459a3d8da09e967c07eb7dcd3952cb257146abd",
+      "bytes": 305484
     },
     {
       "path": "src/desktop/install-macos.ts",
