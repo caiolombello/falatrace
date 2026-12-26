@@ -265,8 +265,8 @@
     },
     {
       "path": "docs/CONFIGURATION.md",
-      "sha256": "e99816a2e424d0a93b8bed1baedf0d82ff6ccab03006c91f15f1517b4effd7b0",
-      "bytes": 28657
+      "sha256": "37cf319d87e4674dc22d08bd0609f2c2b3783737ab9b42efc9e8771d1f67cc24",
+      "bytes": 29086
     },
     {
       "path": "docs/DEVELOPMENT.md",
@@ -925,8 +925,8 @@
     },
     {
       "path": "scripts/test-settings-ux.py",
-      "sha256": "1ec8556189aa04e768d39e3fa6bb78f5e552ecafcbe201eb5b067fd66b766228",
-      "bytes": 90137
+      "sha256": "80c2c79ed11ab6c1c374f81bd75ee47f9d340227775d2ce35f68fdbd9682d934",
+      "bytes": 90135
     },
     {
       "path": "scripts/test-share-ux.py",
@@ -1870,8 +1870,8 @@
     },
     {
       "path": "src/config/defaults.ts",
-      "sha256": "9dab3e920826d7aa9409d8d307b00aedaceeefa3647cac2a30fdbc7394d9ba2e",
-      "bytes": 14354
+      "sha256": "fcd5cf58d74b03acfa4d3bf53e129270e3f5f7c91ba24f60a1dbaa1a9e198fc8",
+      "bytes": 14352
     },
     {
       "path": "src/config/load.ts",
@@ -2760,13 +2760,13 @@
     },
     {
       "path": "src/jobs/__tests__/gemini.test.ts",
-      "sha256": "aa8859b7b2a1660ad5aef4c12dd69d27b81335f1f85c1bc498319c688b27805c",
-      "bytes": 3160
+      "sha256": "34ba3a6708838eda51be2f378a72b36cafc62796eca9ca02b93df7322885e1f4",
+      "bytes": 3434
     },
     {
       "path": "src/jobs/__tests__/geminiPipeline.test.ts",
-      "sha256": "36c16d2421b11c5a79a94e90bbc92d74c96056faabd85082aafe79ac37b905bc",
-      "bytes": 7070
+      "sha256": "61e4a8710da745cda682c090e481c519280cb341d95e1df39031730b947f072f",
+      "bytes": 7596
     },
     {
       "path": "src/jobs/__tests__/jobs.test.ts",
@@ -4225,8 +4225,8 @@
     },
     {
       "path": "src/transcription/__tests__/gemini.test.ts",
-      "sha256": "24f109192b0dbbb9acf65265c098a27f3a8df65afe5c9bd424f3bf6ffa878981",
-      "bytes": 7401
+      "sha256": "8161239e654d206fc3ccb1118f7737f5c66999c5d774ccff5feee152b0ec68c9",
+      "bytes": 13989
     },
     {
       "path": "src/transcription/audio-preflight.ts",
@@ -4235,8 +4235,8 @@
     },
     {
       "path": "src/transcription/gemini.ts",
-      "sha256": "8f2a5b9c5d4884327514b87f04141ace5e54538d3f62dea9bbe4fe2679ce1216",
-      "bytes": 7525
+      "sha256": "412a3ca9ac055df5989ee6d0335b9bde41f3bf491c2d09b7df345b7d8576063c",
+      "bytes": 10706
     },
     {
       "path": "src/transcription/openai.ts",

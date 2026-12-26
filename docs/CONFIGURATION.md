@@ -94,7 +94,7 @@ The **audio test** records five seconds with the saved sources, reports the leve
 | `transcription.whisperCpp.modelPath` | absolute path | models folder, `ggml-large-v3-turbo-q5_0.bin` | Set automatically by **Use this model** after a download. |
 | `transcription.whisperCpp.threads` | 1–256 | 8 | |
 | `transcription.openaiModel` | model name | `gpt-transcribe` | |
-| `transcription.geminiModel` | model name | `gemini-3.5-transcribe` | |
+| `transcription.geminiModel` | model name | `gemini-transcribe-1` | `gemini-transcribe-1` takes recordings up to 2h30. Up to 15 minutes (14min50s) the transcript has speakers; longer ones have word times only, and **Identify speakers** is a separate request, made only when you ask, that sends the audio to OpenAI and stops at 24 MB, about 80 minutes. `gemini-3.5-transcribe`, the default before, and any other name take up to 30 minutes, with speakers. A model saved in your configuration is kept. |
 | `transcription.language` | `auto` or a language code | `pt` | |
 | `transcription.expectedLanguages` | list of codes | empty | Helps OpenAI with multilingual calls. |
 | `transcription.openaiPrompt` | text, up to 8,000 characters | empty | Vocabulary and context; sent to OpenAI with the audio. |

@@ -13,9 +13,14 @@ test("accepts Gemini as an opt-in transcriber while preserving existing defaults
   });
 
   expect(() => validateConfig(config)).not.toThrow();
-  expect(config.transcription.geminiModel).toBe("gemini-3.5-transcribe");
+  expect(config.transcription.geminiModel).toBe("gemini-transcribe-1");
   expect(DEFAULT_CONFIG.transcription.provider).toBe("whisper-cpp");
   expect(config.transcription.openaiModel).toBe("gpt-transcribe");
+});
+
+test("keeps a Gemini model already saved in the configuration", () => {
+  const config = mergeConfig(DEFAULT_CONFIG, { transcription: { provider: "gemini", geminiModel: "gemini-3.5-transcribe" } });
+  expect(config.transcription.geminiModel).toBe("gemini-3.5-transcribe");
 });
 
 test("rejects an invalid Gemini model before it can create an unreadable job", () => {
@@ -60,7 +65,7 @@ test("creates and reloads a Gemini job without applying OpenAI prompt or keyword
 
     expect(job.transcription).toEqual({
       provider: "gemini",
-      model: "gemini-3.5-transcribe",
+      model: "gemini-transcribe-1",
       language: "pt"
     });
     expect(validateJobManifest(store.toManifest(job)).transcription.provider).toBe("gemini");

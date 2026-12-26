@@ -342,7 +342,7 @@ export const DEFAULT_CONFIG: AppConfig = {
     expectedLanguages: [],
     openaiModel: "gpt-transcribe",
     openaiPrompt: "",
-    geminiModel: "gemini-3.5-transcribe",
+    geminiModel: "gemini-transcribe-1",
     whisperCpp: {
       command: "whisper-cli",
       modelPath: join(

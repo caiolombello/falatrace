@@ -17,7 +17,7 @@ const writeExecutable = async (path: string, content: string): Promise<void> => 
   await fs.writeFile(path, content, { mode: 0o700 });
 };
 
-const geminiResponse = (label: string, speaker: string, end = 0.8) => ({
+const geminiResponse = (label: string, speaker?: string, end = 0.8) => ({
   status: "completed",
   steps: [{
     type: "model_output",
@@ -45,7 +45,11 @@ const manifest = (model = "gemini-3.5-transcribe"): JobManifest => ({
   summary: { provider: "ollama", model: "fake-summary" }
 });
 
-test("processes a Gemini job with Ollama summary and removes temporary MP3", async () => {
+for (const [model, seconds, speaker] of [
+  ["gemini-3.5-transcribe", 2.5, "spk_1"],
+  ["gemini-transcribe-1", 2.5, "spk_1"],
+  ["gemini-transcribe-1", 900, undefined]
+] as const) test(`processes a ${seconds} s ${model} job ${speaker ? "with" : "without"} speakers, with Ollama summary, and removes temporary MP3`, async () => {
   const root = await fs.mkdtemp(join(tmpdir(), "recording-gemini-pipeline-"));
   const binDir = join(root, "bin");
   const outputDir = join(root, "artifacts");
@@ -53,7 +57,7 @@ test("processes a Gemini job with Ollama summary and removes temporary MP3", asy
   const originalFetch = globalThis.fetch;
   await fs.mkdir(binDir);
   await fs.writeFile(sourcePath, "fake media");
-  await writeExecutable(join(binDir, "ffprobe"), "#!/usr/bin/env bash\nprintf '2.5\\n'\n");
+  await writeExecutable(join(binDir, "ffprobe"), `#!/usr/bin/env bash\nprintf '${seconds}\\n'\n`);
   await writeExecutable(
     join(binDir, "ffmpeg"),
     `#!/usr/bin/python3
@@ -63,12 +67,12 @@ args=sys.argv[1:]
 output=args[-1]
 if output == '-':
     # Emulate the observed native astats format for this fixture's full
-    # 2.5-second, 16 kHz decoded mono stream; never return container metadata.
+    # length, 16 kHz decoded mono stream; never return container metadata.
     filter_arg=args[args.index('-af')+1]
     match=re.fullmatch(r'astats@(falatrace_paid_[a-f0-9]{24})=metadata=0:reset=0',filter_arg)
     if not match: sys.exit('unexpected synthetic measurement filter')
     prefix='[astats@'+match.group(1)+' @ 0x123] '
-    for metric in ['Overall','Peak level dB: -6.0','Number of samples: 40000']:
+    for metric in ['Overall','Peak level dB: -6.0','Number of samples: ${seconds * 16_000}']:
         print(prefix+metric,file=sys.stderr)
 else:
     Path(output).write_text('fake mp3')
@@ -86,7 +90,8 @@ else:
       const body = JSON.parse(String(init?.body));
       expect(body.store).toBe(false);
       expect(body.input[0].mime_type).toBe("audio/mp3");
-      return Response.json(geminiResponse("Olá", "spk_1"));
+      expect(body.generation_config.transcription_config.mode.diarization_mode).toBe(speaker ? "speaker" : undefined);
+      return Response.json(geminiResponse("Olá", speaker));
     }
     expect(url).toContain("/api/chat");
     summaryRequests += 1;
@@ -105,10 +110,10 @@ else:
 
   try {
     const config = mergeConfig(DEFAULT_CONFIG, {
-      transcription: { provider: "gemini", geminiModel: "gemini-3.5-transcribe" },
+      transcription: { provider: "gemini", geminiModel: model },
       summary: { provider: "ollama", ollamaUrl: "http://127.0.0.1:11434" }
     });
-    const selected=manifest(); selected.source.sha256=await hashFile(sourcePath);
+    const selected=manifest(model); selected.source.sha256=await hashFile(sourcePath);
     await processJob(config, selected, sourcePath, outputDir);
 
     const transcript = JSON.parse(await fs.readFile(join(outputDir, "transcript.json"), "utf-8"));
@@ -116,8 +121,8 @@ else:
     expect(geminiRequests).toBe(1);
     expect(summaryRequests).toBe(1);
     expect(transcript.text).toBe("Olá");
-    expect(transcript.segments).toEqual([{ start: 0, end: 0.8, text: "Olá", speaker: "spk_1" }]);
-    expect(transcript.words).toEqual([{ start: 0, end: 0.8, text: "Olá", speaker: "spk_1" }]);
+    expect(transcript.segments).toEqual([{ start: 0, end: 0.8, text: "Olá", ...(speaker ? { speaker } : {}) }]);
+    expect(transcript.words).toEqual([{ start: 0, end: 0.8, text: "Olá", ...(speaker ? { speaker } : {}) }]);
     expect(summary.title).toBe("Reunião Gemini");
     expect(summary.overview).toBe("Resumo gerado localmente.");
     expect(await fs.stat(join(outputDir, "transcript.md"))).toBeTruthy();
@@ -133,7 +138,10 @@ else:
   }
 });
 
-test("rejects a recording longer than 30 minutes before extracting or sending audio", async () => {
+for (const [model, seconds, limit] of [
+  ["gemini-3.5-transcribe", 1_801, "30 minutos"],
+  ["gemini-transcribe-1", 9_001, "2h30"]
+] as const) test(`${model} rejects a recording longer than ${limit} before extracting or sending audio`, async () => {
   const root = await fs.mkdtemp(join(tmpdir(), "recording-gemini-chunks-"));
   const binDir = join(root, "bin");
   const workDir = join(root, "work");
@@ -143,7 +151,7 @@ test("rejects a recording longer than 30 minutes before extracting or sending au
   await fs.mkdir(binDir);
   await fs.mkdir(workDir);
   await fs.writeFile(sourcePath, "fake media");
-  await writeExecutable(join(binDir, "ffprobe"), "#!/usr/bin/env bash\nprintf '1801\\n'\n");
+  await writeExecutable(join(binDir, "ffprobe"), `#!/usr/bin/env bash\nprintf '${seconds}\\n'\n`);
   await writeExecutable(
     join(binDir, "ffmpeg"),
     `#!/usr/bin/env bash
@@ -157,14 +165,14 @@ printf 'fake mp3' > "$output"
   process.env.PATH = `${binDir}:${originalPath}`;
   process.env.GEMINI_API_KEY = "test-only-key";
   globalThis.fetch = (async () => {
-    requests.push({ duration: 1801, body: {} });
+    requests.push({ duration: seconds, body: {} });
     return Response.json(geminiResponse("não deve ser enviado", "spk_1"));
   }) as unknown as typeof fetch;
 
   try {
     await expect(
-      transcribeWithGemini(sourcePath, workDir, "gemini-3.5-transcribe", "pt")
-    ).rejects.toThrow("30 minutos");
+      transcribeWithGemini(sourcePath, workDir, model, "pt")
+    ).rejects.toThrow(limit);
     expect(requests).toHaveLength(0);
     expect(await fs.stat(ffmpegLog).catch(() => null)).toBeNull();
   } finally {
