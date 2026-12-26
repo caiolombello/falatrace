@@ -141,6 +141,7 @@ summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hero h1 svg { position: absolute; width: 94%; height: .19em; bottom: -.14em; left: 5%; fill: var(--accent); }
 .hero-lead { max-width: 490px; color: var(--muted); font-size: clamp(18px,1.48vw,20px); line-height: 1.55; letter-spacing: -.01em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.film-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; font-weight: 600; }
 .demo { min-width: 0; }
 .demo img { width: 100%; }
 .player { position: relative; width: 84%; margin: -4% auto 0; padding: 18px 22px 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: var(--radius-lg); }
@@ -196,6 +197,14 @@ summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 .views button { border: 1px solid transparent; border-radius: var(--radius); padding: 8px 18px; min-height: 44px; font-size: 16px; font-weight: 600; background: transparent; }
 .views button:hover { border-color: var(--source); }
 .views button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-text); }
+/* Film */
+
+.film .wrap { max-width: 960px; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: #0B1716; box-shadow: var(--shadow); }
+.film details { margin-top: 12px; font-size: 14px; }
+.film ul { list-style: none; color: var(--muted); }
+.film li + li { margin-top: 6px; }
+
 /* Agents */
 
 .agents-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; gap: 24px clamp(24px, 4vw, 48px); }
