@@ -467,7 +467,7 @@ ApplicationWindow {
     property string cliVersion: ""
     property var releaseInfo: ({})
     property bool uxModal: settingsDialog.visible || setupWizard.visible || processDialog.visible || aboutDialog.visible || captureConsent.visible || framesDialog.visible || onboardingDialog.visible || agentDialog.visible || recordingTools.visible || reviewDialog.visible || exportDialog.visible || summaryDialog.visible || speakerSuggestDialog.visible || detailView.menuOpen
-        || shareDialog.visible || mediaRemoveDialog.visible || personDialog.visible || clientDialog.visible || detailView.templatePickerOpen
+        || shareDialog.visible || mediaRemoveDialog.visible || deleteRecordingDialog.visible || personDialog.visible || clientDialog.visible || detailView.templatePickerOpen
         || templateEditor.visible || recipeEditor.visible || shortcutsDialog.visible
     // ── Generating the notes again (DESIGN-STUDIO §2.7) ──
     // A template picked, or "Gerar notas de novo", shows regenerateBar first. Gerar plans the run: a
@@ -1050,14 +1050,14 @@ ApplicationWindow {
     }
     // New op families (DESIGN-STUDIO §2.3): each reply goes to the component that asked (meta.origin),
     // and failures stay in that component's own state, never in errorText or notice.
-    readonly property var familyPrefixes: ["notes-", "live-", "templates-", "assistant-", "recipes-", "share-", "actions-", "action-", "people-", "person-", "clients-", "client-", "meeting-client-", "meeting-override", "home-", "inbox-", "first-run-", "media-", "library-search", "summary-prefs-"]
+    readonly property var familyPrefixes: ["notes-", "live-", "templates-", "assistant-", "recipes-", "share-", "actions-", "action-", "people-", "person-", "clients-", "client-", "meeting-client-", "meeting-override", "home-", "inbox-", "first-run-", "media-", "delete-", "library-search", "summary-prefs-"]
     function isFamilyOp(op) { return familyPrefixes.some(function(prefix){ return op.indexOf(prefix) === 0 }) }
     readonly property var familyOwners: ({
         meetingNotes: function() { return detailView.notesEditor }, notesDocument: function() { return detailView.notesDocument }, librarySearch: function() { return sidebar },
         liveNotes: function() { return liveView.notesEditor }, live: function() { return liveView.transcriptPanel }, templates: function() { return detailView.templatePicker },
         meetingClient: function() { return clientDialog }, ask: function() { return askPanel }, share: function() { return shareDialog }, home: function() { return homeView },
         actions: function() { return actionsView }, people: function() { return peopleView }, clients: function() { return clientsView }, personDialog: function() { return personDialog },
-        clientDialog: function() { return clientDialog }, media: function() { return mediaRemoveDialog }, inbox: function() { return inboxPoller }, firstRun: function() { return homeView },
+        clientDialog: function() { return clientDialog }, media: function() { return mediaRemoveDialog }, deletion: function() { return deleteRecordingDialog }, inbox: function() { return inboxPoller }, firstRun: function() { return homeView },
         settingsNotes: function() { return settingsDialog.notesPage }, settingsAssistant: function() { return settingsDialog.assistantPage },
         templateEditor: function() { return templateEditor }, recipeEditor: function() { return recipeEditor }
     })
@@ -1070,13 +1070,13 @@ ApplicationWindow {
     function familiesConnectionLost() {
         sidebar.connectionLost(); detailView.notesEditor.connectionLost(); detailView.notesDocument.connectionLost(); liveView.notesEditor.connectionLost(); liveView.transcriptPanel.connectionLost()
         detailView.templatePicker.connectionLost(); askPanel.connectionLost(); shareDialog.connectionLost(); homeView.connectionLost(); actionsView.connectionLost()
-        peopleView.connectionLost(); clientsView.connectionLost(); personDialog.connectionLost(); clientDialog.connectionLost(); mediaRemoveDialog.connectionLost(); inboxPoller.connectionLost()
+        peopleView.connectionLost(); clientsView.connectionLost(); personDialog.connectionLost(); clientDialog.connectionLost(); mediaRemoveDialog.connectionLost(); deleteRecordingDialog.connectionLost(); inboxPoller.connectionLost()
         settingsDialog.notesPage.connectionLost(); settingsDialog.assistantPage.connectionLost(); templateEditor.connectionLost(); recipeEditor.connectionLost()
     }
     // Dialogs about the open meeting close with it.
     function closeMeetingDialogs() {
         if (shareDialog.visible && shareDialog.jobId) shareDialog.close()
-        mediaRemoveDialog.close(); detailView.templatePicker.close()
+        mediaRemoveDialog.close(); deleteRecordingDialog.close(); detailView.templatePicker.close()
         if (clientDialog.visible && clientDialog.mode === "assign") clientDialog.close()
     }
     // A meeting (by job id) opened at a moment: the cited time plays when the media can play, else the
@@ -1223,6 +1223,7 @@ ApplicationWindow {
     SpeakerSuggestDialog { id: speakerSuggestDialog }
     ShareDialog { id: shareDialog }
     MediaRemoveDialog { id: mediaRemoveDialog }
+    DeleteRecordingDialog { id: deleteRecordingDialog }
     PersonDialog { id: personDialog }
     ClientDialog { id: clientDialog }
     // Asks before a capture (title: the meeting from the calendar, when known).

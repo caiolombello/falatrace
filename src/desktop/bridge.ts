@@ -81,6 +81,7 @@ import { ASSISTANT_BRIDGE_OPERATIONS, assistantBridge, stopChatGptSignIn } from 
 import { SHARE_BRIDGE_OPERATIONS, shareBridge } from "./share-bridge";
 import { ENTITIES_BRIDGE_OPERATIONS, entitiesBridge } from "./entities-bridge";
 import { firstRunView, HOME_BRIDGE_OPERATIONS, homeBridge } from "./home-bridge";
+import { DELETION_BRIDGE_OPERATIONS, deletionBridge } from "./deletion-bridge";
 import { MEDIA_BRIDGE_OPERATIONS, mediaBridge } from "./media-bridge";
 import { MEDIA_RETENTION_MESSAGES } from "../media-retention/store";
 import { mediaStateOf, type MediaState } from "../media-retention/state";
@@ -88,7 +89,7 @@ import { resolveMediaEvidence } from "../media-retention/evidence";
 
 const OPERATIONS = ["summary-plan", "summary-run", "summary-cancel","provider-authorize","provider-analyze","provider-cancel","agent-cancel","agent-status","agent-authorize","agent-pause","agent-resume","agent-revoke","agent-frames","agent-connect","recording-process-plan","recording-process","processing-status", "ux-capabilities", "list-cached", "onboarding-read", "onboarding-save-local", ...SETTINGS_OPERATIONS, "frames-check-models", "frames-scope", "frames-plan", "frames-preview-plan", "frames-preview", "frames-confirm", "frames-cancel", "list", "detail", "resolve", "playback-status", "subtitles", "diarization", "automation-pause", "automation-resume", "capture-status", "capture-start", "capture-stop", "capture-recover", "audio-defaults", "jobs-list", "job-process", "job-retry", "diarization-name", "speakers-suggest", "context-meeting", "revision-save", "revision-undo", "export-preview", "export-save",
   ...NOTES_BRIDGE_OPERATIONS, ...SUMMARY_BRIDGE_OPERATIONS, ...ASSISTANT_BRIDGE_OPERATIONS, ...SHARE_BRIDGE_OPERATIONS, ...ENTITIES_BRIDGE_OPERATIONS,
-  ...HOME_BRIDGE_OPERATIONS, ...MEDIA_BRIDGE_OPERATIONS] as const;
+  ...HOME_BRIDGE_OPERATIONS, ...MEDIA_BRIDGE_OPERATIONS, ...DELETION_BRIDGE_OPERATIONS] as const;
 export type Request = { id: number; op: typeof OPERATIONS[number]; key?: string; payload?: {maxRequests?:number;expectedRevision?:number;expectedSnapshotSha256?:string;base?:RevisionBase;expectedBase?:RevisionBase;operations?:RevisionOperation[];format?:"json"|"markdown"|"srt"|"vtt";track?:"transcript"|"diarization";provider?:'openai'|'google';model?:string;analysis?:import('../provider-analysis/contracts').AnalysisOptions;context?:boolean;maxFrames?:number;maxBytes?:number;requestId?:string;grantId?:string;recipientId?:string;data?:Array<'context'|'frames'>;timestamps?:number[]; title?: string; speakerId?: string; label?: string; maxCharacters?: number; query?: string; offset?: number; question?: string; seconds?: number; previewId?: string; consent?: boolean; revision?: string; visionModel?: string; summaryModel?: string; capabilityId?: string; consentKey?: string; planId?:string; consentTranscript?:boolean; scopeId?:string; startSeconds?:number; endSeconds?:number; changes?: Record<string, unknown>; action?: string; audioSource?: string; microphone?: string; desktop?: string; name?: string; value?: string; service?: string; backup?: string; path?: string; kind?: string; ollamaUrl?: string; initialize?: boolean; client?: string; conversation?: boolean; personId?: string; all?: boolean; templateId?: string; language?: string; useNotes?: boolean } };
 type Response = { id: number; ok: true; result: unknown } | { id: number; ok: false; error: string };
 const MAX_LINE = 1024 * 1024;
@@ -96,7 +97,7 @@ const UUID = /^[a-f0-9-]{36}$/i;
 /** Long-lived services of this Studio (index, assistant, facts snapshot, presence). */
 const studio = new StudioServices();
 /** Operation families registered here; each owns its allowlist, validation, handler and messages. */
-const FAMILIES: readonly BridgeFamily<BridgeContext>[] = [notesBridge, summaryBridge(studioSummary), assistantBridge, shareBridge, entitiesBridge, homeBridge, mediaBridge];
+const FAMILIES: readonly BridgeFamily<BridgeContext>[] = [notesBridge, summaryBridge(studioSummary), assistantBridge, shareBridge, entitiesBridge, homeBridge, mediaBridge, deletionBridge];
 const FAMILY_BY_OP = new Map<string, BridgeFamily<BridgeContext>>(FAMILIES.flatMap((family) => family.operations.map((op) => [op, family] as const)));
 export const familyOf = (op: string): BridgeFamily<BridgeContext> | undefined => FAMILY_BY_OP.get(op);
 const ALWAYS_ADMITTED = new Set<string>(["summary-cancel", ...FAMILIES.flatMap((family) => family.alwaysAdmitted ?? [])]);

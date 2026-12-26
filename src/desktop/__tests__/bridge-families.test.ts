@@ -4,6 +4,7 @@ import { ASSISTANT_BRIDGE_OPERATIONS } from "../assistant-bridge";
 import { ENTITIES_BRIDGE_OPERATIONS } from "../entities-bridge";
 import { HOME_BRIDGE_OPERATIONS } from "../home-bridge";
 import { MEDIA_BRIDGE_OPERATIONS } from "../media-bridge";
+import { DELETION_BRIDGE_OPERATIONS } from "../deletion-bridge";
 import { NOTES_BRIDGE_OPERATIONS } from "../notes-bridge";
 import { SHARE_BRIDGE_OPERATIONS } from "../share-bridge";
 import { SUMMARY_BRIDGE_OPERATIONS } from "../summary-bridge";
@@ -107,17 +108,20 @@ describe("new bridge operations: accepted shapes", () => {
     accepts("media-plan", undefined, path);
     accepts("media-remove", { mode: "audio-only", consentKey: hash }, path);
     accepts("media-status", { requestId: other });
+    accepts("delete-plan", undefined, path);
+    accepts("delete-run", { consentKey: hash }, path);
+    accepts("delete-status", { requestId: other });
   });
 });
 
 const ALL_NEW_OPERATIONS: readonly string[] = [
   ...NOTES_BRIDGE_OPERATIONS, ...SUMMARY_BRIDGE_OPERATIONS, ...ASSISTANT_BRIDGE_OPERATIONS, ...SHARE_BRIDGE_OPERATIONS, ...ENTITIES_BRIDGE_OPERATIONS,
-  ...HOME_BRIDGE_OPERATIONS, ...MEDIA_BRIDGE_OPERATIONS
+  ...HOME_BRIDGE_OPERATIONS, ...MEDIA_BRIDGE_OPERATIONS, ...DELETION_BRIDGE_OPERATIONS
 ];
 
 describe("new bridge operations: refused shapes", () => {
   test("unknown keys are refused for every new operation, whatever the key", () => {
-    expect(new Set(ALL_NEW_OPERATIONS).size).toBe(43);
+    expect(new Set(ALL_NEW_OPERATIONS).size).toBe(46);
     for (const op of ALL_NEW_OPERATIONS) {
       for (const key of [undefined, job, path]) refuses(op, { command: "anything" }, key);
     }
@@ -228,6 +232,13 @@ describe("new bridge operations: refused shapes", () => {
     refuses("media-remove", { mode: "everything", consentKey: hash }, path);
     refuses("media-remove", { mode: "audio-only" }, path);
     refuses("media-status", {});
+    refuses("delete-plan", undefined);
+    refuses("delete-plan", undefined, job);
+    refuses("delete-run", {}, path);
+    refuses("delete-run", { consentKey: "yes" }, path);
+    refuses("delete-run", { consentKey: hash }, job);
+    refuses("delete-status", {});
+    refuses("delete-status", { requestId: "1" });
   });
 
   test("every new operation belongs to one family; cancellations are admitted at the request limit", () => {

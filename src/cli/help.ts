@@ -127,6 +127,8 @@ export const LIBRARY_HELP = `Índice local da biblioteca (base de pessoas, clien
   library list [--limit N]       Reuniões processadas, da mais recente (JSON)
   library search <consulta> [--limit N]
                                  Trechos que respondem à consulta (JSON)
+  library delete <job-id> [--json] --yes
+                                 Exclui a gravação: mídia e resultados vão para a Lixeira, o resto some de vez
 `;
 
 const RECORD_HELP = `Recording:
@@ -317,7 +319,7 @@ Notas e resumos
 Perguntar
   ask [--meeting <id>] <pergunta>  Pergunta às reuniões, com citações (--yes para destinos externos)
   recipes list | show | run      Receitas prontas: follow-up, riscos, ata...
-  library refresh | list | search  Índice local da biblioteca
+  library refresh | list | search | delete  Biblioteca local
   context search <consulta>      Busca reuniões (JSON, para agentes)
   context meeting <job-id>       Contexto limitado de uma reunião (JSON)
   context build | list | show    Memória derivada por cliente

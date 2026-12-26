@@ -34,6 +34,7 @@ import { SHARE_BRIDGE_KNOWN_ERRORS } from "../share-bridge";
 import { ENTITIES_BRIDGE_KNOWN_ERRORS } from "../entities-bridge";
 import { HOME_BRIDGE_KNOWN_ERRORS } from "../home-bridge";
 import { MEDIA_BRIDGE_KNOWN_ERRORS } from "../media-bridge";
+import { DELETION_BRIDGE_KNOWN_ERRORS } from "../deletion-bridge";
 
 /**
  * The Studio's English comes from src/desktop/i18n.js, keyed by the Portuguese text.
@@ -113,7 +114,7 @@ test("media retention messages the Studio can already show are translated", () =
 test("messages of the new Studio operations and the modules behind them are translated", () => {
   const lists: Record<string, readonly string[]> = {
     NOTES_BRIDGE_KNOWN_ERRORS, SUMMARY_BRIDGE_KNOWN_ERRORS, ASSISTANT_BRIDGE_KNOWN_ERRORS, SHARE_BRIDGE_KNOWN_ERRORS, ENTITIES_BRIDGE_KNOWN_ERRORS,
-    HOME_BRIDGE_KNOWN_ERRORS, MEDIA_BRIDGE_KNOWN_ERRORS,
+    HOME_BRIDGE_KNOWN_ERRORS, MEDIA_BRIDGE_KNOWN_ERRORS, DELETION_BRIDGE_KNOWN_ERRORS,
     NOTES_KNOWN_ERRORS, TEMPLATE_KNOWN_ERRORS, ASSISTANT_PROVIDER_KNOWN_ERRORS, ASSISTANT_KNOWN_ERRORS, PEOPLE_KNOWN_ERRORS, ACTIONS_KNOWN_ERRORS,
     CLIENTS_MODULE_KNOWN_ERRORS, SHARE_KNOWN_ERRORS, SHARE_KNOWN_WARNINGS, RECIPE_KNOWN_ERRORS, LIVE_KNOWN_ERRORS, MEDIA_RETENTION_KNOWN_ERRORS,
     REMINDERS_KNOWN_ERRORS, SUMMARY_PREFS_KNOWN_ERRORS, MAC_CAPTURE_KNOWN_ERRORS, LAUNCHD_KNOWN_ERRORS

@@ -27,15 +27,17 @@ export const DELETION_ERRORS = Object.freeze({
   captureUnreadable: "Não foi possível saber se há uma captura em andamento. Nada foi excluído.",
   busy: "Há um processamento em andamento nesta gravação. Espere terminar ou cancele antes de excluir.",
   nothing: "Não há nada local para excluir nesta gravação.",
-  aiContext: "Não foi possível invalidar o contexto de IA com segurança. Nada foi excluído."
+  aiContext: "Não foi possível invalidar o contexto de IA com segurança. Nada foi excluído.",
+  planChanged: "A gravação mudou desde a conferência. Confira de novo antes de excluir."
 });
+export const DELETION_KNOWN_ERRORS: readonly string[] = Object.freeze(Object.values(DELETION_ERRORS));
 
 /** Portuguese names of the stores, for the message about a partial deletion. */
 export const DELETION_STORE_NAMES = Object.freeze({
   revisions: "revisões", "reviewed-summaries": "resumos revisados", exports: "exportações", diarization: "falantes",
   "visual-analysis": "análise de quadros", "client-override": "cliente escolhido", "calendar-link": "vínculo com a agenda",
   "live-transcript": "transcrição ao vivo", "assistant-threads": "conversas do assistente", "share-log": "histórico de envios",
-  "backup-staging": "arquivos temporários de backup", "library-index": "índice de busca", "agent-cache": "cache de agentes",
+  "backup-staging": "arquivos temporários de backup", "library-index": "índice de busca", "library-snapshot": "lista salva da biblioteca", "agent-cache": "cache de agentes",
   notes: "notas", "summary-choices": "opções de resumo", "restore-cache": "cópia restaurada", actions: "ações", subtitles: "legendas",
   job: "registro do processamento"
 } satisfies Record<DeletionStore, string>);
@@ -48,7 +50,7 @@ export const deletionFailureMessage = (failures: readonly DeletionFailure[]): st
 
 export type DeletionStore =
   | "revisions" | "reviewed-summaries" | "exports" | "diarization" | "visual-analysis" | "client-override" | "calendar-link"
-  | "live-transcript" | "assistant-threads" | "share-log" | "backup-staging" | "library-index" | "agent-cache" | "notes" | "summary-choices"
+  | "live-transcript" | "assistant-threads" | "share-log" | "backup-staging" | "library-index" | "library-snapshot" | "agent-cache" | "notes" | "summary-choices"
   | "restore-cache" | "actions" | "subtitles" | "job";
 
 export type DeletionFailure = { store: DeletionStore; jobId?: string };
@@ -222,6 +224,7 @@ export const removeJobData = async (config: AppConfig, jobIds: readonly string[]
     }, id);
   }
   await attempt("agent-cache", emptyAgentCache);
+  await attempt("library-snapshot", async () => (await import("../desktop/library-snapshot")).removeLibrarySnapshot());
   return failures;
 };
 

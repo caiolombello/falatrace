@@ -6,7 +6,8 @@ import type { LiveTranscriptView } from "../../live";
 import type { MediaRemovalPlan, MediaRetentionPassItem, MediaRetentionPlan, MediaRetentionResult } from "../../media-retention";
 import { NOTIFY_ERRORS } from "../../notify/actions";
 import { REMINDERS_UNIT_ERRORS } from "../../reminders";
-import type { LibraryEntry } from "../../tui/library";
+import type { DeletionFailure } from "../../deletion";
+import type { DeleteResult, LibraryEntry } from "../../tui/library";
 import { type AssistantCliDeps, runAssistantCli } from "../assistant";
 import { runLibraryCli } from "../library";
 import { type LiveCliDeps, runLiveCli } from "../live";
@@ -303,6 +304,40 @@ test("assistant status, models, detect, login and logout", async () => {
   await expect(runAssistantCli(["assistant", "upgrade"], broken)).rejects.toThrow(CLI_USAGE.assistant);
 });
 
+const LIBRARY_DELETION = {
+  jobs: () => { throw new Error("not a deletion"); }, library: async () => { throw new Error("not a deletion"); },
+  planDeletion: async () => { throw new Error("not a deletion"); }, deleteRecording: async () => { throw new Error("not a deletion"); }
+};
+
+test("library delete shows what goes and stays, needs --yes, uses the plan's consent key and fails when something stayed", async () => {
+  const run = async (args: string[], options: { eligible?: boolean; failures?: DeletionFailure[]; entries?: LibraryEntry[] } = {}) => {
+    const capture = captureIO();
+    const calls: string[] = [];
+    let error = "";
+    await runLibraryCli(["library", "delete", ...args], {
+      io: capture.io, loadConfig: async () => config(), index: () => { throw new Error("the index is not read"); },
+      jobs: () => fakeJobs([entry.jobs[0]!]), library: async () => options.entries ?? [entry],
+      planDeletion: async () => ({ eligible: options.eligible ?? true, reasons: options.eligible === false ? ["Nada local."] : [], mediaBytes: 1, processings: 1, remoteCopies: true, consentKey: "f".repeat(64) }),
+      deleteRecording: async (_config, item, consentKey) => {
+        calls.push(`${item.sourcePath} ${consentKey}`);
+        return { trashedPaths: ["/trash/meeting.mkv"], removedJobs: 1, keptSharedArtifacts: false, removalPlans: [], failures: options.failures ?? [] } as unknown as DeleteResult;
+      }
+    }).catch((cause: Error) => { error = cause.message; });
+    return { calls, error, out: capture.out(), err: capture.err() };
+  };
+  const refused = await run([JOB]);
+  expect(refused).toMatchObject({ calls: [], error: CLI_MESSAGES.confirmRequired, out: "" });
+  expect(refused.err).toContain("vão para a Lixeira");
+  expect(refused.err).toContain("as cópias remotas continuam");
+  expect(await run([JOB, "--yes"])).toMatchObject({ calls: [`${entry.sourcePath} ${"f".repeat(64)}`], error: "", out: "Gravação excluída: meeting.mkv.\n" });
+  const partial = await run([JOB, "--yes", "--json"], { failures: [{ store: "notes" }, { store: "notes" }] });
+  expect(JSON.parse(partial.out)).toMatchObject({ jobId: JOB, deleted: false, incomplete: ["notes"] });
+  expect(partial.error).toContain("notas");
+  expect(await run([JOB, "--yes"], { eligible: false })).toMatchObject({ calls: [], error: "Nada local." });
+  expect(await run([JOB, "--yes"], { entries: [] })).toMatchObject({ calls: [], error: CLI_MESSAGES.jobNotFound });
+  expect((await run(["--yes"])).error).toBe(CLI_USAGE.library);
+});
+
 test("library refresh and search (JSON marked as untrusted meeting data)", async () => {
   const refreshes: number[] = [];
   const index = {
@@ -316,7 +351,7 @@ test("library refresh and search (JSON marked as untrusted meeting data)", async
     ] as never
   };
   const capture = captureIO();
-  const deps = { io: capture.io, loadConfig: async () => config(), index: () => index };
+  const deps = { io: capture.io, loadConfig: async () => config(), index: () => index, ...LIBRARY_DELETION };
   await runLibraryCli(["library", "refresh"], deps);
   expect(JSON.parse(capture.out())).toMatchObject({ indexed: 1, embeddings: "off" });
   const search = captureIO();

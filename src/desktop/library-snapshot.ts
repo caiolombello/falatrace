@@ -29,3 +29,6 @@ export const readLibrarySnapshot = async (path = defaultLibrarySnapshotPath()): 
     return { items: value.items, savedAt: value.savedAt };
   } catch { return undefined; }
 };
+
+/** Deleting a recording drops the whole copy: it holds titles and people, and the next listing writes a fresh one. */
+export const removeLibrarySnapshot = (path = defaultLibrarySnapshotPath()): Promise<void> => fs.rm(path, { force: true });

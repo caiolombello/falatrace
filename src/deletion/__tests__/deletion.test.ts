@@ -4,6 +4,7 @@ import { promises as fs } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { accessRoot } from "../../agent-context/access";
+import { writeLibrarySnapshot } from "../../desktop/library-snapshot";
 import { ThreadStore } from "../../assistant/threads";
 import { ClientOverridesStore } from "../../clients/overrides";
 import { DEFAULT_CONFIG, type AppConfig } from "../../config/defaults";
@@ -74,6 +75,7 @@ const seedJob = async (job: JobRecord): Promise<void> => {
   await write(join(visualReviewRoot(), "results", `${sha(JSON.stringify(id))}.json`), { text: SENTINEL });
   await write(join(visualReviewRoot(), "provider-analysis", "results", `${randomUUID()}.json`), { result: { text: SENTINEL, contextSources: [{ id }] } });
   await write(join(accessRoot(), "cache", sha(`frames ${id}`), "frame-0.jpg"), SENTINEL);
+  await writeLibrarySnapshot([{ key: job.sourcePath, title: SENTINEL }]);
   await new ClientOverridesStore().set({ jobId: id, mediaSha256: job.source.sha256, clientCodes: ["CL001"] });
   await write(join(stateDir(), "live", id, "live.jsonl"), SENTINEL);
   await new ThreadStore().create({

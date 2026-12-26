@@ -8,6 +8,7 @@ import type { AppConfig } from "../config/defaults";
 import type { DeliverShareDeps, DescribeDestinationsDeps } from "../destinations";
 import type { JobRecord } from "../jobs/types";
 import type { LiveUnitDeps } from "../live/unit";
+import type { DeletionDeps } from "../deletion";
 import type { MediaRemovalDeps } from "../media-retention/manual";
 import type { FirstRunOptions } from "../metrics/first-run";
 import type { RecordingSession } from "../recording/session";
@@ -42,6 +43,7 @@ export type BridgeDeps = {
   upcoming?: UpcomingEventsDeps;
   overrides?: MeetingOverridesOptions;
   retention?: Partial<MediaRemovalDeps>;
+  deletion?: DeletionDeps & { trashRoot?: string };
   inbox?: StudioInboxOptions;
   firstRun?: FirstRunOptions;
   /** Directories of user files that default to the configuration folder. */

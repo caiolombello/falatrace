@@ -80,8 +80,8 @@
     },
     {
       "path": "biome.json",
-      "sha256": "0cd14aeb99842011a37716e9a36a0dac6063d1054c6984e8b672360b34c1dfaa",
-      "bytes": 6472
+      "sha256": "960ba54893388ae4964e19ed5cb9a064af2894421b9e92369bba040559240945",
+      "bytes": 6509
     },
     {
       "path": "branding/README.md",
@@ -915,8 +915,8 @@
     },
     {
       "path": "scripts/test-retention-ux.py",
-      "sha256": "74b10245a414493f0947e471eca6b383b1e840e513e8d77d5d2bcad96470fdf5",
-      "bytes": 20469
+      "sha256": "9abcee89b024886e6064d4ec26ee5d109df828faad1aa3cdc6b0c4dba2f4b5bd",
+      "bytes": 26646
     },
     {
       "path": "scripts/test-scope-ux.py",
@@ -1620,8 +1620,8 @@
     },
     {
       "path": "src/cli/__tests__/services.test.ts",
-      "sha256": "82b2db59a6c0bdcdc401407f9b33aa7a2eec6d5897d85e3ba100b5122dbabb61",
-      "bytes": 24777
+      "sha256": "5b700e67b0e3b0afda3f575544c89795b4dff4a268a65042085e35cc0e8e427e",
+      "bytes": 27394
     },
     {
       "path": "src/cli/__tests__/share.test.ts",
@@ -1675,8 +1675,8 @@
     },
     {
       "path": "src/cli/help.ts",
-      "sha256": "d5306b8ec21f5f25b18e8446f193c9fa40b137ebbe77c0c59a0b4f0b5944e779",
-      "bytes": 20611
+      "sha256": "bfee647cea5205c3a1b6209c194148c4b396e95ee37f9b964fa4e6728061be8e",
+      "bytes": 20765
     },
     {
       "path": "src/cli/index.ts",
@@ -1690,8 +1690,8 @@
     },
     {
       "path": "src/cli/library.ts",
-      "sha256": "5c6d5ac220d5d36b92df83906367d007f02bcb80056d25dfb1272410bd75b654",
-      "bytes": 3748
+      "sha256": "14119f75e4ebe6f299346878e53e0647b270ba45504adb6b4b3e924c33d499fc",
+      "bytes": 6335
     },
     {
       "path": "src/cli/live.ts",
@@ -1750,8 +1750,8 @@
     },
     {
       "path": "src/cli/shared.ts",
-      "sha256": "79b247546acf4696e8ed5a372d39bf4dc983aa2717b4b4bff9f555a024c56346",
-      "bytes": 12239
+      "sha256": "36d8a6194f093d7e489a199a2040f2b6aebbea4abdb698a5a67f30732fe3d7ea",
+      "bytes": 12280
     },
     {
       "path": "src/cli/studio.ts",
@@ -1900,13 +1900,18 @@
     },
     {
       "path": "src/deletion/__tests__/deletion.test.ts",
-      "sha256": "f9511f5e142a2deedbf1bde8ef6dc426bf3b80f28ccbb416100e088b82536b85",
-      "bytes": 13817
+      "sha256": "299e76ba7375605ed494d92e4b333fa821363ce672b1b0df6fd26e1fa97a142d",
+      "bytes": 13962
     },
     {
       "path": "src/deletion/index.ts",
-      "sha256": "6e49abf0aca442bc78a8ecaa5fdb78536d9585365703dd4ab14825a33c4aefa5",
-      "bytes": 15440
+      "sha256": "df335fbf994a181854378cc4b062af4d683771030d27ed0cc8216dd10d051393",
+      "bytes": 15826
+    },
+    {
+      "path": "src/deletion/plan.ts",
+      "sha256": "1b6b436f6120c72a85e41007252b661ffdd1ad5a80af2f8e202931b719b2d7be",
+      "bytes": 2477
     },
     {
       "path": "src/desktop/AboutDialog.qml",
@@ -1962,6 +1967,11 @@
       "path": "src/desktop/ClientsView.qml",
       "sha256": "aeb70bf8fffdc8044f7a4fb8c69cc4d461da51919b3611dfa9ea55fa2cffb8c5",
       "bytes": 17975
+    },
+    {
+      "path": "src/desktop/DeleteRecordingDialog.qml",
+      "sha256": "3934bce83dced5ea8644d60748088bcfd156f65488e53d63208a4d48a59ad2e8",
+      "bytes": 10670
     },
     {
       "path": "src/desktop/EntitySections.qml",
@@ -2080,8 +2090,8 @@
     },
     {
       "path": "src/desktop/Main.qml",
-      "sha256": "71136b7693491fb97ee871bc5df602dcda5ce2ff55b8a68becbbaa5a47a353ab",
-      "bytes": 126246
+      "sha256": "dd71f6eaaa3d8701eb23ca05b43602d7c1e47706b0c8a2708e19785ace88657c",
+      "bytes": 126472
     },
     {
       "path": "src/desktop/MediaRemoveDialog.qml",
@@ -2095,8 +2105,8 @@
     },
     {
       "path": "src/desktop/MeetingView.qml",
-      "sha256": "c92acaeea64617cb9c930c902f077b13556660977d107ebb8531864963c2e917",
-      "bytes": 53939
+      "sha256": "bc92d884a1f2c8c3c1e09479b9d9456f9e96f8c4318b945d0d3ef91fd4773e24",
+      "bytes": 54092
     },
     {
       "path": "src/desktop/NotesDocument.qml",
@@ -2305,8 +2315,8 @@
     },
     {
       "path": "src/desktop/__tests__/bridge-families.test.ts",
-      "sha256": "c015737249087f1ec5107327aa45f25b7d5e6303bc32fff076164d739616aac9",
-      "bytes": 14631
+      "sha256": "7dc3be99c5500a6ef886319813e9812b9fb9c35e49d995e9d12deaf1659679cd",
+      "bytes": 15193
     },
     {
       "path": "src/desktop/__tests__/bridge-startup.test.ts",
@@ -2325,8 +2335,8 @@
     },
     {
       "path": "src/desktop/__tests__/families-handlers.test.ts",
-      "sha256": "769cb3a2cf389d23ccb6d5e9ea5ac66cbc8400deb30333e028c2a23ff7aef254",
-      "bytes": 46142
+      "sha256": "17d6b9b599faec6c4b64651e54de736f8a0de431e8521d5c11793384ce87983c",
+      "bytes": 48920
     },
     {
       "path": "src/desktop/__tests__/g4-onboarding-bridge.test.ts",
@@ -2340,8 +2350,8 @@
     },
     {
       "path": "src/desktop/__tests__/i18n.test.ts",
-      "sha256": "deca8f1f2d53ae3c340dec3548e3b50f89d503bf69664bd11a77bb0703b879cd",
-      "bytes": 17573
+      "sha256": "6c8e1f314c255679f6db0f38788ad38cd4809d4baf5cb8a23f63c521310ef799",
+      "bytes": 17670
     },
     {
       "path": "src/desktop/__tests__/install-macos.test.ts",
@@ -2420,8 +2430,8 @@
     },
     {
       "path": "src/desktop/bridge-context.ts",
-      "sha256": "eac9d2d15ee450db3f772afca355b0ca53590be3c6ebef364b4918bd821296d4",
-      "bytes": 2585
+      "sha256": "fe74c961c866c9569724bd644df4b7c068b5fcf90e44a68a19e21f8a4f74bfea",
+      "bytes": 2686
     },
     {
       "path": "src/desktop/bridge-family.ts",
@@ -2435,13 +2445,18 @@
     },
     {
       "path": "src/desktop/bridge.ts",
-      "sha256": "c06a53edd844a6e7739d5f9f2092511a6549fce298c15f72929ff0a6acd26e4c",
-      "bytes": 67082
+      "sha256": "86547f7ea48a135ffd3d0f12c956fcb258df4b4983c31bffa891e8862bb37945",
+      "bytes": 67209
     },
     {
       "path": "src/desktop/capabilities.ts",
       "sha256": "05521923da41e3e40fe3df92e3aae7db7ba66c7bb729b1a29830869891a6e4e1",
       "bytes": 2449
+    },
+    {
+      "path": "src/desktop/deletion-bridge.ts",
+      "sha256": "add869162b3593ea80cf901e5965d248ab686ca78fd6fef9df3ed552f79801ac",
+      "bytes": 5566
     },
     {
       "path": "src/desktop/diarization-view.test.ts",
@@ -2460,8 +2475,8 @@
     },
     {
       "path": "src/desktop/i18n.js",
-      "sha256": "fb0ab57bff92ae3acef428330ae2f50f3fce111d43d08f6751b83b97cfd3a459",
-      "bytes": 301180
+      "sha256": "5d54b31c167e613b39a417636a2131f416dbdff6e922e1b352710171dc8c50e0",
+      "bytes": 305586
     },
     {
       "path": "src/desktop/install-macos.ts",
@@ -2480,8 +2495,8 @@
     },
     {
       "path": "src/desktop/library-snapshot.ts",
-      "sha256": "e31ff52193c106de638b9134bd7d5ff4dec39b1e798b3e3e2ea9ca40cba6b12f",
-      "bytes": 1802
+      "sha256": "454ab162991b4c60d1ac07f621a778c14751ea99b63a8485c108466ba81665a4",
+      "bytes": 2045
     },
     {
       "path": "src/desktop/mac-video.h",

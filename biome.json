@@ -172,6 +172,7 @@
 			"src/desktop/entities-bridge.ts",
 			"src/desktop/home-bridge.ts",
 			"src/desktop/media-bridge.ts",
+			"src/desktop/deletion-bridge.ts",
 			"src/desktop/__tests__/bridge-families.test.ts",
 			"src/desktop/__tests__/families-fixture.ts",
 			"src/desktop/__tests__/families-handlers.test.ts",

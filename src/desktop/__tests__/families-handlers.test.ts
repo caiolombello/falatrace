@@ -28,6 +28,9 @@ import { NOTES_BRIDGE_MESSAGES } from "../notes-bridge";
 import { SUMMARY_BRIDGE_MESSAGES } from "../summary-bridge";
 import { clearSharePreviews } from "../share-bridge";
 import { clearMediaTasks, MEDIA_BRIDGE_MESSAGES } from "../media-bridge";
+import { DELETION_ERRORS } from "../../deletion";
+import { clearDeletionTasks, DELETION_BRIDGE_MESSAGES } from "../deletion-bridge";
+import { defaultLibrarySnapshotPath, writeLibrarySnapshot } from "../library-snapshot";
 import { HOME_BRIDGE_MESSAGES, searchSnippet } from "../home-bridge";
 import { familyFixture, fakeProvider, type FamilyFixture } from "./families-fixture";
 
@@ -37,6 +40,7 @@ const fixtures: FamilyFixture[] = [];
 afterEach(async () => {
   clearSharePreviews();
   clearMediaTasks();
+  clearDeletionTasks();
   await Promise.all(fixtures.splice(0).map((fixture) => fixture.cleanup()));
 });
 const setup = async (options: Parameters<typeof familyFixture>[0] = {}): Promise<FamilyFixture> => {
@@ -575,6 +579,44 @@ describe("media removal", () => {
     expect(outcome).toMatchObject({ kind: "remove", status: "failed", error: MEDIA_RETENTION_MESSAGES.planChanged });
     expect(outcome.removed).toBeUndefined();
     expect((await fs.stat(f.source)).isFile()).toBe(true);
+  });
+});
+
+describe("deleting a recording", () => {
+  const exists = (path: string): Promise<boolean> => fs.stat(path).then(() => true, () => false);
+
+  test("a stale confirmation deletes nothing; the confirmed plan deletes the recording and what the Studio remembers about it", async () => {
+    const deletion: NonNullable<BridgeContext["deps"]["deletion"]> = {};
+    const f = await setup({ deps: { deletion } });
+    deletion.trashRoot = join(f.root, "trash");
+    const finished = async (consentKey: string) => {
+      const started = await run(f.context, "delete-run", { consentKey }, f.source);
+      expect(started).toMatchObject({ status: "running" });
+      return until(() => run(f.context, "delete-status", { requestId: started.requestId }), (value) => value.status !== "running");
+    };
+    expect(await shown(f.context, "delete-status", { requestId: randomUUID() })).toBe(DELETION_BRIDGE_MESSAGES.unavailable);
+    const plan = await run(f.context, "delete-plan", undefined, f.source);
+    expect(plan).toMatchObject({ eligible: true, reasons: [], processings: 1, remoteCopies: false, mediaBytes: (await fs.stat(f.source)).size });
+
+    expect(await finished("0".repeat(64))).toMatchObject({ status: "failed", error: DELETION_ERRORS.planChanged });
+    expect(await exists(f.source)).toBe(true);
+    expect(JSON.stringify(await new NotesStore().read(f.job.id))).toContain("Pauta");
+    // The media changed after the plan was shown: the old confirmation is not for this file.
+    await fs.appendFile(f.source, "-changed");
+    expect(await finished(plan.consentKey)).toMatchObject({ status: "failed", error: DELETION_ERRORS.planChanged });
+    expect(await exists(f.source)).toBe(true);
+
+    await writeLibrarySnapshot([{ key: f.source, title: "Planejamento do lançamento" }]);
+    await f.studio.snapshot();
+    expect(f.studio.cachedFacts([f.job.id])).toBeDefined();
+    const again = await run(f.context, "delete-plan", undefined, f.source);
+    expect(await finished(again.consentKey)).toMatchObject({ status: "completed", key: f.source, deleted: true, incomplete: [], keptShared: false });
+    expect(await exists(f.source)).toBe(false);
+    expect(await exists(f.job.artifactDir)).toBe(false);
+    expect(await exists(defaultLibrarySnapshotPath())).toBe(false);
+    // Without another refresh: the deletion itself drops the facts the pages read.
+    expect(f.studio.cachedFacts([f.job.id])).toBeUndefined();
+    expect((await run(f.context, "library-search", { query: "orçamento" })).items ?? []).toEqual([]);
   });
 });
 

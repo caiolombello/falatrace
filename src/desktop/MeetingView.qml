@@ -163,6 +163,7 @@ ColumnLayout {
                     Action { text: t("Contexto para agentes"); onTriggered: tabs.currentIndex = 3 }
                     MenuSeparator {}
                     Action { text: t("Remover mídia agora…"); enabled: backend.available && detailView.mediaRemovable; onTriggered: mediaRemoveDialog.open() }
+                    Action { text: t("Excluir gravação…"); enabled: backend.available && !!selected.key; onTriggered: deleteRecordingDialog.open() }
                 }
             }
         }
