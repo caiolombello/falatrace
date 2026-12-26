@@ -1,5 +1,5 @@
 {
-  "scope": "FalaTrace experimental Linux and macOS source release",
+  "scope": "FalaTrace Linux and macOS source release",
   "version": "1.0.0",
   "selfExcluded": "SOURCE-MANIFEST.json; external release manifest includes this file",
   "files": [
@@ -609,6 +609,21 @@
       "bytes": 163
     },
     {
+      "path": "docs/linux/fedora/45/x86_64/repodata/070b27548005d9236c3421e776ae4919d86f60b70b322d0622c2e9ea39a08256-primary.xml.zst",
+      "sha256": "070b27548005d9236c3421e776ae4919d86f60b70b322d0622c2e9ea39a08256",
+      "bytes": 1215
+    },
+    {
+      "path": "docs/linux/fedora/45/x86_64/repodata/16a30b6b53cf9b3ba3e8ba6228944fa79328f62c8d3d72ceb37a585fa22f6155-filelists.xml.zst",
+      "sha256": "16a30b6b53cf9b3ba3e8ba6228944fa79328f62c8d3d72ceb37a585fa22f6155",
+      "bytes": 973
+    },
+    {
+      "path": "docs/linux/fedora/45/x86_64/repodata/44ad5d80948b4247d9bd3fc4741eb17065e91088602a7cec0dcb22cb9db951d3-other.xml.zst",
+      "sha256": "44ad5d80948b4247d9bd3fc4741eb17065e91088602a7cec0dcb22cb9db951d3",
+      "bytes": 238
+    },
+    {
       "path": "docs/linux/fedora/45/x86_64/repodata/6d9ae366639c4755a0541d84798dd452acb069a1beb407db6f4ad21dae7c6c3a-filelists.xml.zst",
       "sha256": "6d9ae366639c4755a0541d84798dd452acb069a1beb407db6f4ad21dae7c6c3a",
       "bytes": 984
@@ -625,12 +640,12 @@
     },
     {
       "path": "docs/linux/fedora/45/x86_64/repodata/repomd.xml",
-      "sha256": "5d45762a595b27140f16064e3e54392a2e46638ebbd759449bc6abcc09a057ad",
+      "sha256": "d394c46e226231fc1fa969ae8792bc3af926c4153352a687dd2e765f0fbdca64",
       "bytes": 1551
     },
     {
       "path": "docs/linux/fedora/45/x86_64/repodata/repomd.xml.asc",
-      "sha256": "396ffd2a5c4012f661b5437035ecf74f3a9e55f1a4f1a79a13fe77b8e62f9105",
+      "sha256": "a47da89691c86753dcea231915f61e0c27fa7f0f76aed3e8b0e9f705ce5f778a",
       "bytes": 833
     },
     {
