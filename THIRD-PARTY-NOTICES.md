@@ -1,6 +1,6 @@
-# Third-party notices — FalaTrace source alpha
+# Third-party notices — FalaTrace source package
 
-Generated from the 34 exact packages in bun.lock, with installed versions checked against the lock. Nine of them are Biome, a development-only linter: its package and eight optional per-platform binaries, of which an installation fetches only the one for its platform. Eight came with the assistant's Anthropic provider: `@anthropic-ai/sdk` (pinned exactly) and its runtime dependencies `@opentelemetry/api`, `json-schema-to-ts` (with `@babel/runtime` and `ts-algebra`) and `standardwebhooks` (with `@stablelib/base64` and `fast-sha256`). Its optional peer `zod` is not installed. This file covers the source package, where dependencies, binaries and model weights are not bundled. The macOS app also carries Qt and Bun: their notices are in [packaging/macos/licenses](packaging/macos/licenses), and all of them travel inside the app. User-owned FalaTrace code is MIT under LICENSE. Third-party license terms remain their own.
+Generated from the 35 exact packages in bun.lock, with installed versions checked against the lock. Nine of them are Biome, a development-only linter: its package and eight optional per-platform binaries, of which an installation fetches only the one for its platform. Eight came with the assistant's Anthropic provider: `@anthropic-ai/sdk` (pinned exactly) and its runtime dependencies `@opentelemetry/api`, `json-schema-to-ts` (with `@babel/runtime` and `ts-algebra`) and `standardwebhooks` (with `@stablelib/base64` and `fast-sha256`). Its optional peer `zod` is not installed. This file covers the source package, where dependencies, binaries and model weights are not bundled. The macOS app also carries Qt and Bun: their notices are in [packaging/macos/licenses](packaging/macos/licenses), and all of them travel inside the app. User-owned FalaTrace code is MIT under LICENSE. Third-party license terms remain their own.
 
 | Package | Locked version | Declared license | License text in installed package |
 |---|---|---|---|
@@ -15,28 +15,29 @@ Generated from the 34 exact packages in bun.lock, with installed versions checke
 | @biomejs/cli-linux-x64-musl | 2.5.15 | MIT OR Apache-2.0 | binary only; same texts as @biomejs/biome below |
 | @biomejs/cli-win32-arm64 | 2.5.15 | MIT OR Apache-2.0 | binary only; same texts as @biomejs/biome below |
 | @biomejs/cli-win32-x64 | 2.5.15 | MIT OR Apache-2.0 | binary only; same texts as @biomejs/biome below |
-| @msgpack/msgpack | 2.8.0 | ISC | included below |
+| @msgpack/msgpack | 3.1.3 | ISC | included below |
+| @noble/hashes | 1.8.2 | MIT | included below |
 | @opentelemetry/api | 1.10.0 | Apache-2.0 | included below |
 | @stablelib/base64 | 1.0.1 | MIT | included below |
 | @types/bun | 1.3.14 | MIT | included below |
 | @types/node | 26.1.1 | MIT | included below |
 | bun-types | 1.3.14 | MIT | upstream statement referenced below |
-| crypto-js | 4.2.0 | MIT | included below |
 | debug | 4.4.3 | MIT | included below |
-| eventemitter3 | 5.0.1 | MIT | included below |
+| eventemitter3 | 5.0.4 | MIT | included below |
 | fast-sha256 | 1.3.0 | Unlicense | included below |
 | isomorphic-ws | 5.0.0 | MIT | included below |
 | json-schema-to-ts | 3.1.1 | MIT | included below |
 | ms | 2.1.3 | MIT | included below |
-| obs-websocket-js | 5.0.8 | MIT | included below |
-| openai | 6.46.0 | Apache-2.0 | included below |
+| obs-websocket-js | 5.0.9 | MIT | included below |
+| openai | 6.49.0 | Apache-2.0 | included below |
 | os-homedir | 1.0.2 | MIT | included below |
 | standardwebhooks | 1.1.1 | MIT | exact upstream MIT reference below |
+| tagged-tag | 1.0.0 | MIT | included below |
 | ts-algebra | 2.0.0 | MIT | included below |
-| type-fest | 3.13.1 | (MIT OR CC0-1.0) | exact upstream MIT reference below |
+| type-fest | 5.10.0 | (MIT OR CC0-1.0) | included below (license-mit; the choice here is MIT) |
 | typescript | 5.9.3 | Apache-2.0 | included below |
 | undici-types | 8.3.0 | MIT | included below |
-| ws | 8.21.0 | MIT | included below |
+| ws | 8.23.4 | MIT | included below |
 | x11 | 2.3.0 | MIT | included below |
 
 ## Runtime and model boundaries
@@ -45,7 +46,7 @@ FFmpeg, Qt, GTK/PyGObject, mpv, Whisper.cpp, Bun and any selected models are ins
 
 Primary references: [Bun license](https://github.com/oven-sh/bun/blob/main/LICENSE.md), [FFmpeg legal](https://ffmpeg.org/legal.html), [Qt licensing](https://doc.qt.io/qt-6/licensing.html), [mpv license](https://github.com/mpv-player/mpv/blob/master/Copyright), [Whisper.cpp license](https://github.com/ggml-org/whisper.cpp/blob/master/LICENSE), [sherpa-onnx license](https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE), [ONNX Runtime license](https://github.com/microsoft/onnxruntime/blob/main/LICENSE), [3D-Speaker](https://github.com/modelscope/3D-Speaker). Model license depends on the exact selected weights.
 
-Three packages lack license files in their installed archive: the development packages bun-types (MIT metadata) and type-fest (MIT OR CC0-1.0 metadata), and the runtime package standardwebhooks (MIT metadata). The eight Biome platform packages ship only a native binary and metadata (MIT OR Apache-2.0); their license texts are the ones in @biomejs/biome, reproduced below. Exact-version upstream references are recorded below; complete texts must accompany any dependency bundling. Runtime licenses are not flattened into the project license.
+Two packages lack license files in their installed archive: the development package bun-types (MIT metadata) and the runtime package standardwebhooks (MIT metadata). The eight Biome platform packages ship only a native binary and metadata (MIT OR Apache-2.0); their license texts are the ones in @biomejs/biome, reproduced below. Exact-version upstream references are recorded below; complete texts must accompany any dependency bundling. Runtime licenses are not flattened into the project license.
 
 ## @anthropic-ai/sdk — LICENSE
 
@@ -564,6 +565,32 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
+## @noble/hashes — LICENSE
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2022 Paul Miller (https://paulmillr.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+
 ## @opentelemetry/api — LICENSE
 
 ```text
@@ -846,35 +873,6 @@ SOFTWARE.
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE
-```
-
-## crypto-js — LICENSE
-
-```text
-# License
-
-[The MIT License (MIT)](http://opensource.org/licenses/MIT)
-
-Copyright (c) 2009-2013 Jeff Mott  
-Copyright (c) 2013-2016 Evan Vosberg
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
 ```
 
 ## debug — LICENSE
@@ -1293,6 +1291,20 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
+## tagged-tag — license
+
+```text
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 ## ts-algebra — LICENSE
 
 ```text
@@ -1317,6 +1329,20 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
+
+## type-fest — license-mit
+
+```text
+MIT License
+
+Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 ## typescript — LICENSE.txt
@@ -1456,7 +1482,6 @@ THE SOFTWARE.
 
 ## Upstream notices absent from npm archives
 
-- type-fest 3.13.1: exact-version MIT text, including copyright notice and grant: https://github.com/sindresorhus/type-fest/blob/v3.13.1/license-mit. Choice here is MIT. The dependency is not redistributed in this source-only package; copy that full notice if bundling it.
 - bun-types 1.3.14: npm metadata declares MIT; exact-version upstream https://github.com/oven-sh/bun/blob/bun-v1.3.14/LICENSE.md states Bun itself is MIT and distinguishes linked runtime components. This source-only package does not redistribute bun-types or Bun. A standalone compiled binary is a different scope and requires complete embedded-runtime notices and obligations; binary publication remains blocked.
 
 - standardwebhooks 1.1.1: npm metadata declares MIT, and the archive has no license file. The JavaScript library lives under `libraries/` in https://github.com/standard-webhooks/standard-webhooks; at the published commit `b4d2c14fc5b4ccff3ff271e3b087dff812254c59`, https://github.com/standard-webhooks/standard-webhooks/blob/b4d2c14fc5b4ccff3ff271e3b087dff812254c59/libraries/LICENSE is the MIT license, "Copyright (c) 2023 Svix (https://www.svix.com)". The repository root LICENSE (Apache-2.0) covers the rest of that repository, not this package. Copy that full notice if bundling it.
