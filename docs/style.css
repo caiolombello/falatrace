@@ -101,7 +101,6 @@ code, pre, kbd { font-family: var(--mono); }
 .btn-lg { min-height: 54px; padding: 14px 21px; font-size: 16px; }
 .eyebrow { margin-bottom: 16px; color: var(--source); font: 600 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .tag { display: inline-block; margin-right: 8px; padding: 4px 7px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--muted); font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; }
-.tag-real { border-color: var(--source-line); color: var(--source); }
 .ts { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--source-line); border-radius: 999px; background: var(--source-soft); color: var(--source); font: 650 12px/1 var(--mono); white-space: nowrap; }
 figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .mock-surface { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
@@ -251,27 +250,13 @@ summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 .privacy-grid h3 { grid-column: 2; padding-top: 8px; font-size: 18px; font-weight: 700; }
 .privacy-grid p { grid-column: 2; margin-top: 6px; color: var(--invert-muted); font-size: 16px; }
 
-/* Status */
+/* Integrations */
 
-.status-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 20px; }
-.status-card { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
-.status-card h3 { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
-.status-card h3 .icon { width: 22px; height: 22px; color: var(--source); }
-.status-open { border-color: var(--rust-line); background: var(--rust-soft); }
-.status-open h3 .icon { color: var(--rust); }
-.status-card ul { display: grid; gap: 10px; margin-top: 16px; padding-left: 20px; color: var(--muted); font-size: 16px; }
-.status-card strong { color: var(--text); }
-.compat { margin-top: 28px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
-.compat table { width: 100%; border-collapse: collapse; font-size: 16px; }
-.compat summary { padding: 20px 22px; }
-.compat th, .compat td { padding: 14px 22px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
-.compat thead th { border-top: 0; background: var(--surface-2); color: var(--muted); font: 650 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.compat tbody th { font-weight: 600; }
-.compat tbody th small { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; font-weight: 400; }
-.state { display: inline-flex; align-items: center; gap: 7px; font-weight: 650; white-space: nowrap; }
-.state .icon { width: 18px; height: 18px; }
-.state-ok { color: var(--source); }
-.state-out { color: var(--muted); }
+.works { list-style: none; border-bottom: 1px solid var(--line-strong); }
+.works li { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.6fr); gap: 8px clamp(32px, 6vw, 96px); padding-block: 28px; border-top: 1px solid var(--line-strong); }
+.works h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.03em; }
+.works-names { font-size: 18px; font-weight: 650; line-height: 1.4; }
+.works-names + p { max-width: 68ch; margin-top: 8px; color: var(--muted); }
 .doc-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 24px; list-style: none; }
 .doc-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; }
 
@@ -351,7 +336,7 @@ summary:hover { text-decoration: underline; text-underline-offset: 4px; }
   .hero-lead, .demo { margin-inline: auto; }
   .demo { max-width: 560px; text-align: left; }
   .cta-row { justify-content: center; }
-  .steps, .agents-grid, .start-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .steps, .agents-grid, .works li, .start-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
   .steps { gap: 28px; }
   .start-grid > div + div { padding-top: 32px; border-top: 1px solid var(--line-strong); }
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -377,14 +362,11 @@ summary:hover { text-decoration: underline; text-underline-offset: 4px; }
   .benefits li { padding: 0 8px; flex-direction: column; text-align: center; gap: 8px; }
   .benefits span { font-size: 14px; }
   .benefits .icon { width: 26px; height: 26px; }
-  .privacy-grid, .status-cards { grid-template-columns: minmax(0, 1fr); }
+  .privacy-grid { grid-template-columns: minmax(0, 1fr); }
   .views button { padding-inline: 12px; }
   .privacy-grid li { padding-bottom: 12px; }
-  .compat table { overflow-wrap: anywhere; }
-  .compat th, .compat td { padding: 12px; }
-  .state { align-items: flex-start; white-space: normal; }
   .code-card pre, .term-body { padding: 14px; font-size: 14px; }
-  .status-card, .chat { padding: 18px; }
+  .chat { padding: 18px; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
   .site-footer li a { min-height: 44px; }
 }

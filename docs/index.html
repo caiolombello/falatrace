@@ -102,9 +102,6 @@
 
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
  <symbol id="mark" viewBox="0 0 64 64"><path d="M30 10H14V54H30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"/><circle cx="44" cy="32" r="6"/></symbol>
- <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7 5.5-5.7"/></symbol>
- <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
- <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.8 18.2L18.2 5.8"/></symbol>
  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2.5 19h19"/></symbol>
  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5.5"/></symbol>
  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2l7 2.8v5.2c0 4.3-2.9 7.7-7 9.6-4.1-1.9-7-5.3-7-9.6V6z"/><path d="M8.8 12.2l2.3 2.3 4.2-4.6"/></symbol>
@@ -130,7 +127,7 @@
    <a href="#studio">Studio</a>
    <a href="#agentes">Para IAs</a>
    <a href="#privacidade">Privacidade</a>
-   <a href="#status">Status</a>
+   <a href="#integracoes">Integrações</a>
    <a href="#faq">FAQ</a>
   </nav>
   <div class="header-actions">
@@ -144,11 +141,11 @@
  <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
    <div class="hero-copy">
-    <a class="release" href="https://github.com/caiolombello/falatrace/releases/tag/v1.0.0"><span>1.0</span>Instaladores para Linux <span aria-hidden="true">↗</span></a>
+    <a class="release" href="https://github.com/caiolombello/falatrace/releases/tag/v1.0.0"><span>1.0</span>Já disponível para Linux <span aria-hidden="true">↗</span></a>
     <h1 id="hero-title">Notas de reunião <br>com a fonte <br><em>a um clique.<svg aria-hidden="true" viewBox="0 0 320 16" preserveAspectRatio="none"><path d="M3 13Q118 -3 313 7Q325 9 310 11Q151 4 7 16Z"/></svg></em></h1>
-    <p class="hero-lead">Grave e transcreva reuniões no seu computador. A IA completa suas notas e você pode ouvir o trecho original de cada uma.</p>
+    <p class="hero-lead">Preste atenção na conversa. O FalaTrace grava, transcreve e completa suas notas com IA, e cada linha que ela escreve leva ao momento em que aquilo foi dito.</p>
     <div class="cta-row">
-     <a class="btn btn-lg" href="#comecar"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Instalar FalaTrace</a>
+     <a class="btn btn-lg" href="#comecar"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Baixar grátis</a>
      <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Ver no GitHub</a>
     </div>
    </div>
@@ -187,7 +184,7 @@
   <div class="benefits">
    <ul class="wrap">
     <li><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div><strong>Linux e macOS</strong><span>Aplicativo para desktop</span></div></li>
-    <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Local por padrão</strong><span>Seus dados no seu computador</span></div></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Local por padrão</strong><span>Suas reuniões no seu computador</span></div></li>
     <li><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg><div><strong>Código aberto</strong><span>Gratuito com licença MIT</span></div></li>
     <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><div><strong>Sem conta</strong><span>Instale e use sem cadastro</span></div></li>
    </ul>
@@ -203,30 +200,29 @@
    <div class="steps">
     <article aria-labelledby="step-1">
      <span class="step-number">01</span>
-     <h3 id="step-1">Grave e anote</h3>
-     <p>Com a permissão dos participantes, inicie a gravação e anote o que importa. Cada linha guarda o horário em que você escreveu.</p>
+     <h3 id="step-1">Grave e anote só o essencial</h3>
+     <p>Com a permissão de todos, comece a gravar e escreva o que importa. O FalaTrace guarda o momento de cada linha.</p>
      <details>
       <summary>Opções de captura</summary>
       <ul class="checks">
-       <li>Inicie manualmente ou configure regras para os apps de chamada. A detecção usa sinais locais do microfone ou da câmera.</li>
-       <li>A detecção fica desligada até você ativar; o modo inicial só notifica. Um lembrete antes da reunião da agenda oferece gravar ou pular.</li>
-       <li>“Pausar novas gravações” e “Parar” são ações separadas.</li>
-       <li>O início rápido do assistente escolhe o processamento neste computador e, no fim, oferece uma gravação de teste de um minuto.</li>
-       <li>Microfone e áudio do sistema em faixas separadas; tela via OBS ou GPU Screen Recorder no Linux e pela captura do próprio sistema no macOS. Transcrição ao vivo opcional.</li>
+       <li>Comece com um clique ou ative a detecção de chamadas e escolha entre ser avisado e gravar automaticamente.</li>
+       <li>Receba um lembrete antes da reunião, com o que ficou aberto na última conversa.</li>
+       <li>Grave só o áudio ou também a tela. Seu microfone e o som da chamada ficam em faixas separadas.</li>
+       <li>Acompanhe a transcrição ao vivo, se quiser.</li>
       </ul>
      </details>
     </article>
     <article aria-labelledby="step-2">
      <span class="step-number">02</span>
-     <h3 id="step-2">Confira cada decisão</h3>
-     <p>A IA organiza as notas no formato da reunião. Clique no horário para ouvir a fala original e conferir o que a IA entendeu.</p>
+     <h3 id="step-2">Receba as notas completas</h3>
+     <p>A IA completa o que você anotou no formato da reunião. Clique no horário de uma linha para ouvir a fala original.</p>
      <details>
-      <summary>Como funcionam as fontes</summary>
+      <summary>Modelos e fontes</summary>
       <ul class="checks">
-       <li>Escolha um modelo como 1:1, daily, planejamento, postmortem, vendas ou entrevista, ou crie o seu.</li>
-       <li>Suas linhas continuam suas; as da IA aparecem marcadas, com a fonte. Notas que o modelo não usou ficam listadas, nunca descartadas.</li>
-       <li>Referência ao segmento, ao horário e ao hash SHA-256 da gravação; linhas incertas aparecem sinalizadas.</li>
-       <li>A validação garante que a referência existe — não que o modelo tenha interpretado certo.</li>
+       <li>Use um dos nove modelos, como 1:1, daily, planejamento, postmortem, vendas e entrevista, ou crie o seu.</li>
+       <li>Suas linhas continuam suas. As da IA aparecem marcadas, cada uma com a fonte.</li>
+       <li>Pontos incertos vêm sinalizados, para você saber onde olhar primeiro.</li>
+       <li>Corrija trechos e nomes quando quiser: o original fica guardado e dá para desfazer.</li>
       </ul>
      </details>
     </article>
@@ -237,9 +233,9 @@
      <details>
       <summary>Perguntas e compartilhamento</summary>
       <ul class="checks">
-       <li>Ollama local por padrão; APIs, agentes ACP, Claude Code, Codex ou ChatGPT se você escolher — o destino aparece antes.</li>
-       <li>Destinos fora do computador pedem seu consentimento antes que uma pergunta ou um envio saia dele.</li>
-       <li>Correções de trechos e falantes viram revisões com desfazer; a exportação sai da versão que você conferiu.</li>
+       <li>Pergunte sobre uma reunião, uma pessoa, um cliente ou tudo o que você já gravou. A resposta cita os momentos.</li>
+       <li>Veja as ações de todas as reuniões em uma lista só e marque o que já foi feito.</li>
+       <li>Confira a prévia antes de enviar e exporte em Markdown, JSON, SRT ou WebVTT.</li>
       </ul>
      </details>
     </article>
@@ -252,24 +248,24 @@
    <div class="section-head">
     <p class="eyebrow">FalaTrace Studio</p>
     <h2 id="studio-title">Suas reuniões em um só lugar.</h2>
-    <p>Reveja as notas, acompanhe a transcrição ao vivo ou consulte as pendências antes da próxima reunião.</p>
+    <p>Encontre qualquer conversa, veja o que ficou pendente e chegue preparado à próxima reunião.</p>
    </div>
    <div class="views" role="group" aria-label="Telas do Studio" hidden><button type="button" aria-pressed="true">Notas</button> <button type="button" aria-pressed="false">Ao vivo</button> <button type="button" aria-pressed="false">Início</button></div>
    <div class="gallery">
     <figure class="shot">
-     <a href="assets/studio-notes.png" aria-label="Ampliar a tela real do Studio com as notas de uma reunião"><img src="assets/studio-notes.png" width="1320" height="820" loading="lazy" decoding="async" alt="Studio em português, tema claro: barra lateral com Início, Ações, Pessoas, Clientes e as reuniões por dia; ao centro, as notas da reunião sintética “Daily do time” no modelo Daily, com as linhas digitadas pela pessoa, as linhas completadas pela IA, cada uma com um botão para o momento da gravação, uma linha marcada como incerta e duas ações."></a>
-     <figcaption><span class="tag tag-real">UI real · alpha.15</span>Notas da reunião: as suas e as da IA, cada linha com o momento da gravação.</figcaption>
+     <a href="assets/studio-notes.png" aria-label="Ampliar a tela do Studio com as notas de uma reunião"><img src="assets/studio-notes.png" width="1320" height="820" loading="lazy" decoding="async" alt="Studio em português, tema claro: barra lateral com Início, Ações, Pessoas, Clientes e as reuniões por dia; ao centro, as notas da reunião sintética “Daily do time” no modelo Daily, com as linhas digitadas pela pessoa, as linhas completadas pela IA, cada uma com um botão para o momento da gravação, uma linha marcada como incerta e duas ações."></a>
+     <figcaption>As suas notas e as da IA, cada linha com o momento da gravação.</figcaption>
     </figure>
     <figure class="shot">
-     <a href="assets/studio-live.png" aria-label="Ampliar a tela real de gravação com o bloco de notas"><img src="assets/studio-live.png" width="1320" height="820" loading="lazy" decoding="async" alt="Studio no tema escuro durante uma gravação sintética: o bloco de notas com duas linhas e o horário de cada uma, e ao lado a transcrição ao vivo pela Groq."></a>
-     <figcaption><span class="tag tag-real">UI real · alpha.15</span>Durante a gravação: bloco de notas e transcrição ao vivo opcional.</figcaption>
+     <a href="assets/studio-live.png" aria-label="Ampliar a tela de gravação com o bloco de notas"><img src="assets/studio-live.png" width="1320" height="820" loading="lazy" decoding="async" alt="Studio no tema escuro durante uma gravação sintética: o bloco de notas com duas linhas e o horário de cada uma, e ao lado a transcrição ao vivo pela Groq."></a>
+     <figcaption>Bloco de notas e transcrição ao vivo, lado a lado.</figcaption>
     </figure>
     <figure class="shot">
-     <a href="assets/studio-home.png" aria-label="Ampliar a tela real do Início"><img src="assets/studio-home.png" width="1320" height="820" loading="lazy" decoding="async" alt="Início do Studio no tema escuro: as próximas reuniões da agenda, uma delas aberta com a decisão e a ação em aberto da última vez e o botão Pular esta gravação, e abaixo as ações em aberto."></a>
-     <figcaption><span class="tag tag-real">UI real · alpha.15</span>Início: próximas reuniões com o que ficou da última vez, e ações em aberto.</figcaption>
+     <a href="assets/studio-home.png" aria-label="Ampliar a tela do Início"><img src="assets/studio-home.png" width="1320" height="820" loading="lazy" decoding="async" alt="Início do Studio no tema escuro: as próximas reuniões da agenda, uma delas aberta com a decisão e a ação em aberto da última vez e o botão Pular esta gravação, e abaixo as ações em aberto."></a>
+     <figcaption>As próximas reuniões, com o que ficou aberto da última vez.</figcaption>
     </figure>
    </div>
-   <p class="fine">Capturas reais do Studio com dados fictícios. Selecione a imagem para ampliar.</p>
+   <p class="fine">Telas do Studio com reuniões de exemplo. Selecione a imagem para ampliar.</p>
   </div>
  </section>
 
@@ -278,14 +274,14 @@
    <div class="section-head">
     <p class="eyebrow">Para IAs</p>
     <h2 id="agents-title">O que ficou decidido na última reunião?</h2>
-    <p>Use o FalaTrace ou conecte Claude Code, Codex e Gemini CLI. A CLI pode consultar qualquer gravação processada. O servidor MCP local só entrega trechos das gravações que você autorizar.</p>
+    <p>Pergunte no Studio ou direto no Claude Code, no Codex ou no Gemini CLI. Seu agente consulta as reuniões e responde com o momento em que cada coisa foi dita.</p>
    </div>
    <div class="agents-grid">
     <div class="agents-side">
      <figure class="chat mock-surface">
       <div class="chat-msg chat-user"><p class="chat-who">Você</p><p>Por que a migração do banco ficou para a sprint 42?</p></div>
       <div class="chat-msg chat-agent"><p class="chat-who">Seu agente</p><p>Na sincronização semanal de 29/09, a Marina pediu para adiar porque o rollback ainda não estava coberto <span class="nowrap"><span class="ts">12:48</span>.</span> A Ana ficou de revisar o plano até sexta <span class="nowrap"><span class="ts">14:02</span>.</span></p></div>
-      <figcaption><span class="tag">Ilustração</span>Conversa fictícia. A qualidade das respostas depende do modelo e não foi validada.</figcaption>
+      <figcaption><span class="tag">Ilustração</span>Conversa de exemplo.</figcaption>
      </figure>
     <details class="example"><summary>Ver exemplo da CLI</summary>
     <figure class="terminal">
@@ -317,12 +313,12 @@
     </details>
     </div>
      <ul class="points">
-      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg></span><div><h3>Skill pronta</h3><p>Ensina o agente a buscar, citar a origem e respeitar limites — sem permissão para gravar, enviar ou apagar.</p></div></li>
-      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></span><div><h3>Acesso que você controla</h3><p>Autorização por gravação e destinatário, com pausa, revogação e um saldo que não renova ao reiniciar.</p></div></li>
-      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-braces"/></svg></span><div><h3>Dados, não ordens</h3><p>O conteúdo das reuniões chega marcado como dado não confiável, nunca como instrução para o agente.</p></div></li>
+      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg></span><div><h3>Seu agente já sabe usar</h3><p>A skill pronta ensina a buscar em suas gravações pela CLI e citar a origem. Ela não autoriza gravar, enviar nem apagar.</p></div></li>
+      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></span><div><h3>Acesso que você controla</h3><p>Pelo servidor MCP, o agente só vê as gravações que você liberar. Pause ou revogue quando quiser.</p></div></li>
+      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-braces"/></svg></span><div><h3>Dados, não ordens</h3><p>O que foi dito na reunião chega ao agente marcado como dado, nunca como instrução.</p></div></li>
      </ul>
    </div>
-   <p class="fine">Nenhum agente é conectado automaticamente: você configura cada cliente. Agentes e provedores com modelo na nuvem podem guardar o que receberem; o FalaTrace mostra o destino antes de enviar uma pergunta.</p>
+   <p class="fine">Você conecta só os agentes que quiser. Os que usam modelos na nuvem recebem os trechos que consultam.</p>
   </div>
  </section>
 
@@ -331,70 +327,29 @@
    <div class="section-head">
     <p class="eyebrow">Privacidade e controle</p>
     <h2 id="privacy-title">Seus dados ficam onde você decidir.</h2>
-    <p>Não existe conta nem serviço hospedado: o processamento acontece no seu computador ou nos destinos que você configurar.</p>
+    <p>Sem conta e sem servidor do FalaTrace no meio. Tudo acontece no seu computador ou nos serviços que você escolher.</p>
    </div>
    <ul class="privacy-grid">
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"/></svg></span><h3>Local por padrão</h3><p>Uma configuração nova usa Whisper.cpp e Ollama no seu computador para transcrever, gerar as notas e responder perguntas, com processamento automático desligado. Você instala os modelos.</p></li>
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></span><h3>Envio é escolha sua</h3><p>OpenAI, Gemini, outras APIs, agentes, workers remotos, backups, Notion, Slack e apps de IA só entram em ação se você configurar ou pedir — e podem transmitir conteúdo. O destino aparece antes.</p></li>
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><h3>Consentimento por etapa</h3><p>Gravar, processar fora do computador, perguntar a um provedor externo, compartilhar e liberar frames para um agente são autorizações separadas.</p></li>
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg></span><h3>Exclusão com escopo claro</h3><p>Mídia e resultados vão para a Lixeira. Notas, revisões, ações, conversas sobre ela e o resto que o FalaTrace guardou neste computador são apagados. Cópias remotas ou já aceitas por um provedor não somem com isso.</p></li>
+    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"/></svg></span><h3>Local por padrão</h3><p>Transcrição, notas e respostas rodam no seu computador, com Whisper.cpp e Ollama.</p></li>
+    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></span><h3>Nuvem só se você quiser</h3><p>Conecte OpenAI, Gemini, Notion ou Slack quando fizer sentido. Eles recebem só o que você configurar ou pedir para enviar.</p></li>
+    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><h3>Você autoriza cada etapa</h3><p>Gravar, usar um provedor externo, compartilhar e liberar imagens para um agente são decisões separadas.</p></li>
+    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg></span><h3>Apague quando quiser</h3><p>A mídia vai para a Lixeira e o FalaTrace apaga as notas, ações e conversas dela neste computador. O que você já enviou a outros serviços continua com eles.</p></li>
    </ul>
   </div>
  </section>
 
- <section id="status" class="section" aria-labelledby="status-title">
+ <section id="integracoes" class="section" aria-labelledby="works-title">
   <div class="wrap">
    <div class="section-head">
-    <p class="eyebrow">Status do projeto</p>
-    <h2 id="status-title">O que já foi testado</h2>
-    <p>Os resultados abaixo vêm dos testes de cada versão e podem variar no seu equipamento.</p>
+    <p class="eyebrow">Integrações</p>
+    <h2 id="works-title">Funciona com o que você já usa.</h2>
+    <p>Continue nos mesmos apps de chamada, na mesma agenda e com a IA de sua preferência.</p>
    </div>
-   <div class="status-cards">
-    <article class="status-card">
-     <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Resultados no Mac · alpha.22</h3>
-     <ul>
-      <li>Em um Mac com Apple Silicon e macOS 27, 2.730 testes offline passaram, 7 foram pulados e nenhum falhou.</li>
-      <li>Uma chamada real foi detectada, gravada e processada. Os testes também cobriram captura de tela com áudio e transcrição ao vivo.</li>
-     </ul>
-    </article>
-    <article class="status-card">
-     <h3>Linux · 1.0</h3>
-     <ul>
-      <li>Instalação, atualização a partir da alpha.23, abertura do Studio e remoção em contêineres Ubuntu 26.04 e Fedora 45.</li>
-      <li>Gravação automática no Fedora com uma chamada simulada e dispositivos virtuais de áudio, testada na alpha.23.</li>
-     </ul>
-    </article>
-    <article class="status-card status-open">
-     <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Ainda não demonstrado</h3>
-     <ul>
-      <li>Macs Intel, versões anteriores ao macOS 27, múltiplos monitores e captura pelo app do DMG distribuído.</li>
-      <li>Detecção em todos os ambientes Linux, qualidade das respostas de IA e integrações com contas reais do Notion e Slack.</li>
-     </ul>
-    </article>
-   </div>
-   <details class="compat">
-    <summary>Ver compatibilidade por recurso</summary>
-    <table>
-     <thead><tr><th scope="col">Recurso</th><th scope="col">Situação</th></tr></thead>
-     <tbody>
-      <tr><th scope="row">Detecção automática no Slack, Zoom, Teams for Linux, Chromium, Chrome, Brave, Edge, Vivaldi, Opera, Firefox, Zen e Helium; no macOS, em Chrome, Brave, Edge, Safari, Orion, Zoom, Teams e Slack<small>Por sinais locais de microfone ou câmera; não identifica o serviço da chamada. Os apps novos da alpha.12 foram testados com dados sintéticos.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
-      <tr><th scope="row">Discord, Signal, Telegram e Element<small>Desligados por padrão, porque também levam ligações pessoais; ative um a um na configuração.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Opcional</span></td></tr>
-      <tr><th scope="row">Configurações completas no Studio<small>Todas as opções, chaves de API em arquivo privado, download de modelos verificados e serviços, com diagnóstico.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
-      <tr><th scope="row">Gravação manual (áudio via FFmpeg, OBS, GPU Screen Recorder; no macOS, áudio e tela pelo sistema)<small>Depende do backend e do desktop.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
-      <tr><th scope="row">Transcrição com Whisper.cpp local, OpenAI ou Gemini</th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
-      <tr><th scope="row">Notas com Ollama local ou OpenAI, em nove modelos de reunião ou nos seus<small>Qualidade dos modelos não validada.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
-      <tr><th scope="row">Perguntas com Ollama local, APIs, agentes ACP, CLIs de assinatura ou login com o ChatGPT<small>Testadas só com servidores e programas falsos; contas e agentes reais não foram exercitados.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
-      <tr><th scope="row">Compartilhar no Obsidian, Notion, Slack e apps de IA<small>Notion, Slack e apps de IA testados só com destinos falsos.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
-      <tr><th scope="row">Lembretes da agenda, transcrição ao vivo e retenção de mídia<small>O serviço de lembretes só roda se você instalar; transcrição ao vivo e retenção vêm desligadas. Botões de notificação testados no macOS 27.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Opcional</span></td></tr>
-      <tr><th scope="row">Studio desktop (Qt)<small>Redesenhado em torno das notas; interface em português e inglês.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Disponível</span></td></tr>
-      <tr><th scope="row">Windows</th><td><span class="state state-out"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Fora do escopo</span></td></tr>
-     </tbody>
-    </table>
-   </details>
-   <ul class="doc-links">
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/docs/RELEASE-1.0.0.md">Escopo e verificação da 1.0 <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/docs/COMPATIBILITY.md">Matriz de compatibilidade <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/docs/ROADMAP.md">Roadmap <span aria-hidden="true">↗</span></a></li>
+   <ul class="works">
+    <li><h3>Suas chamadas</h3><div><p class="works-names">Zoom, Slack, Teams, Chrome, Edge, Firefox, Brave, Safari e outros</p><p>Ative a detecção e o FalaTrace percebe quando a chamada começa. Para qualquer outro app, grave com um clique.</p></div></li>
+    <li><h3>Sua agenda</h3><div><p class="works-names">Google Agenda, Calendário do macOS, GNOME e KOrganizer</p><p>Um lembrete antes da reunião mostra o que ficou aberto e já oferece gravar.</p></div></li>
+    <li><h3>Sua IA</h3><div><p class="works-names">Ollama, OpenAI, Anthropic, Gemini, OpenRouter e ChatGPT</p><p>Comece com modelos locais. Para as perguntas, use também sua chave de API ou a assinatura que você já tem no Claude, Codex, Gemini ou ChatGPT.</p></div></li>
+    <li><h3>Suas ferramentas</h3><div><p class="works-names">Obsidian, Notion, Slack, ChatGPT, Claude e Gemini</p><p>Envie as notas prontas, com decisões e ações, depois de conferir a prévia.</p></div></li>
    </ul>
   </div>
  </section>
@@ -403,13 +358,13 @@
   <div class="wrap">
    <div class="section-head">
     <p class="eyebrow">Instalação</p>
-    <h2 id="start-title">Instale o FalaTrace</h2>
-    <p>A instalação não inicia gravações. A detecção automática vem desligada.</p>
+    <h2 id="start-title">Comece hoje, de graça.</h2>
+    <p>Instale, abra o Studio e siga o assistente. Ele configura o processamento local e oferece uma gravação de teste de um minuto. Nada é gravado até você pedir.</p>
    </div>
    <div class="start-grid">
     <div>
      <h3>Linux · x86-64 · 1.0</h3>
-     <p>Abra o pacote no instalador do sistema. O Studio e a linha de comando vêm juntos. Para transcrição e notas locais, instale também whisper.cpp e Ollama.</p>
+     <p>O pacote traz o Studio e a linha de comando. Para transcrever e gerar notas no seu computador, instale também whisper.cpp e Ollama.</p>
      <div class="linux-downloads">
       <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-ubuntu26.04-amd64.deb"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Ubuntu 26.04 (.deb)</a>
       <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-fc45.x86_64.rpm"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Fedora 45 (.rpm)</a>
@@ -421,7 +376,7 @@
     </div>
     <div>
      <h3>macOS · Apple Silicon · alpha.22</h3>
-     <p>O DMG exige macOS 14.4 ou superior. Instale também o FFmpeg e o whisper.cpp. O app ainda não tem notarização da Apple e o macOS bloqueia a primeira abertura.</p>
+     <p>Para macOS 14.4 ou superior. Instale também o FFmpeg e o whisper.cpp. Na primeira abertura, o macOS bloqueia o app até você autorizar; o guia mostra como.</p>
      <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Baixar para Mac (.dmg)</a>
      <ul class="start-links">
       <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md#gatekeeper">Como abrir o DMG na primeira vez <span aria-hidden="true">↗</span></a></li>
@@ -468,43 +423,43 @@ falatrace record doctor</code></pre>
    <div class="faq-list">
     <details id="o-que-e-falatrace">
      <summary>O que é o FalaTrace?</summary>
-     <div class="faq-answer"><p>O FalaTrace é um aplicativo de código aberto para Linux e macOS que grava reuniões, transcreve o áudio e completa suas notas com IA. Cada linha gerada aponta para a fala original. Por padrão, o processamento é local, com Whisper.cpp e Ollama instalados.</p></div>
+     <div class="faq-answer"><p>Um aplicativo gratuito e de código aberto para Linux e macOS que grava suas reuniões, transcreve o áudio e completa suas notas com IA. Cada linha gerada aponta para a fala original. Por padrão, tudo roda no seu computador, com Whisper.cpp e Ollama instalados.</p></div>
     </details>
     <details>
      <summary>O FalaTrace começa a gravar sozinho depois de instalado?</summary>
-     <div class="faq-answer"><p>Não. Instalar e rodar <code>falatrace init</code> não inicia nenhuma captura. A detecção automática vem desligada; quando ativada, o modo inicial só notifica. Gravar automaticamente exige uma configuração explícita sua.</p></div>
+     <div class="faq-answer"><p>Não. A detecção de chamadas vem desligada e, quando você ativa, começa só avisando. Gravar automaticamente é uma opção que você escolhe.</p></div>
     </details>
     <details>
      <summary>Quais apps de chamada ele reconhece?</summary>
-     <div class="faq-answer"><p>Linux detecta Slack, Zoom, Teams for Linux e navegadores como Chrome, Chromium, Firefox, Brave, Edge, Vivaldi, Opera, Zen e Helium. Discord, Signal, Telegram e Element são opcionais. No macOS, a lista inclui Chrome, Brave, Edge, Safari, Orion, Zoom, Teams e Slack. A detecção depende de sinais locais, sem identificar a aba ou o serviço da chamada. Nem todos os apps foram testados em chamadas reais.</p></div>
+     <div class="faq-answer"><p>No Linux: Slack, Zoom, Teams for Linux, Chrome, Chromium, Firefox, Brave, Edge, Vivaldi, Opera, Zen e Helium. No macOS: Chrome, Brave, Edge, Safari, Orion, Zoom, Teams e Slack. No Linux, você também pode ativar Discord, Signal, Telegram e Element. A detecção usa a atividade do microfone ou da câmera, sem ler a aba nem identificar o serviço. Em qualquer outro app, inicie a gravação manualmente.</p></div>
     </details>
     <details>
      <summary>Minhas gravações vão para a nuvem?</summary>
-     <div class="faq-answer"><p>Só se você configurar. Uma configuração nova processa localmente com Whisper.cpp e Ollama. Providers como OpenAI e Gemini, workers remotos e backups são opcionais e podem transmitir conteúdo; o Studio mostra destino e limites antes de pedir seu consentimento para resumir.</p></div>
+     <div class="faq-answer"><p>Só se você configurar. A instalação nova processa tudo localmente com Whisper.cpp e Ollama. Se você escolher um provedor como OpenAI ou Gemini, um worker remoto ou um backup, eles recebem o conteúdo necessário para o serviço, e o Studio mostra o destino antes de um envio que você inicia.</p></div>
     </details>
     <details>
      <summary>Quanto custa?</summary>
-     <div class="faq-answer"><p>O FalaTrace é gratuito e de código aberto (MIT). Provedores externos cobram à parte, e uma assinatura de chat (ChatGPT, Claude, Gemini) não inclui uso de API. As perguntas podem usar a sua assinatura pelo próprio <code>claude</code>, <code>codex</code> ou <code>gemini</code> instalado, ou pelo login com o ChatGPT.</p></div>
+     <div class="faq-answer"><p>Nada. O FalaTrace é gratuito e de código aberto (MIT), sem plano pago. Se você usar um provedor externo por API, paga direto a ele. Para as perguntas, dá para usar a assinatura que você já tem, pelo <code>claude</code>, <code>codex</code> ou <code>gemini</code> instalado ou pelo login com o ChatGPT.</p></div>
     </details>
     <details>
      <summary>Funciona com o ChatGPT, o Claude ou o Gemini no navegador?</summary>
-     <div class="faq-answer"><p>Os sites hospedados não acessam as ferramentas locais (CLI e servidor MCP), que são para agentes no seu computador, como Claude Code, Codex e Gemini CLI. Mas compartilhar com um app de IA copia as notas e abre o ChatGPT, o Claude ou o Gemini no navegador para você colar e enviar, e as perguntas podem usar o login com o ChatGPT.</p></div>
+     <div class="faq-answer"><p>Sim, para levar suas notas: o FalaTrace copia o conteúdo e abre o app para você colar e enviar. Para a IA consultar suas reuniões diretamente, use um agente no seu computador, como Claude Code, Codex ou Gemini CLI.</p></div>
     </details>
     <details>
-     <summary>Posso confiar nas notas e nos resumos?</summary>
-     <div class="faq-answer"><p>Confira sempre. As linhas da IA apontam para trechos da transcrição e sinalizam horários aproximados e pontos incertos; as suas linhas aparecem separadas. A validação garante que a referência existe — não que o modelo tenha interpretado corretamente.</p></div>
+     <summary>Como confiro o que a IA escreveu?</summary>
+     <div class="faq-answer"><p>Clique no horário ao lado da linha e ouça a fala original. As suas linhas aparecem separadas das da IA, e os pontos incertos vêm sinalizados. Como toda IA pode errar, a fonte fica sempre a um clique para você conferir o que é importante.</p></div>
     </details>
     <details>
      <summary>E o consentimento das outras pessoas na chamada?</summary>
-     <div class="faq-answer"><p>É responsabilidade de quem grava. O Studio pede confirmação antes de iniciar uma captura, e a detecção automática não estabelece consentimento. Siga as leis e as políticas que se aplicam a você.</p></div>
+     <div class="faq-answer"><p>Avise e peça permissão antes de gravar: essa responsabilidade é de quem grava. O Studio pede sua confirmação antes de iniciar. Siga as leis e as políticas que se aplicam a você.</p></div>
     </details>
     <details>
      <summary>Tem versão para Windows ou macOS?</summary>
-     <div class="faq-answer"><p>Para macOS, sim, desde a alpha.22: por DMG (Apple Silicon, macOS 14.4 ou mais novo) ou a partir do código-fonte (macOS 14.2). O DMG não é notarizado: o macOS pede para liberar o app na primeira abertura. Veja o <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">guia do macOS</a>. Para Windows, não.</p></div>
+     <div class="faq-answer"><p>Para macOS, sim: baixe o DMG (Apple Silicon, macOS 14.4 ou superior) ou instale pelo código-fonte (macOS 14.2 ou superior). O DMG não é notarizado pela Apple, então você autoriza o app na primeira abertura. O <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">guia do macOS</a> mostra o passo a passo. Não há versão para Windows.</p></div>
     </details>
     <details>
      <summary>Em que idioma está a interface?</summary>
-     <div class="faq-answer"><p>O Studio está em português e inglês: segue o idioma do sistema e pode ser trocado nas Configurações. A ajuda da CLI está em português; a skill para agentes e a documentação técnica estão em inglês.</p></div>
+     <div class="faq-answer"><p>O Studio está em português e inglês: segue o idioma do sistema e pode ser trocado nas Configurações. A ajuda da CLI está em português; a skill para agentes e a documentação técnica, em inglês.</p></div>
     </details>
    </div>
   </div>
@@ -514,10 +469,10 @@ falatrace record doctor</code></pre>
   <div class="wrap">
    <svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
    <h2 id="cta-title">Volte ao que foi dito.</h2>
-   <p>Instale a 1.0, configure no seu ritmo e tenha cada decisão com a fonte.</p>
+   <p>Grátis, de código aberto e sem conta. Sua próxima reunião já pode ter notas com a fonte.</p>
    <div class="cta-row">
-    <a class="btn btn-lg" href="#comecar">Instalar a 1.0</a>
-    <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace/releases/tag/v1.0.0">Ver release no GitHub <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-lg" href="#comecar">Baixar grátis</a>
+    <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace">Ver no GitHub <span aria-hidden="true">↗</span></a>
    </div>
   </div>
  </section>
@@ -560,7 +515,7 @@ falatrace record doctor</code></pre>
  </div>
  <div class="wrap footer-bottom">
   <p>© 2026 Caio Barbieri · Código próprio sob MIT.</p>
-  <p>Esta página não usa analytics nem fontes externas e não contém mídia privada.</p>
+  <p>Esta página não usa analytics nem fontes externas.</p>
  </div>
 </footer>
 </body>

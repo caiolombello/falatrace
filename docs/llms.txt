@@ -5,12 +5,12 @@
 ## Product
 
 - [Português](https://falatrace.com/): gravação, transcrição, notas com IA e demonstração com voz sintética.
-- [English](https://falatrace.com/en/): features, sample audio, compatibility and limitations.
+- [English](https://falatrace.com/en/): features, sample audio, integrations and installation.
 - [Installation](https://falatrace.com/en/#install): Ubuntu 26.04 and Fedora 45 x86-64 packages, Linux source and Apple Silicon DMG requirements.
 - [Release history](https://github.com/caiolombello/falatrace/releases): published versions, checksums and downloads.
 - [Source and technical documentation](https://github.com/caiolombello/falatrace): MIT license, setup and local agent integration.
 
-## Privacy and limitations
+## Privacy and technical notes
 
 - [Privacy and storage](https://github.com/caiolombello/falatrace/blob/main/docs/PRIVACY.md): data flows, local storage and external services.
 - [Evidence and limits](https://github.com/caiolombello/falatrace/blob/main/docs/EVIDENCE-AND-LIMITS.md): what a citation establishes and what needs human review.
