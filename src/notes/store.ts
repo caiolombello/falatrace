@@ -362,6 +362,17 @@ export class NotesStore {
     return notes?.sourcePath === target ? notes : undefined;
   }
 
+  /** Deletes the persistent link of a recording file; its notes are removed by id. */
+  async unlinkSource(sourcePath: string): Promise<boolean> {
+    if (!validSourcePath(sourcePath) || !await this.checkRoot(false)) return false;
+    const directory = join(this.root, SOURCE_LINKS_DIR);
+    if (!await this.checkDirectory(directory, false)) return false;
+    return fs.unlink(join(directory, sourceLinkName(resolve(sourcePath)))).then(() => true, (error) => {
+      if (errorCode(error) === "ENOENT") return false;
+      throw error;
+    });
+  }
+
   private async linkSource(sourcePath: string, id: string): Promise<void> {
     const directory = join(this.root, SOURCE_LINKS_DIR);
     await this.checkDirectory(directory, true);
@@ -537,4 +548,13 @@ export const findNotesForJob = async (
   if (await (options.exists || pathExists)(candidate.sourcePath)) return undefined;
   const notes = await store.read(candidate.id).catch(() => undefined);
   return notes?.sourcePath && dirname(notes.sourcePath) === folder ? notes : undefined;
+};
+
+/** Every notes file saved for exactly this recording file (never the folder guess of `findNotesForJob`). */
+export const findNoteIdsForSource = async (sourcePath: string, store: NotesStore = new NotesStore()): Promise<string[]> => {
+  if (!validSourcePath(sourcePath)) return [];
+  const target = resolve(sourcePath);
+  const ids = (await scanNotesIndex(store, MAX_LISTED_NAMES)).filter((entry) => entry.sourcePath === target).map((entry) => entry.id);
+  const linked = await store.readLinked(target).catch(() => undefined);
+  return [...new Set([...ids, ...(linked ? [linked.id] : [])])];
 };

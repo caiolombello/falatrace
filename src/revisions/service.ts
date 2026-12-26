@@ -265,3 +265,15 @@ export const undoRevision = async (job: JobRecord, input: RevisionUndoInput): Pr
   if (!object(input) || Object.keys(input).sort().join(",") !== "base,expectedRevision") throw Error("Informe somente base e expectedRevision para desfazer");
   return mutate(job, structuredClone(input), "undo");
 };
+
+/** Deletes every saved edit of a job (texts, speaker labels, notes and their history); false when there were none. */
+export const removeRevisions = async (jobId: string): Promise<boolean> => {
+  const path = filePath(jobId);
+  if (!await privateRoot(false)) return false;
+  return withRevisionLease(jobId, async () => {
+    // Under the lease no save is in flight, so its leftover temporaries are disposable.
+    const names = (await fs.readdir(rootPath())).filter(name => name === `${jobId}.json` || (name.startsWith(`.${jobId}.`) && name.endsWith(".tmp")));
+    for (const name of names) await fs.unlink(join(dirname(path), name));
+    return names.length > 0;
+  });
+};

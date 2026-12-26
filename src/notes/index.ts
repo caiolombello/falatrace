@@ -9,7 +9,7 @@ export {
   type AlignableSegment, type NoteForSummary
 } from "./align";
 export {
-  NOTES_INDEX_MAX_FILES, NOTES_MAX_FILE_BYTES, NotesConflictError, NotesStore, clearNotesIndexCache, defaultNotesDir, findNotesForJob,
+  NOTES_INDEX_MAX_FILES, NOTES_MAX_FILE_BYTES, NotesConflictError, NotesStore, clearNotesIndexCache, defaultNotesDir, findNoteIdsForSource, findNotesForJob,
   normalizeNotesId, validateMeetingNotes,
   type FindNotesOptions, type MeetingNotes, type NotesStoreDeps, type SaveNotesInput
 } from "./store";

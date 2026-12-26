@@ -424,3 +424,11 @@ export const regenerateReviewedSummary = async (job: JobRecord, input: { request
   } finally { await lease.release(); }
   }, { signal: input.signal, onWait: cliAdmissionWait, callMonitorExpected: callMonitorExpected(input.config) });
 };
+
+/** Deletes every reviewed summary of a job with its plans, cache and index; false when there were none. */
+export const removeReviewedSummaries = async (jobId: string): Promise<boolean> => {
+  const path = getReviewedSummaryJobDir(jobId);
+  if (!await directory(getReviewedSummaryRoot()) || !await directory(path)) return false;
+  await fs.rm(path, { recursive: true, force: false });
+  return true;
+};

@@ -19,6 +19,9 @@ import { assertCurrentJob, assertCurrentReviewedView, assertUnreviewedLegacyJob,
   isUnreviewedLegacyAbsence, readCurrentReviewedView } from "../revisions/compat";
 import type { ReviewedView } from "../revisions";
 import { mediaStateOf, type MediaState } from "../media-retention/state";
+import {
+  DELETION_ERRORS, removeJobData, removeRecordingData, resolveRecordingOwnership, withIdleRecording, type DeletionDeps, type DeletionFailure
+} from "../deletion";
 
 const MAX_LIBRARY_FILES = 100_000;
 const MAX_ARTIFACT_BYTES = 10 * 1024 * 1024;
@@ -48,26 +51,38 @@ export type DeleteResult = {
   keptSharedArtifacts: boolean;
   /** Captured before Trash; no new-root candidate is executed by the legacy deletion path. */
   removalPlans: RemovalPlan[];
+  /** What could not be deleted. When not empty the processing records stay, so deleting again finishes the job. */
+  failures: DeletionFailure[];
   scope: {
+    /** Media and published artifacts go to Trash; everything else about the recording is deleted for good. */
     local: "trash";
+    derivedData: "deleted" | "incomplete";
+    /** Notes and summary choices belong to the recording: deleting one processing keeps them. */
+    meetingData: "deleted" | "incomplete" | "kept";
     remoteCopies: "preserved-not-contacted";
     archiveCatalog: "preserved";
-    aiContext: "invalidated" | "not-found" | "failed";
+    aiContext: "invalidated" | "not-found";
     externalExports: "not-controlled";
-    auxiliaryState: "preserved";
-    revisions: "preserved";
-    reviewedSummaries: "preserved";
-    managedExports: "preserved";
-    completeness: "legacy-local-only";
   };
 };
 
-const deletionScope = async (): Promise<DeleteResult["scope"]> => {
+const invalidateContext = async (): Promise<DeleteResult["scope"]["aiContext"]> => {
   // Publish invalidation before changing media or jobs. A failure leaves everything intact.
-  const aiContext = await invalidateAiContext();
-  if (aiContext === "failed") throw new Error("Cannot safely invalidate AI context; deletion cancelled");
-  return { local: "trash", remoteCopies: "preserved-not-contacted", archiveCatalog: "preserved",
-    aiContext, externalExports: "not-controlled", auxiliaryState: "preserved", revisions: "preserved", reviewedSummaries: "preserved", managedExports: "preserved", completeness: "legacy-local-only" };
+  const aiContext = await invalidateAiContext().catch(() => "failed" as const);
+  if (aiContext === "failed") throw new Error(DELETION_ERRORS.aiContext);
+  return aiContext;
+};
+
+const outcome = (failures: DeletionFailure[]): "deleted" | "incomplete" => failures.length ? "incomplete" : "deleted";
+
+/** Forgets the processing records only when nothing about them was left behind; otherwise they allow a retry. */
+const forgetJobs = async (store: JobStore, jobIds: string[], failures: DeletionFailure[]): Promise<number> => {
+  if (failures.length) return 0;
+  let removed = 0;
+  for (const jobId of jobIds) {
+    try { await store.remove(jobId); removed += 1; } catch { failures.push({ store: "job", jobId }); }
+  }
+  return removed;
 };
 
 const expandHome = (path: string): string =>
@@ -497,31 +512,13 @@ export const moveToTrash = async (
 const pathsOverlap = (left: string, right: string): boolean =>
   resolve(left) === resolve(right) || isPathInside(left, right) || isPathInside(right, left);
 
-/**
- * Files kept about a deleted job outside its folder: its calendar link (meeting title and invited
- * names), the live transcript of its capture (same id), the assistant conversations about it (other
- * conversations lose their citations to it) and its share log. Best effort: the recording is already
- * deleted, so a failure here never undoes it.
- */
-const removeJobSidecars = async (jobIds: string[]): Promise<void> => {
-  const [{ removeCalendarLink }, { sharedLiveStore }, { ThreadStore }, { removeDeliveriesForJob }] = await Promise.all([
-    import("../calendar/links"), import("../live/store"), import("../assistant/threads"), import("../destinations/log")
-  ]);
-  const threads = new ThreadStore();
-  for (const jobId of jobIds) {
-    await removeCalendarLink(jobId).catch(() => undefined);
-    await sharedLiveStore().remove(jobId).catch(() => undefined);
-    await threads.removeThreadsForJob(jobId).catch(() => undefined);
-    await removeDeliveriesForJob(jobId).catch(() => undefined);
-  }
-};
-
 export const deleteJobArtifacts = async (
   config: AppConfig,
   entry: LibraryEntry,
   job: JobRecord,
   store = new JobStore(),
-  trashRoot?: string
+  trashRoot?: string,
+  deps: DeletionDeps = {}
 ): Promise<DeleteResult> => {
   const recordingsDir = resolve(expandHome(config.recordingsDir));
   if (!entry.jobs.some((candidate) => candidate.id === job.id)) {
@@ -542,22 +539,28 @@ export const deleteJobArtifacts = async (
   const currentJob = await store.get(job.id);
   if (currentJob.sourcePath !== job.sourcePath || currentJob.artifactDir !== job.artifactDir || currentJob.source.sha256 !== job.source.sha256) throw new Error("Selected job changed; refresh the library before deletion");
   const removalPlans = [await buildRemovalPlan({ job: currentJob, roots: getRemovalRoots(recordingsDir, store), reason: "manual" })];
-  const scope = await deletionScope();
-  const trashedPaths: string[] = [];
-  if (!overlapsAnotherJob) {
-    const destination = await moveToTrash(job.artifactDir, trashRoot);
-    if (destination) trashedPaths.push(destination);
-  }
-  await store.remove(job.id);
-  await removeJobSidecars([job.id]);
-  return { trashedPaths, removedJobs: 1, keptSharedArtifacts: overlapsAnotherJob, removalPlans, scope };
+  return withIdleRecording(store, entry.sourcePath, [currentJob], async () => {
+    const aiContext = await invalidateContext();
+    const trashedPaths: string[] = [];
+    if (!overlapsAnotherJob) {
+      const destination = await moveToTrash(job.artifactDir, trashRoot);
+      if (destination) trashedPaths.push(destination);
+    }
+    const failures = await removeJobData(config, [job.id], deps);
+    const removedJobs = await forgetJobs(store, [job.id], failures);
+    return { trashedPaths, removedJobs, keptSharedArtifacts: overlapsAnotherJob, removalPlans, failures, scope: {
+      local: "trash", derivedData: outcome(failures), meetingData: "kept", remoteCopies: "preserved-not-contacted",
+      archiveCatalog: "preserved", aiContext, externalExports: "not-controlled"
+    } };
+  }, deps);
 };
 
 export const deleteRecording = async (
   config: AppConfig,
   entry: LibraryEntry,
   store = new JobStore(),
-  trashRoot?: string
+  trashRoot?: string,
+  deps: DeletionDeps = {}
 ): Promise<DeleteResult> => {
   const recordingsDir = resolve(expandHome(config.recordingsDir));
   assertManagedPath(recordingsDir, entry.sourcePath);
@@ -580,26 +583,33 @@ export const deleteRecording = async (
     if (currentJob.sourcePath !== job.sourcePath || currentJob.artifactDir !== job.artifactDir || currentJob.source.sha256 !== job.source.sha256) throw new Error("Selected job changed; refresh the library before deletion");
     removalPlans.push(await buildRemovalPlan({ job: currentJob, roots: getRemovalRoots(recordingsDir, store), reason: "manual" }));
   }
-  const scope = await deletionScope();
-  const trashedPaths: string[] = [];
-  const sourceDestination = await moveToTrash(entry.sourcePath, trashRoot);
-  if (sourceDestination) trashedPaths.push(sourceDestination);
-  let keptSharedArtifacts = otherJobs.length > 0;
-  if (!keptSharedArtifacts) {
-    await assertExistingManagedPath(config, artifactRoot);
-    const artifactDestination = await moveToTrash(artifactRoot, trashRoot);
-    if (artifactDestination) trashedPaths.push(artifactDestination);
-  } else {
-    for (const job of entry.jobs) {
-      if (otherJobs.some((candidate) => pathsOverlap(candidate.artifactDir, job.artifactDir))) {
-        continue;
+  if (!entry.jobs.length && !await pathExists(entry.sourcePath) && !await pathExists(artifactRoot)) throw new Error(DELETION_ERRORS.nothing);
+  return withIdleRecording(store, entry.sourcePath, entry.jobs, async () => {
+    const owned = await resolveRecordingOwnership(store, entry.sourcePath, entry.jobs, entry.archive?.id, deps);
+    const aiContext = await invalidateContext();
+    const trashedPaths: string[] = [];
+    const sourceDestination = await moveToTrash(entry.sourcePath, trashRoot);
+    if (sourceDestination) trashedPaths.push(sourceDestination);
+    const keptSharedArtifacts = otherJobs.length > 0;
+    if (!keptSharedArtifacts) {
+      await assertExistingManagedPath(config, artifactRoot);
+      const artifactDestination = await moveToTrash(artifactRoot, trashRoot);
+      if (artifactDestination) trashedPaths.push(artifactDestination);
+    } else {
+      for (const job of entry.jobs) {
+        if (otherJobs.some((candidate) => pathsOverlap(candidate.artifactDir, job.artifactDir))) continue;
+        await assertExistingManagedPath(config, job.artifactDir);
+        const destination = await moveToTrash(job.artifactDir, trashRoot);
+        if (destination) trashedPaths.push(destination);
       }
-      await assertExistingManagedPath(config, job.artifactDir);
-      const destination = await moveToTrash(job.artifactDir, trashRoot);
-      if (destination) trashedPaths.push(destination);
     }
-  }
-  for (const job of entry.jobs) await store.remove(job.id);
-  await removeJobSidecars(entry.jobs.map((job) => job.id));
-  return { trashedPaths, removedJobs: entry.jobs.length, keptSharedArtifacts, removalPlans, scope };
+    const derived = await removeJobData(config, owned.jobIds, deps);
+    const meeting = await removeRecordingData(owned, deps);
+    const failures = [...derived, ...meeting];
+    const removedJobs = await forgetJobs(store, owned.jobIds, failures);
+    return { trashedPaths, removedJobs, keptSharedArtifacts, removalPlans, failures, scope: {
+      local: "trash", derivedData: outcome(failures), meetingData: outcome(meeting), remoteCopies: "preserved-not-contacted",
+      archiveCatalog: "preserved", aiContext, externalExports: "not-controlled"
+    } };
+  }, deps);
 };

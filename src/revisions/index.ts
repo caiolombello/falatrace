@@ -20,4 +20,4 @@ export type ReviewedView = {
 export type RevisionSaveInput = { expectedRevision: number; base: RevisionBase; operations: RevisionOperation[] };
 export type RevisionUndoInput = { expectedRevision: number; base: RevisionBase };
 
-export { readReviewedView, saveRevision, undoRevision, withRevisionLease, RevisionConflictError, REVISION_LIMITS } from "./service";
+export { readReviewedView, removeRevisions, saveRevision, undoRevision, withRevisionLease, RevisionConflictError, REVISION_LIMITS } from "./service";

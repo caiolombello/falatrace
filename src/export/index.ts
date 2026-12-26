@@ -118,3 +118,30 @@ export const saveExport = async (job: JobRecord, options: ExportSaveInput): Prom
     }
   });
 };
+
+/** Deletes the exports of a job kept in the managed folder. Copies saved elsewhere are not known here. */
+export const removeManagedExports = async (jobId: string): Promise<number> => {
+  const root = exportRoot();
+  const stat = await fs.lstat(root).catch(error => { if (error.code === "ENOENT") return undefined; throw error; });
+  if (!stat) return 0;
+  if (!stat.isDirectory() || stat.isSymbolicLink()) throw new Error("Pasta de exportações insegura; nada foi removido");
+  return withRevisionLease(jobId, async () => {
+    let removed = 0;
+    for (const name of (await fs.readdir(root)).filter(value => /^[a-f0-9]{64}$/.test(value))) {
+      const directory = join(root, name);
+      const entry = await fs.lstat(directory).catch(error => { if (error.code === "ENOENT") return undefined; throw error; });
+      if (!entry?.isDirectory() || entry.isSymbolicLink()) continue;
+      const texts: string[] = [];
+      for (const file of ["manifest.json", "snapshot.json"]) {
+        await readBoundedArtifact(join(directory, file), MAX_EXPORT_BYTES).then(text => { texts.push(text); }, error => { if (error.code !== "ENOENT") throw error; });
+      }
+      // Both files name the job, so a damaged one still says whose export this is. A folder with neither
+      // is what an interrupted export leaves; the hour keeps one that is being written right now.
+      const abandoned = !texts.length && Date.now() - entry.mtimeMs > 3_600_000;
+      if (!abandoned && !texts.some(text => text.replace(/\s/g, "").includes(`"jobId":"${jobId}"`))) continue;
+      await fs.rm(directory, { recursive: true, force: false });
+      removed++;
+    }
+    return removed;
+  });
+};

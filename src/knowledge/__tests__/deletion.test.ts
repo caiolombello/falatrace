@@ -56,7 +56,7 @@ test("failed memory invalidation blocks deletion before media or job changes", a
   const config=structuredClone(DEFAULT_CONFIG);config.recordingsDir=join(root,"recordings");await fs.mkdir(config.recordingsDir);const media=join(config.recordingsDir,"synthetic.mkv");await fs.writeFile(media,"preserve source");
   const store=new JobStore(join(root,"jobs"),join(root,"data"));await store.enqueue(config,media);const [entry]=await buildLibrary(config,store);
   const memory=aiContextRoot();await fs.mkdir(join(memory,".."),{recursive:true});const target=join(root,"external-memory");await fs.mkdir(target);await fs.symlink(target,memory);
-  await expect(deleteRecording(config,entry,store,join(root,"trash"))).rejects.toThrow("deletion cancelled");
+  await expect(deleteRecording(config,entry,store,join(root,"trash"))).rejects.toThrow("invalidar o contexto de IA");
   expect(await fs.readFile(media,"utf8")).toBe("preserve source");expect((await store.list()).length).toBe(1);expect(await fs.readdir(target)).toEqual([]);
  }finally {if(previous===undefined)delete process.env.XDG_STATE_HOME;else process.env.XDG_STATE_HOME=previous;await fs.rm(root,{recursive:true,force:true});}
 });

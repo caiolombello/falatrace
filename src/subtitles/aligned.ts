@@ -283,3 +283,19 @@ const createAlignedSubtitlesOwned = async (
 
 export const createAlignedSubtitles = (...args: Parameters<typeof createAlignedSubtitlesOwned>) =>
   withHeavyAdmission('subtitles', args[1].source.sha256, () => createAlignedSubtitlesOwned(...args), { onWait: cliAdmissionWait });
+
+/** Deletes the aligned subtitles cached for this media and leftovers of interrupted runs; false when there were none. */
+export const removeAlignedSubtitles = async (sha256: string): Promise<boolean> => {
+  const hash = sha256.toLowerCase();
+  if (!/^[a-f0-9]{64}$/.test(hash)) throw new Error("Invalid media hash");
+  const root = cacheRoot();
+  const stat = await fs.lstat(root).catch((error) => { if (error.code === "ENOENT") return undefined; throw error; });
+  if (!stat) return false;
+  if (!stat.isDirectory() || stat.isSymbolicLink()) throw new Error("Unsafe subtitles directory");
+  const lease = await acquireSingleton(`subtitles-${hash.slice(0, 16)}`);
+  try {
+    const names = (await fs.readdir(root)).filter((name) => name === `${hash}.json` || (name.startsWith(`.${hash}.`) && name.endsWith(".json")));
+    for (const name of names) await fs.unlink(join(root, name));
+    return names.length > 0;
+  } finally { await lease.release(); }
+};

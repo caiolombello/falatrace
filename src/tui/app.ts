@@ -39,6 +39,7 @@ import {
   type ArtifactKind,
   type LibraryEntry
 } from "./library";
+import { deletionFailureMessage } from "../deletion";
 import {
   findCompletedRemoteJob,
   playLibraryEntry,
@@ -1407,16 +1408,16 @@ class RecordingTui {
         const job = this.currentJob();
         if (!job) throw new Error("Nenhum job selecionado");
         const result = await deleteJobArtifacts(this.config, entry, job, this.store);
-        this.message = result.keptSharedArtifacts
-          ? "Job removido; artefatos compartilhados com outra versão foram preservados."
-          : "Transcrição e resumo enviados para a Lixeira; gravação preservada.";
-        this.message += result.scope.aiContext === "failed" ? " Memória de IA não pôde ser invalidada; reconstrua antes de usar." : " Memória de IA requer rebuild se existente; remotos, catálogo e estado auxiliar preservados.";
+        const kept = result.keptSharedArtifacts
+          ? "Os artefatos também usados por outra versão ficaram."
+          : "Transcrição e resumo desta versão foram para a Lixeira; a gravação e as notas ficaram.";
+        this.message = [kept, deletionFailureMessage(result.failures)].filter(Boolean).join(" ");
       } else {
         const result = await deleteRecording(this.config, entry, this.store);
-        this.message = result.keptSharedArtifacts
-          ? "Gravação enviada para a Lixeira; artefatos compartilhados foram preservados."
-          : "Gravação e artefatos locais enviados para a Lixeira.";
-        this.message += result.scope.aiContext === "failed" ? " Memória de IA não pôde ser invalidada; reconstrua antes de usar." : " Memória de IA requer rebuild se existente; remotos, catálogo e estado auxiliar preservados.";
+        const kept = result.keptSharedArtifacts
+          ? "Gravação enviada para a Lixeira; artefatos usados por outra gravação ficaram."
+          : "Gravação e artefatos enviados para a Lixeira. Cópias remotas não foram alteradas.";
+        this.message = [kept, deletionFailureMessage(result.failures)].filter(Boolean).join(" ");
       }
       this.deletePrompt = null;
       await this.reloadLibrary();
@@ -1602,13 +1603,13 @@ class RecordingTui {
 
     if (this.deletePrompt === "choose") {
       lines.push(fit("Excluir: [a] transcrição/resumo desta versão  [g] gravação + todos artefatos  [Esc] cancelar", columns));
-      lines.push(fit("Lixeira local; remotos, catálogo e estado auxiliar preservados. Memória de IA será invalidada.", columns));
+      lines.push(fit("Mídia e artefatos vão para a Lixeira; revisões, notas, conversas e índice são apagados. Cópias remotas ficam.", columns));
     } else if (this.deletePrompt === "confirm-artifacts") {
       lines.push(fit("Confirmar exclusão dos artefatos desta versão? [y] sim  [n/Esc] não", columns));
-      lines.push(fit("Original/remotos preservados; memória compacta requer rebuild. Exportações externas não são removidas.", columns));
+      lines.push(fit("Revisões, falantes e conversas desta versão são apagados de vez. A gravação e as notas ficam.", columns));
     } else if (this.deletePrompt === "confirm-recording") {
       lines.push(fit("Confirmar exclusão da gravação e de TODOS os artefatos locais? [y] sim  [n/Esc] não", columns));
-      lines.push(fit("Lixeira local; remotos e estado auxiliar preservados. Memória compacta requer rebuild.", columns));
+      lines.push(fit("Notas, revisões, ações e conversas são apagadas de vez. Cópias remotas e exportadas ficam.", columns));
     } else if (this.deletePrompt === "confirm-local-source") {
       lines.push(fit("Liberar espaço removendo permanentemente SOMENTE o vídeo local? [y] sim  [n/Esc] não", columns));
       lines.push(fit("O vaio será validado por tamanho e SHA-256; catálogo, transcrição e resumo serão preservados.", columns));

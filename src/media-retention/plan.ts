@@ -291,7 +291,7 @@ export const hashStable = async (
 };
 
 /** Request ids the reviewed summary index marks "running" (none when idle). */
-const readReviewedRunning = async (root: string, jobId: string): Promise<string[] | "unreadable"> => {
+export const readReviewedRunning = async (root: string, jobId: string): Promise<string[] | "unreadable"> => {
   try {
     const directory = join(root, jobId);
     for (const path of [root, directory]) {
