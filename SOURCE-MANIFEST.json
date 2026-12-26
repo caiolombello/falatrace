@@ -1895,8 +1895,8 @@
     },
     {
       "path": "src/config/settings.ts",
-      "sha256": "e55b91866fbc404f44b3863ca38479d7f499c42940177f4cf5b82c25dcfe0264",
-      "bytes": 29656
+      "sha256": "4d4890df5317abab4267ec68d6a2df41be699fe4dc6d22fbd1124abf830e9f86",
+      "bytes": 29640
     },
     {
       "path": "src/config/setup-checks.ts",
@@ -1995,8 +1995,8 @@
     },
     {
       "path": "src/desktop/FramesDialog.qml",
-      "sha256": "525a3d10cede6fcb0221c591493b6dc7ef56eecf57de76a6f0c13e030843e80d",
-      "bytes": 14442
+      "sha256": "bed6419f2b9640fd6ce0f5051cec8d86e21f2626778d0904032826b7f9786508",
+      "bytes": 14412
     },
     {
       "path": "src/desktop/FtAvatar.qml",
@@ -2200,8 +2200,8 @@
     },
     {
       "path": "src/desktop/SettingsDialog.qml",
-      "sha256": "68730dafe2c4a2a950d312f3d9491214abd7467c98a311e3d6335e922ad1da31",
-      "bytes": 90211
+      "sha256": "66de4106c20515848016dcf07d807999a00f5e7a63bb49b5f648fb4ec65d04dd",
+      "bytes": 90189
     },
     {
       "path": "src/desktop/SettingsHint.qml",
@@ -2480,8 +2480,8 @@
     },
     {
       "path": "src/desktop/i18n.js",
-      "sha256": "5d54b31c167e613b39a417636a2131f416dbdff6e922e1b352710171dc8c50e0",
-      "bytes": 305586
+      "sha256": "c5cc5889c0ce049552022bb35109a52906160df06ff92ea38d3e54ed40de8d5e",
+      "bytes": 305517
     },
     {
       "path": "src/desktop/install-macos.ts",
@@ -4410,8 +4410,8 @@
     },
     {
       "path": "src/visual/app-budget.ts",
-      "sha256": "690e5cc6162397c3db9bf23a7c4e9c53c15280c2412db987907d72e7a568cc1a",
-      "bytes": 7248
+      "sha256": "2bd09c1ddaa5472da9332d873c04b607471726792ed6f3d0b7473e5901a9be0a",
+      "bytes": 7229
     },
     {
       "path": "src/visual/extract.ts",
@@ -4465,8 +4465,8 @@
     },
     {
       "path": "src/visual/studio-flow.ts",
-      "sha256": "d5c21c505d5257317278c0b3101511fabf57859c3ce7097ea8032f25440876cc",
-      "bytes": 25326
+      "sha256": "abfe9d3b3a11072013a1d7c965d96a9980bd7db93043bd7adc2167ec66d8f266",
+      "bytes": 25308
     },
     {
       "path": "tsconfig.json",

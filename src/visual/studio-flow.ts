@@ -44,7 +44,7 @@ export class StudioVisualFlow {
   const policy=await this.budget.snapshot(config.visualReview);
   const id=randomUUID();this.checked.set(id,{endpoint,visionModel,summaryModel,visionDigest,summaryDigest,policyRevision:policy.policyRevision,expiresAt:this.now()+300000});
   if(this.checked.size>16)this.checked.delete(this.checked.keys().next().value!);
-  return {id,policyRevision:policy.policyRevision,budgetScope:'user-installation',budgetPeriod:'lifetime',budgetLimits:config.visualReview||{maxInferences:24,maxPreviews:16,period:'lifetime'},temporaryAlphaDefaults:!config.visualReview,provider:'ollama-local',visionModel,summaryModel,endpoint:new URL(endpoint).origin,vision:true,completion:true,expiresAt:this.now()+300000};
+  return {id,policyRevision:policy.policyRevision,budgetScope:'user-installation',budgetPeriod:'lifetime',budgetLimits:config.visualReview||{maxInferences:24,maxPreviews:16,period:'lifetime'},defaultLimits:!config.visualReview,provider:'ollama-local',visionModel,summaryModel,endpoint:new URL(endpoint).origin,vision:true,completion:true,expiresAt:this.now()+300000};
  }
  async scope(source:StudioSource,startSeconds:number,endSeconds:number){
   if(this.scoping.has(source.key))throw Error('Scope preparation already pending');const controller=new AbortController();this.scoping.set(source.key,controller);
@@ -79,7 +79,7 @@ export class StudioVisualFlow {
    for(const [did,item] of this.decisions)if(item.key===source.key)this.decisions.delete(did);
    const id=randomUUID(),expiresAt=Math.min(checked.expiresAt,this.now()+300000);for(const [key,item] of this.decisions)if(item.expiresAt<=this.now())this.decisions.delete(key);if(this.decisions.size>=16)throw Error('Pending plans exhausted');
    this.decisions.set(id,{decision,key:source.key,scopeId,sourceIdentity:hash({job:source.jobId,key:source.key,media:source.mediaHash,transcript:source.transcript,endpoint:checked.endpoint,reviewIdentity:source.reviewIdentity}),capabilityId,expiresAt,scope:selected});
-   return {id,...decision,scope:selected,plannerCacheHit:cached,plannerAttemptConsumed:!cached,maxAdditionalInferenceRequests:decision.decision==='frames'?9:0,expiresAt,requiresVisualConsent:decision.decision==='frames',transcriptOnly:true,provider:'ollama-local',model:checked.summaryModel,budgetScope:'user-installation',budgetPeriod:'lifetime',budgetLimits:source.config.visualReview||{maxInferences:24,maxPreviews:16,period:'lifetime'},temporaryAlphaDefaults:!source.config.visualReview};
+   return {id,...decision,scope:selected,plannerCacheHit:cached,plannerAttemptConsumed:!cached,maxAdditionalInferenceRequests:decision.decision==='frames'?9:0,expiresAt,requiresVisualConsent:decision.decision==='frames',transcriptOnly:true,provider:'ollama-local',model:checked.summaryModel,budgetScope:'user-installation',budgetPeriod:'lifetime',budgetLimits:source.config.visualReview||{maxInferences:24,maxPreviews:16,period:'lifetime'},defaultLimits:!source.config.visualReview};
   },{signal:controller.signal,onWait:cliAdmissionWait});}finally{this.planning.delete(source.key);}
  }
  private scopeCurrent(id:string){const item=this.scopes.get(id);return !!item&&item.expiresAt>this.now();}

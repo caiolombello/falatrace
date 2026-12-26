@@ -245,7 +245,7 @@ export const EMPTY_ALLOWED_FIELDS = Object.keys(SETTINGS_FIELDS).filter((field) 
 /** Fields whose value may be null to remove an optional key from the file. */
 export const NULLABLE_FIELDS = new Set(["remote.user", "remote.identityFile", "s3.profile"]);
 
-/** Temporary alpha limits the visual flow applies when the configuration declares none. */
+/** Limits the visual flow applies when the configuration declares none. */
 export const VISUAL_REVIEW_DEFAULTS = { maxInferences: 24, maxPreviews: 16, period: "lifetime" as const };
 
 export type SettingsPatch = Record<string, unknown>;

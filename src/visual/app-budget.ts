@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {dirname,join,resolve} from 'node:path';
 import {acquireSingleton} from '../runtime/singleton';
 import {writePrivateArtifact} from '../jobs/artifacts';
-/** Temporary alpha defaults, independent of any benchmark budget. Explicit config can replace limits, never counters. */
+/** Default limits, independent of any benchmark budget. Explicit config can replace limits, never counters. */
 export const VISUAL_APP_LIMITS={inferences:24,previews:16} as const;
 export type VisualBudgetPolicy={maxInferences:number;maxPreviews:number;period:'lifetime'};
 export const visualBudgetPolicy=(config?:VisualBudgetPolicy):VisualBudgetPolicy=>{const p=config||{maxInferences:24,maxPreviews:16,period:'lifetime'};if(p.period!=='lifetime'||![p.maxInferences,p.maxPreviews].every(n=>Number.isSafeInteger(n)&&n>=1&&n<=1000))throw Error('Invalid visual budget policy');return {maxInferences:p.maxInferences,maxPreviews:p.maxPreviews,period:p.period};};
@@ -32,7 +32,7 @@ export class VisualAppBudget {
    if(JSON.stringify(data.policy)!==JSON.stringify(policy)){if((data.audit?.length||0)>=256)throw Error('Visual budget audit full; no reset allowed');data.audit=[...(data.audit||[]),{at:new Date().toISOString(),from:data.policy||null,to:policy,inferences:data.inferences,previews:data.previews}];data.policy=policy;data.policyRevision=(data.policyRevision||0)+1;await writePrivateArtifact(path,JSON.stringify(data));}
    if(!data.policyRevision){data.policyRevision=1;await writePrivateArtifact(path,JSON.stringify(data));}
    if(JSON.stringify(requested)!==JSON.stringify(policy)||expectedRevision!==undefined&&data.policyRevision!==expectedRevision)throw Error('Visual budget policy changed; refresh config and consent');
-   const state=()=>({policyRevision:data.policyRevision!,remainingInferences:Math.max(0,policy.maxInferences-data.inferences),remainingPreviews:Math.max(0,policy.maxPreviews-data.previews),budgetScope:'user-installation',budgetPeriod:policy.period,budgetLimits:policy,temporaryAlphaDefaults:!configured});
+   const state=()=>({policyRevision:data.policyRevision!,remainingInferences:Math.max(0,policy.maxInferences-data.inferences),remainingPreviews:Math.max(0,policy.maxPreviews-data.previews),budgetScope:'user-installation',budgetPeriod:policy.period,budgetLimits:policy,defaultLimits:!configured});
    if(!kind)return state();
    const jobKey=createHash('sha256').update(job).digest('hex');
    if(bindIdentity&&data.jobs[jobKey]&&data.jobs[jobKey]!==identity)throw Error('Provider/model identity locked for this job');

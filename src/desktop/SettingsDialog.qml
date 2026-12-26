@@ -708,7 +708,7 @@ FtDialog {
           SettingsCheck { visible:["simple","gnome","wf-recorder"].indexOf(String(settingsDraft["backend"]))>=0; field:"gnome.drawCursor"; text:t("Mostrar o cursor") }
           SettingsChoice { visible:["simple","gnome","wf-recorder"].indexOf(String(settingsDraft["backend"]))>=0; field:"gnome.audioSource"; label:t("Áudio"); options:[{label:t("Microfone e sistema"),value:"both"},{label:t("Só microfone"),value:"microphone"},{label:t("Só sistema"),value:"desktop"},{label:t("Sem áudio"),value:"none"}] }
           SettingsSection { text:t("Limites da revisão visual") }
-          SettingsHint { text:(settingsData.readOnly&&settingsData.readOnly.visualPolicyDeclared?"":t("Hoje valem os limites provisórios da versão alpha. "))+t("São limites de toda a instalação, sem renovação automática.") }
+          SettingsHint { text:(settingsData.readOnly&&settingsData.readOnly.visualPolicyDeclared?"":t("Hoje valem os limites padrão. "))+t("São limites de toda a instalação, sem renovação automática.") }
           SettingsNumber { field:"visualReview.maxInferences"; label:t("Pedidos de inferência"); from:1; to:1000 }
           SettingsNumber { field:"visualReview.maxPreviews"; label:t("Prévias de quadros"); from:1; to:1000 }
           SettingsSection { text:t("Retenção (dias)") }
