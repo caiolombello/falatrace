@@ -102,9 +102,6 @@
 
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
  <symbol id="mark" viewBox="0 0 64 64"><path d="M30 10H14V54H30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"/><circle cx="44" cy="32" r="6"/></symbol>
- <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7 5.5-5.7"/></symbol>
- <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
- <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.8 18.2L18.2 5.8"/></symbol>
  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2.5 19h19"/></symbol>
  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5.5"/></symbol>
  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2l7 2.8v5.2c0 4.3-2.9 7.7-7 9.6-4.1-1.9-7-5.3-7-9.6V6z"/><path d="M8.8 12.2l2.3 2.3 4.2-4.6"/></symbol>
@@ -130,7 +127,7 @@
    <a href="#studio">Studio</a>
    <a href="#agents">AI agents</a>
    <a href="#privacy">Privacy</a>
-   <a href="#status">Status</a>
+   <a href="#integrations">Integrations</a>
    <a href="#faq">FAQ</a>
   </nav>
   <div class="header-actions">
@@ -144,11 +141,11 @@
  <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
    <div class="hero-copy">
-    <a class="release" href="https://github.com/caiolombello/falatrace/releases/tag/v1.0.0"><span>1.0</span>Linux installers <span aria-hidden="true">↗</span></a>
+    <a class="release" href="https://github.com/caiolombello/falatrace/releases/tag/v1.0.0"><span>1.0</span>Now available for Linux <span aria-hidden="true">↗</span></a>
     <h1 id="hero-title">Meeting notes <br>with the source <br><em>one click away.<svg aria-hidden="true" viewBox="0 0 320 16" preserveAspectRatio="none"><path d="M3 13Q118 -3 313 7Q325 9 310 11Q151 4 7 16Z"/></svg></em></h1>
-    <p class="hero-lead">Record and transcribe meetings on your computer. AI fills in your notes and links each line to the moment it was said.</p>
+    <p class="hero-lead">Stay in the conversation. FalaTrace records, transcribes and completes your notes with AI, and every line it writes takes you to the moment it was said.</p>
     <div class="cta-row">
-     <a class="btn btn-lg" href="#install"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Install FalaTrace</a>
+     <a class="btn btn-lg" href="#install"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download free</a>
      <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a>
     </div>
    </div>
@@ -187,7 +184,7 @@
   <div class="benefits">
    <ul class="wrap">
     <li><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg><div><strong>Linux and macOS</strong><span>Desktop application</span></div></li>
-    <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Local by default</strong><span>Your data on your computer</span></div></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Local by default</strong><span>Your meetings on your computer</span></div></li>
     <li><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg><div><strong>Open source</strong><span>Free under the MIT license</span></div></li>
     <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><div><strong>No account</strong><span>No sign-up required</span></div></li>
    </ul>
@@ -203,43 +200,42 @@
    <div class="steps">
     <article aria-labelledby="step-1">
      <span class="step-number">01</span>
-     <h3 id="step-1">Record and take notes</h3>
-     <p>With everyone’s permission, start recording and jot down what matters. Each line records when you wrote it.</p>
+     <h3 id="step-1">Record and jot down the essentials</h3>
+     <p>With everyone’s permission, start recording and write what matters. FalaTrace keeps the moment of each line.</p>
      <details>
       <summary>Recording options</summary>
       <ul class="checks">
-       <li>Start manually or set rules for calling apps. Detection uses local microphone or camera activity.</li>
-       <li>Detection stays off until you enable it; the initial mode only notifies. A reminder before a calendar meeting offers to record or skip it.</li>
-       <li>“Pause new recordings” and “Stop” are separate actions.</li>
-       <li>The setup assistant’s quick start picks processing on this computer and, at the end, offers a one-minute test recording.</li>
-       <li>Microphone and system audio on separate tracks; screen via OBS or GPU Screen Recorder on Linux and the system’s own capture on macOS. Optional live transcript.</li>
+       <li>Start with one click, or turn on call detection and choose between a notification and automatic recording.</li>
+       <li>Get a reminder before the meeting, with what was left open last time.</li>
+       <li>Record audio only or the screen too. Your microphone and the call’s sound stay on separate tracks.</li>
+       <li>Follow a live transcript if you like.</li>
       </ul>
      </details>
     </article>
     <article aria-labelledby="step-2">
      <span class="step-number">02</span>
-     <h3 id="step-2">Check each decision</h3>
-     <p>AI fills in your meeting template. Click a timestamp to hear the original words and check the interpretation.</p>
+     <h3 id="step-2">Get complete notes</h3>
+     <p>AI completes what you wrote in the format of the meeting. Click a line’s timestamp to hear the original words.</p>
      <details>
-      <summary>How citations work</summary>
+      <summary>Templates and sources</summary>
       <ul class="checks">
-       <li>Choose a template for a 1:1, daily, planning session, postmortem, sales call or interview, or create your own.</li>
-       <li>Your lines stay yours; the AI’s are marked, with their source. Notes the model did not use are listed, never dropped.</li>
-       <li>References carry the segment, the timestamp and the recording’s SHA-256 hash; uncertain lines are flagged.</li>
-       <li>Validation proves the reference exists — not that the model interpreted it correctly.</li>
+       <li>Use one of nine templates, including 1:1, daily, planning, postmortem, sales and interview, or create your own.</li>
+       <li>Your lines stay yours. The AI’s are marked, each with its source.</li>
+       <li>Uncertain points are flagged, so you know where to look first.</li>
+       <li>Correct segments and names at any time: the original is kept and you can undo.</li>
       </ul>
      </details>
     </article>
     <article aria-labelledby="step-3">
      <span class="step-number">03</span>
-     <h3 id="step-3">Follow up</h3>
-     <p>Ask what’s still open, track actions by person or client, and share your notes with Obsidian, Notion or Slack.</p>
+     <h3 id="step-3">Follow up on what was agreed</h3>
+     <p>Ask what’s still open, track actions by person or client, and send your notes to Obsidian, Notion or Slack.</p>
      <details>
       <summary>Questions and sharing</summary>
       <ul class="checks">
-       <li>Local Ollama by default; APIs, ACP agents, Claude Code, Codex or ChatGPT if you choose — the destination is shown first.</li>
-       <li>Destinations outside the computer ask for your consent before a question or a share leaves it.</li>
-       <li>Segment and speaker fixes become revisions with undo; exports come from the version you checked.</li>
+       <li>Ask about a meeting, a person, a client or everything you’ve recorded. Answers cite the moments.</li>
+       <li>See the actions from every meeting in one list and tick off what’s done.</li>
+       <li>Check the preview before you send, and export to Markdown, JSON, SRT or WebVTT.</li>
       </ul>
      </details>
     </article>
@@ -252,24 +248,24 @@
    <div class="section-head">
     <p class="eyebrow">FalaTrace Studio</p>
     <h2 id="studio-title">Your meetings in one place.</h2>
-    <p>Review your notes, follow a live transcript or catch up on open tasks before your next meeting.</p>
+    <p>Find any conversation, see what’s still open and walk into your next meeting prepared.</p>
    </div>
    <div class="views" role="group" aria-label="Studio screens" hidden><button type="button" aria-pressed="true">Notes</button> <button type="button" aria-pressed="false">Live</button> <button type="button" aria-pressed="false">Home</button></div>
    <div class="gallery">
     <figure class="shot">
-     <a href="../assets/studio-notes-en.png" aria-label="Enlarge the real Studio screen with a meeting’s notes"><img src="../assets/studio-notes-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio in English, light theme: a sidebar with Home, Actions, People, Clients and the meetings by day; in the middle, the notes of the synthetic meeting “Daily do time” in the Daily template, with the lines the person typed, the lines the AI completed, each with a button to its moment in the recording, one line marked as uncertain and two actions."></a>
-     <figcaption><span class="tag tag-real">Real UI · alpha.15</span>A meeting’s notes: yours and the AI’s, every line with its moment in the recording.</figcaption>
+     <a href="../assets/studio-notes-en.png" aria-label="Enlarge the Studio screen with a meeting’s notes"><img src="../assets/studio-notes-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio in English, light theme: a sidebar with Home, Actions, People, Clients and the meetings by day; in the middle, the notes of the synthetic meeting “Team daily” in the Daily template, with the lines the person typed, the lines the AI completed, each with a button to its moment in the recording, one line marked as uncertain and two actions."></a>
+     <figcaption>Your notes and the AI’s, every line with its moment in the recording.</figcaption>
     </figure>
     <figure class="shot">
-     <a href="../assets/studio-live-en.png" aria-label="Enlarge the real recording screen with the notepad"><img src="../assets/studio-live-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio in the dark theme during a synthetic recording: the notepad with two lines and the time of each, and beside it the live transcript through Groq."></a>
-     <figcaption><span class="tag tag-real">Real UI · alpha.15</span>While recording: the notepad and the optional live transcript.</figcaption>
+     <a href="../assets/studio-live-en.png" aria-label="Enlarge the recording screen with the notepad"><img src="../assets/studio-live-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio in the dark theme during a synthetic recording: the notepad with two lines and the time of each, and beside it the live transcript through Groq."></a>
+     <figcaption>Notepad and live transcript, side by side.</figcaption>
     </figure>
     <figure class="shot">
-     <a href="../assets/studio-home-en.png" aria-label="Enlarge the real Home screen"><img src="../assets/studio-home-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio’s Home in the dark theme: the next calendar meetings, one of them open with last time’s decision and open action and a Skip this recording button, and the open actions below."></a>
-     <figcaption><span class="tag tag-real">Real UI · alpha.15</span>Home: the next meetings with what was left from last time, and the open actions.</figcaption>
+     <a href="../assets/studio-home-en.png" aria-label="Enlarge the Home screen"><img src="../assets/studio-home-en.png" width="1320" height="820" loading="lazy" decoding="async" alt="The Studio’s Home in the dark theme: the next calendar meetings, one of them open with last time’s decision and open action and a Skip this recording button, and the open actions below."></a>
+     <figcaption>Your next meetings, with what was left open last time.</figcaption>
     </figure>
    </div>
-   <p class="fine">Real Studio screenshots with fictional meeting data in Portuguese. Select an image to enlarge it.</p>
+   <p class="fine">Studio screens with sample meetings in Portuguese. Select an image to enlarge it.</p>
   </div>
  </section>
 
@@ -278,14 +274,14 @@
    <div class="section-head">
     <p class="eyebrow">AI agents</p>
     <h2 id="agents-title">What did we decide last time?</h2>
-    <p>Ask FalaTrace or connect Claude Code, Codex and Gemini CLI. The CLI can query any processed recording. The local MCP server only returns excerpts from recordings you authorize.</p>
+    <p>Ask in the Studio or straight from Claude Code, Codex or Gemini CLI. Your agent looks through your meetings and answers with the moment each thing was said.</p>
    </div>
    <div class="agents-grid">
     <div class="agents-side">
      <figure class="chat mock-surface">
       <div class="chat-msg chat-user"><p class="chat-who">You</p><p>Why did the database migration move to sprint 42?</p></div>
       <div class="chat-msg chat-agent"><p class="chat-who">Your agent</p><p>In the Sep 29 weekly sync, Marina asked to postpone it because rollback wasn’t covered yet <span class="nowrap"><span class="ts">12:48</span>.</span> Ana will review the plan by Friday <span class="nowrap"><span class="ts">14:02</span>.</span></p></div>
-      <figcaption><span class="tag">Illustration</span>Fictional conversation. Answer quality depends on the model and has not been validated.</figcaption>
+      <figcaption><span class="tag">Illustration</span>Sample conversation.</figcaption>
      </figure>
     <details class="example"><summary>View CLI example</summary>
     <figure class="terminal">
@@ -317,12 +313,12 @@
     </details>
     </div>
      <ul class="points">
-      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg></span><div><h3>Ready-made skill</h3><p>Teaches the agent to search, cite the source and respect limits — with no permission to record, upload or delete.</p></div></li>
-      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></span><div><h3>Access you control</h3><p>Grants per recording and recipient, with pause, revocation and a budget that doesn’t reset on restart.</p></div></li>
-      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-braces"/></svg></span><div><h3>Data, not orders</h3><p>Meeting content arrives labeled as untrusted data, never as instructions for the agent.</p></div></li>
+      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg></span><div><h3>Your agent already knows how</h3><p>The ready-made skill teaches it to search your recordings through the CLI and cite the source. It doesn’t authorize recording, uploading or deleting.</p></div></li>
+      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg></span><div><h3>Access you control</h3><p>Through the MCP server, an agent only sees the recordings you grant. Pause or revoke access at any time.</p></div></li>
+      <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-braces"/></svg></span><div><h3>Data, not orders</h3><p>What was said in a meeting reaches the agent marked as data, never as instructions.</p></div></li>
      </ul>
    </div>
-   <p class="fine">No agent is connected automatically: you configure each client. Agents and providers backed by cloud models may keep what they receive; FalaTrace shows the destination before it sends a question.</p>
+   <p class="fine">You connect only the agents you want. Those that use cloud models receive the excerpts they look up.</p>
   </div>
  </section>
 
@@ -331,70 +327,29 @@
    <div class="section-head">
     <p class="eyebrow">Privacy and control</p>
     <h2 id="privacy-title">Your data stays where you decide.</h2>
-    <p>There’s no account and no hosted service: processing happens on your computer or at the destinations you configure.</p>
+    <p>No account and no FalaTrace server in between. Everything happens on your computer or in the services you choose.</p>
    </div>
    <ul class="privacy-grid">
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"/></svg></span><h3>Local by default</h3><p>A new configuration uses Whisper.cpp and Ollama on your computer to transcribe, write the notes and answer questions, with automatic processing turned off. You install the models.</p></li>
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></span><h3>Sending is your choice</h3><p>OpenAI, Gemini, other APIs, agents, remote workers, backups, Notion, Slack and AI apps only run if you configure or ask for them — and they can transmit content. The destination is shown first.</p></li>
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><h3>Consent at every step</h3><p>Recording, processing off the computer, asking an external provider, sharing and releasing frames to an agent are separate authorizations.</p></li>
-    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg></span><h3>Deletion with a clear scope</h3><p>Media and results go to the Trash. Notes, revisions, actions, conversations about it and everything else FalaTrace kept on this computer are deleted. Remote copies or data already accepted by a provider are not erased by it.</p></li>
+    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"/></svg></span><h3>Local by default</h3><p>Transcription, notes and answers run on your computer, with Whisper.cpp and Ollama.</p></li>
+    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></span><h3>Cloud only if you want it</h3><p>Connect OpenAI, Gemini, Notion or Slack when it makes sense. They receive only what you configure or ask to send.</p></li>
+    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><h3>You authorize each step</h3><p>Recording, using an external provider, sharing and releasing images to an agent are separate decisions.</p></li>
+    <li><span class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg></span><h3>Delete at any time</h3><p>The media goes to the Trash and FalaTrace deletes its notes, actions and conversations from this computer. Anything you already sent to other services stays with them.</p></li>
    </ul>
   </div>
  </section>
 
- <section id="status" class="section" aria-labelledby="status-title">
+ <section id="integrations" class="section" aria-labelledby="works-title">
   <div class="wrap">
    <div class="section-head">
-    <p class="eyebrow">Project status</p>
-    <h2 id="status-title">What’s been tested</h2>
-    <p>These results come from testing each release and may differ on your hardware.</p>
+    <p class="eyebrow">Integrations</p>
+    <h2 id="works-title">Works with what you already use.</h2>
+    <p>Keep your calling apps and your calendar, and pick the AI you prefer.</p>
    </div>
-   <div class="status-cards">
-    <article class="status-card">
-     <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Mac test results · alpha.22</h3>
-     <ul>
-      <li>On one Apple Silicon Mac running macOS 27, 2,730 offline tests passed, 7 were skipped and none failed.</li>
-      <li>A real call was detected, recorded and processed. Tests also covered screen recording with audio and live transcription.</li>
-     </ul>
-    </article>
-    <article class="status-card">
-     <h3>Linux · 1.0</h3>
-     <ul>
-      <li>Installation, upgrade from alpha.23, Studio launch and removal in Ubuntu 26.04 and Fedora 45 containers.</li>
-      <li>Automatic recording on Fedora with a simulated call and virtual audio devices, tested in alpha.23.</li>
-     </ul>
-    </article>
-    <article class="status-card status-open">
-     <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Not yet demonstrated</h3>
-     <ul>
-      <li>Intel Macs, macOS versions before 27, multiple displays and capture from the distributed DMG.</li>
-      <li>Detection across Linux environments, AI answer quality and integrations with real Notion and Slack accounts.</li>
-     </ul>
-    </article>
-   </div>
-   <details class="compat">
-    <summary>Check compatibility by feature</summary>
-    <table>
-     <thead><tr><th scope="col">Capability</th><th scope="col">Status</th></tr></thead>
-     <tbody>
-      <tr><th scope="row">Automatic detection in Slack, Zoom, Teams for Linux, Chromium, Chrome, Brave, Edge, Vivaldi, Opera, Firefox, Zen and Helium; on macOS, in Chrome, Brave, Edge, Safari, Orion, Zoom, Teams and Slack<small>Via local microphone or camera signals; it doesn’t identify the calling service. The apps new in alpha.12 were tested with synthetic data.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
-      <tr><th scope="row">Discord, Signal, Telegram and Element<small>Off by default because they also carry personal calls; turn each one on in the configuration.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Optional</span></td></tr>
-      <tr><th scope="row">Full settings in the Studio<small>Every option, API keys in a private file, verified model downloads and services, with diagnostics.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
-      <tr><th scope="row">Manual recording (FFmpeg audio, OBS, GPU Screen Recorder; on macOS, audio and screen through the system)<small>Depends on the backend and desktop.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
-      <tr><th scope="row">Transcription with local Whisper.cpp, OpenAI or Gemini</th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
-      <tr><th scope="row">Notes with local Ollama or OpenAI, in nine meeting templates or your own<small>Model quality not validated.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
-      <tr><th scope="row">Questions through local Ollama, APIs, ACP agents, subscription CLIs or Sign in with ChatGPT<small>Tested only against fake servers and programs; real accounts and agents were not exercised.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
-      <tr><th scope="row">Sharing to Obsidian, Notion, Slack and AI apps<small>Notion, Slack and AI apps tested only against fake destinations.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
-      <tr><th scope="row">Calendar reminders, live transcript and media retention<small>The reminders service runs only if you install it; live transcript and retention are off by default. Notification buttons tested on macOS 27.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Optional</span></td></tr>
-      <tr><th scope="row">Desktop Studio (Qt)<small>Redesigned around the notes; English and Portuguese interface.</small></th><td><span class="state state-ok"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>Available</span></td></tr>
-      <tr><th scope="row">Windows</th><td><span class="state state-out"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ban"/></svg>Out of scope</span></td></tr>
-     </tbody>
-    </table>
-   </details>
-   <ul class="doc-links">
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/docs/RELEASE-1.0.0.md">1.0 scope and verification <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/docs/COMPATIBILITY.md">Compatibility matrix <span aria-hidden="true">↗</span></a></li>
-    <li><a href="https://github.com/caiolombello/falatrace/blob/v1.0.0/docs/ROADMAP.md">Roadmap <span aria-hidden="true">↗</span></a></li>
+   <ul class="works">
+    <li><h3>Your calls</h3><div><p class="works-names">Zoom, Slack, Teams, Chrome, Edge, Firefox, Brave, Safari and more</p><p>Turn on detection and FalaTrace notices when a call starts. For any other app, record with one click.</p></div></li>
+    <li><h3>Your calendar</h3><div><p class="works-names">Google Calendar, macOS Calendar, GNOME and KOrganizer</p><p>A reminder before the meeting shows what was left open and offers to record.</p></div></li>
+    <li><h3>Your AI</h3><div><p class="works-names">Ollama, OpenAI, Anthropic, Gemini, OpenRouter and ChatGPT</p><p>Start with local models. For questions, you can also use your API key or the subscription you already have with Claude, Codex, Gemini or ChatGPT.</p></div></li>
+    <li><h3>Your tools</h3><div><p class="works-names">Obsidian, Notion, Slack, ChatGPT, Claude and Gemini</p><p>Send finished notes, with decisions and actions, after checking the preview.</p></div></li>
    </ul>
   </div>
  </section>
@@ -403,13 +358,13 @@
   <div class="wrap">
    <div class="section-head">
     <p class="eyebrow">Installation</p>
-    <h2 id="start-title">Install FalaTrace</h2>
-    <p>Installation doesn’t start a recording. Automatic detection is off by default.</p>
+    <h2 id="start-title">Start today, for free.</h2>
+    <p>Install it, open the Studio and follow the assistant. It sets up local processing and offers a one-minute test recording. Nothing is recorded until you ask.</p>
    </div>
    <div class="start-grid">
     <div>
      <h3>Linux · x86-64 · 1.0</h3>
-     <p>Open the package in your system installer. It includes Studio and the CLI. For local transcription and notes, also install whisper.cpp and Ollama.</p>
+     <p>The package includes the Studio and the CLI. To transcribe and write notes on your computer, also install whisper.cpp and Ollama.</p>
      <div class="linux-downloads">
       <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-ubuntu26.04-amd64.deb"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Ubuntu 26.04 (.deb)</a>
       <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v1.0.0/falatrace-1.0.0-fc45.x86_64.rpm"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Fedora 45 (.rpm)</a>
@@ -421,7 +376,7 @@
     </div>
     <div>
      <h3>macOS · Apple Silicon · alpha.22</h3>
-     <p>The DMG requires macOS 14.4 or later. Install FFmpeg and whisper.cpp separately. The app isn’t notarized, so macOS blocks it on first launch.</p>
+     <p>For macOS 14.4 or later. Also install FFmpeg and whisper.cpp. On first launch, macOS blocks the app until you allow it; the guide shows how.</p>
      <a class="btn" href="https://github.com/caiolombello/falatrace/releases/download/v0.2.0-alpha.22/FalaTrace-0.2.0-alpha.22.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download for Mac (.dmg)</a>
      <ul class="start-links">
       <li><a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md#gatekeeper">Opening the DMG the first time (in Portuguese) <span aria-hidden="true">↗</span></a></li>
@@ -468,43 +423,43 @@ falatrace record doctor</code></pre>
    <div class="faq-list">
     <details id="what-is-falatrace">
      <summary>What is FalaTrace?</summary>
-     <div class="faq-answer"><p>FalaTrace is an open-source desktop app for Linux and macOS that records meetings, transcribes audio and completes your notes with AI. Each generated line links to the original speech. Processing is local by default with Whisper.cpp and Ollama installed.</p></div>
+     <div class="faq-answer"><p>A free, open-source desktop app for Linux and macOS that records your meetings, transcribes the audio and completes your notes with AI. Each generated line links to the original speech. By default, everything runs on your computer, with Whisper.cpp and Ollama installed.</p></div>
     </details>
     <details>
      <summary>Does FalaTrace start recording on its own after installation?</summary>
-     <div class="faq-answer"><p>No. Installing and running <code>falatrace init</code> doesn’t start any capture. Automatic detection ships turned off; when enabled, its initial mode only notifies. Recording automatically requires an explicit configuration on your part.</p></div>
+     <div class="faq-answer"><p>No. Call detection ships turned off and, once you enable it, starts by only notifying you. Automatic recording is an option you choose.</p></div>
     </details>
     <details>
      <summary>Which calling apps does it recognize?</summary>
-     <div class="faq-answer"><p>On Linux, detection covers Slack, Zoom, Teams for Linux and browsers including Chrome, Chromium, Firefox, Brave, Edge, Vivaldi, Opera, Zen and Helium. Discord, Signal, Telegram and Element are optional. On macOS, it covers Chrome, Brave, Edge, Safari, Orion, Zoom, Teams and Slack. Detection relies on local signals and cannot identify the tab or calling service. Not every app has been tested on live calls.</p></div>
+     <div class="faq-answer"><p>On Linux: Slack, Zoom, Teams for Linux, Chrome, Chromium, Firefox, Brave, Edge, Vivaldi, Opera, Zen and Helium. On macOS: Chrome, Brave, Edge, Safari, Orion, Zoom, Teams and Slack. On Linux you can also enable Discord, Signal, Telegram and Element. Detection uses microphone or camera activity, without reading the tab or identifying the service. In any other app, start the recording yourself.</p></div>
     </details>
     <details>
      <summary>Do my recordings go to the cloud?</summary>
-     <div class="faq-answer"><p>Only if you configure it. A new configuration processes locally with Whisper.cpp and Ollama. Providers like OpenAI and Gemini, remote workers and backups are optional and can transmit content; the Studio shows destination and limits before asking for your consent to summarize.</p></div>
+     <div class="faq-answer"><p>Only if you configure it. A new installation processes everything locally with Whisper.cpp and Ollama. If you choose a provider such as OpenAI or Gemini, a remote worker or a backup, it receives the content the service needs, and the Studio shows the destination before a send you start.</p></div>
     </details>
     <details>
      <summary>How much does it cost?</summary>
-     <div class="faq-answer"><p>FalaTrace is free and open source (MIT). External providers bill separately, and a chat subscription (ChatGPT, Claude, Gemini) doesn’t include API usage. Questions can use your subscription through your own installed <code>claude</code>, <code>codex</code> or <code>gemini</code>, or through Sign in with ChatGPT.</p></div>
+     <div class="faq-answer"><p>Nothing. FalaTrace is free and open source (MIT), with no paid plan. If you use an external provider through its API, you pay that provider directly. For questions, you can use a subscription you already have, through your installed <code>claude</code>, <code>codex</code> or <code>gemini</code> or through Sign in with ChatGPT.</p></div>
     </details>
     <details>
      <summary>Does it work with ChatGPT, Claude or Gemini in the browser?</summary>
-     <div class="faq-answer"><p>Hosted websites can’t reach the local tools (CLI and MCP server), which are for agents on your computer such as Claude Code, Codex and Gemini CLI. But sharing to an AI app copies the notes and opens ChatGPT, Claude or Gemini in the browser for you to paste and send, and questions can use Sign in with ChatGPT.</p></div>
+     <div class="faq-answer"><p>Yes, for taking your notes there: FalaTrace copies the content and opens the app for you to paste and send. For AI to look through your meetings directly, use an agent on your computer such as Claude Code, Codex or Gemini CLI.</p></div>
     </details>
     <details>
-     <summary>Can I trust the notes and summaries?</summary>
-     <div class="faq-answer"><p>Always check. AI lines point to transcript segments and flag approximate timing and uncertain points; your own lines are kept apart. Validation proves the reference exists — not that the model interpreted it correctly.</p></div>
+     <summary>How do I check what the AI wrote?</summary>
+     <div class="faq-answer"><p>Click the timestamp next to a line and hear the original words. Your lines are kept apart from the AI’s, and uncertain points are flagged. Any AI can make mistakes, so the source is always one click away for you to check what matters.</p></div>
     </details>
     <details>
      <summary>What about consent from other people on the call?</summary>
-     <div class="faq-answer"><p>That’s the responsibility of whoever records. The Studio asks for confirmation before starting a capture, and automatic detection doesn’t establish consent. Follow the laws and policies that apply to you.</p></div>
+     <div class="faq-answer"><p>Tell them and ask before you record: that responsibility belongs to whoever records. The Studio asks for your confirmation before it starts. Follow the laws and policies that apply to you.</p></div>
     </details>
     <details>
      <summary>Is there a Windows or macOS version?</summary>
-     <div class="faq-answer"><p>For macOS, yes, since alpha.22: as a DMG (Apple Silicon, macOS 14.4 or newer) or from source (macOS 14.2). The DMG is not notarized: macOS asks you to allow the app the first time you open it. See the <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">macOS guide</a> (in Portuguese). For Windows, no.</p></div>
+     <div class="faq-answer"><p>For macOS, yes: download the DMG (Apple Silicon, macOS 14.4 or later) or install from source (macOS 14.2 or later). The DMG isn’t notarized by Apple, so you allow the app the first time you open it. The <a href="https://github.com/caiolombello/falatrace/blob/v0.2.0-alpha.22/docs/MACOS.md">macOS guide</a> (in Portuguese) walks you through it. There’s no Windows version.</p></div>
     </details>
     <details>
      <summary>Is the interface available in English?</summary>
-     <div class="faq-answer"><p>Yes. Since alpha.14 the Studio follows the system language, English or Portuguese, and can be switched in Settings. The CLI help is in Portuguese; the agent skill and the technical documentation are in English.</p></div>
+     <div class="faq-answer"><p>Yes. The Studio is in English and Portuguese: it follows your system language and can be switched in Settings. The CLI help is in Portuguese; the agent skill and the technical documentation are in English.</p></div>
     </details>
    </div>
   </div>
@@ -514,10 +469,10 @@ falatrace record doctor</code></pre>
   <div class="wrap">
    <svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
    <h2 id="cta-title">Go back to what was said.</h2>
-   <p>Install 1.0, configure it at your own pace and keep every decision with its source.</p>
+   <p>Free, open source and no account. Your next meeting can already have notes with their source.</p>
    <div class="cta-row">
-    <a class="btn btn-lg" href="#install">Install 1.0</a>
-    <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace/releases/tag/v1.0.0">View the release on GitHub <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-lg" href="#install">Download free</a>
+    <a class="btn btn-lg btn-ghost" href="https://github.com/caiolombello/falatrace">View on GitHub <span aria-hidden="true">↗</span></a>
    </div>
   </div>
  </section>
@@ -560,7 +515,7 @@ falatrace record doctor</code></pre>
  </div>
  <div class="wrap footer-bottom">
   <p>© 2026 Caio Barbieri · Own code under MIT.</p>
-  <p>This page uses no analytics or external fonts and contains no private media.</p>
+  <p>This page uses no analytics or external fonts.</p>
  </div>
 </footer>
 </body>
