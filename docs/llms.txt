@@ -7,6 +7,8 @@
 - [Português](https://falatrace.com/): gravação, transcrição, notas com IA e demonstração com voz sintética.
 - [English](https://falatrace.com/en/): features, sample audio, integrations and installation.
 - [Installation](https://falatrace.com/en/#install): Ubuntu 26.04 and Fedora 45 x86-64 packages, Linux source and Apple Silicon DMG requirements.
+- [FalaTrace ou Granola](https://falatrace.com/granola/): comparação com fontes, escrita pelo autor do FalaTrace.
+- [FalaTrace vs Granola](https://falatrace.com/en/granola/): sourced comparison by the author of FalaTrace.
 - [Release history](https://github.com/caiolombello/falatrace/releases): published versions, checksums and downloads.
 - [Source and technical documentation](https://github.com/caiolombello/falatrace): MIT license, setup and local agent integration.
 

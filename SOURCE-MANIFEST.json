@@ -40,8 +40,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "48cd8253fed0f3ea35c0ac1475aef4d012320e8cf8933404469874dc3e2113b1",
-      "bytes": 8141
+      "sha256": "ce3a04c1c480c3c9744722948f98ccf6faec383519fc47a63e5ba2cd64d72fb2",
+      "bytes": 8443
     },
     {
       "path": "SECURITY.md",
@@ -70,8 +70,8 @@
     },
     {
       "path": "__tests__/site.test.ts",
-      "sha256": "a0d754cd917b3718d670cc213bb0ed1140106cab48c8743f16f36019ca1db095",
-      "bytes": 3064
+      "sha256": "6b74cf42236b42fdbe57bf37319fd413ba4bcf8b6802218aa607b919c107787d",
+      "bytes": 3093
     },
     {
       "path": "benchmarks/offline.ts",
@@ -739,9 +739,14 @@
       "bytes": 1030
     },
     {
+      "path": "docs/en/granola/index.html",
+      "sha256": "2a1a1c03ddab9bba389d28e13e1fb335f2e4c372416e9d6cc3ea7b0a8ddce3cd",
+      "bytes": 12783
+    },
+    {
       "path": "docs/en/index.html",
-      "sha256": "ca37d521136e17da35a07686094da115170a8266076a8198a8de76255c49b19b",
-      "bytes": 33746
+      "sha256": "4aad08109ac6999052ddaaa8d1bd43ca8246d0b6fa37bbb996046cca00a07c64",
+      "bytes": 33804
     },
     {
       "path": "docs/en/privacy/index.html",
@@ -749,9 +754,14 @@
       "bytes": 8694
     },
     {
+      "path": "docs/granola/index.html",
+      "sha256": "b81d2674435069f26b46c80394cb90357277e69382bcb458fcd7fb399418d754",
+      "bytes": 12861
+    },
+    {
       "path": "docs/index.html",
-      "sha256": "be6c45247e583d5d920abf273c56fd8d874f826aeb0a364fc39cbe3717f6fe66",
-      "bytes": 35929
+      "sha256": "fdc03ee95d229990bea52be5ca4aa91c6ebfb42827fa0f4d529716e582a8a203",
+      "bytes": 35987
     },
     {
       "path": "docs/indexnow.txt",
@@ -815,8 +825,8 @@
     },
     {
       "path": "docs/llms.txt",
-      "sha256": "332ae09277d43073abce344ba8b5fc23704c764502ea26d1738006754971fcc1",
-      "bytes": 1417
+      "sha256": "5c40f4eeed63f19abf89607e3c397a7b69a8b928b9f69cfeb020f62d0e5d7470",
+      "bytes": 1641
     },
     {
       "path": "docs/privacidade/index.html",
@@ -835,8 +845,8 @@
     },
     {
       "path": "docs/sitemap.xml",
-      "sha256": "b3008f216a82a9fc4bcaac5adb595c6faeed0211a8eced522e276f2d4cea4902",
-      "bytes": 1463
+      "sha256": "2bbcdbd95b9d144d72f078f243e52468e68c56e4505426cb00d48010035ffbb7",
+      "bytes": 2140
     },
     {
       "path": "docs/style.css",

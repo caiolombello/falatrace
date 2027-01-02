@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { homepage, version } from "../package.json";
 
 const file = (path: string) => Bun.file(new URL(`../docs/${path}`, import.meta.url));
-const pairs = [["", "en/"], ["privacidade/", "en/privacy/"]];
+const pairs = [["", "en/"], ["privacidade/", "en/privacy/"], ["granola/", "en/granola/"]];
 
 test("Pages, robots and sitemap agree on the production URLs", async () => {
   expect(homepage).toBe(`https://${(await file("CNAME").text()).trim()}/`);

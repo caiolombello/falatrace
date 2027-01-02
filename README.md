@@ -95,6 +95,12 @@ bun run build
 
 Tests run offline with a synthetic HOME; never plain `bun test`. The Studio journeys, release gates and harness rules are in [DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
+## Who makes it
+
+FalaTrace is a personal, independent project by Caio Barbieri, created and maintained in Brazil. There is no company behind it and no paid plan.
+
+O FalaTrace é um projeto pessoal e independente de Caio Barbieri, criado e mantido no Brasil. Não há empresa por trás nem plano pago.
+
 ## License
 
 MIT for code by Caio Barbieri ([LICENSE](LICENSE)); third-party terms in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The executable is `falatrace`; configuration, state and service names keep the older `recording-cli` identifiers ([compatibility](docs/COMPATIBILITY.md#migration-and-identifiers)).
